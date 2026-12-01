@@ -81,13 +81,17 @@ def build_selected_pages_document(pdf_path: Path, page_numbers: list[int]) -> di
     because pages share fonts: cutting pages out one by one copies those fonts
     into every file (Enel's 26 pages became 58 MB that way, versus 6 MB here).
 
+    Clickable links are left out: a link pointing to another page makes pypdf
+    copy that page too, and that page's links pull in more pages (EDP's 21
+    selected pages became 62 MB that way). Claude only needs what's printed.
+
     Inside this PDF the pages are numbered 1, 2, 3...; extract.py translates
     those positions back to the original page numbers.
     """
     reader = PdfReader(pdf_path)
     writer = PdfWriter()
     for page_number in page_numbers:
-        writer.add_page(reader.pages[page_number - 1])
+        writer.add_page(reader.pages[page_number - 1], excluded_keys=["/Annots"])
     writer.compress_identical_objects()  # store shared fonts/images only once
     buffer = io.BytesIO()
     writer.write(buffer)
