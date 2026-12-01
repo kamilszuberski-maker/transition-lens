@@ -15,15 +15,17 @@ from pathlib import Path
 # built from it, so the code works wherever you put the project.
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
-REPORTS_DIR = PROJECT_ROOT / "reports"  # the company PDFs go here
+# The company PDFs, one folder per company, e.g. reports/eon/*.pdf
+REPORTS_DIR = PROJECT_ROOT / "reports"
 RAW_DIR = PROJECT_ROOT / "data" / "raw"  # untouched outputs/inputs
 PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"  # cleaned tables
 
-# One JSON file per report with Claude's full answer, so we never pay twice
+# Claude's full answer for each PDF, saved as
+# data/raw/claude_extractions/<company>/<pdf name>.json, so we never pay twice
 # for the same extraction.
 EXTRACTIONS_DIR = RAW_DIR / "claude_extractions"
 
-# Final tables
+# Final tables (all PDFs of a company combined)
 EXTRACTED_CSV = PROCESSED_DIR / "extracted.csv"  # one row per company
 REVIEW_CSV = PROCESSED_DIR / "extracted_for_review.csv"  # one row per value
 
@@ -48,6 +50,19 @@ PRICE_PER_MILLION_OUTPUT_TOKENS = 20.00
 # Before a run we can count input tokens exactly (for free), but we can only
 # guess the output. This is a deliberately cautious guess per report.
 ESTIMATED_OUTPUT_TOKENS_PER_REPORT = 8000
+
+# ---------------------------------------------------------------------------
+# Combining several reports from the same company
+# ---------------------------------------------------------------------------
+# Each PDF is extracted separately. If two PDFs give different numbers for the
+# same field, the value is left empty and flagged as a conflict, unless the
+# gap is small enough to be rounding (e.g. "52 Mt" vs "51.89 Mt").
+#
+# Emissions: conflict if the figures differ by more than this share (0.01 = 1%)
+CONFLICT_TOLERANCE_RELATIVE = 0.01
+# Percentages: conflict if they differ by more than this many percentage points
+CONFLICT_TOLERANCE_PERCENTAGE_POINTS = 0.5
+# Years and yes/no answers must always match exactly.
 
 # ---------------------------------------------------------------------------
 # Page selection (keeps costs down by sending only relevant pages)

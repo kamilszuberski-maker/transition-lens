@@ -1,9 +1,11 @@
 # --- Secrets: your API key must never reach GitHub ---
 .env
 
-# --- Company report PDFs ---
-# These are the companies' copyright and can be large. They are stored in the
+# --- Company reports: must never be committed ---
+# They are the companies' copyright and can be large. They are stored in the
 # separate private repo "transition-lens-reports" instead.
+reports/
+# Second safety net: no PDF anywhere in this project is ever committed.
 *.pdf
 
 # --- Python virtual environment and caches ---

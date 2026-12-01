@@ -52,17 +52,22 @@ number and a verbatim quote**, and combined with weights you can see and change.
 ## How the extraction works (Module 1, part 1)
 
 ```
-reports/*.pdf  (150–400 pages each)
+reports/<company>/*.pdf  (one or more reports per company, 100–400 pages each)
     │
-    │ 1. Free local keyword search picks the ~20–30 most relevant pages
+    │ 1. Free local keyword search picks the ~20–30 most relevant pages of each PDF
     ▼
 Claude Opus 5.5 reads those pages as PDF pages (tables and charts intact)
     │
-    │ 2. Returns structured JSON: value + page + verbatim quote + note
+    │ 2. Returns structured JSON per PDF: value + page + verbatim quote + note
     ▼
 Automatic quote check against the text of each cited page
     │
     │ 3. Flags any quote that can't be found on the page it cites
+    ▼
+Combine each company's PDFs (plain Python, no AI)
+    │
+    │ 4. Agreeing values are kept with their source file;
+    │    disagreeing values are left empty and flagged as conflicts
     ▼
 data/processed/extracted.csv
 ```
@@ -75,9 +80,16 @@ Design choices that keep the data trustworthy and the costs low:
   (e.g. renewable share of installed *capacity* instead of *generation*), the
   value stays empty and a note records what was found instead, so companies
   are compared like for like.
-- **Evidence for every value.** Each value comes with the PDF page number and
-  a short verbatim quote, and the quote is automatically checked against that
-  page's text.
+- **Evidence for every value.** Each value comes with its source file, PDF
+  page number and a short verbatim quote, and the quote is automatically
+  checked against that page's text.
+- **Conflicts are flagged, not resolved.** When a company publishes several
+  reports (e.g. an annual report and a factbook), each is extracted
+  separately. If they disagree by more than rounding (1% for emissions,
+  0.5 percentage points for percentages; years and yes/no must match
+  exactly), the value is left empty and every figure is listed with its
+  source for a human to decide. Reports covering an older year are noted
+  but not compared.
 - **Cost control.** Only relevant pages are sent; the cost is estimated (for
   free) and confirmed before every run; results are saved, so no report is
   ever paid for twice.
@@ -143,12 +155,27 @@ pip install -r requirements.txt
 cp .env.example .env             # then open .env and paste your API key
 ```
 
-Put the report PDFs in `reports/` (see [`reports/README.md`](reports/README.md)), then:
+Put the report PDFs in `reports/`, one folder per company:
+
+```
+reports/
+├── eon/
+│   ├── Integrated_Annual_Report_2025.pdf
+│   ├── Sustainability_Factbook_2025.pdf
+│   └── Green_Financing_Report_2025.pdf
+├── rwe/
+│   └── Annual_Report_2025.pdf
+└── ...
+```
+
+The whole `reports/` folder is ignored by git, so the PDFs are never
+committed. (The originals live in a separate private repository; cloning it
+into this folder recreates the layout above.) Then:
 
 ```bash
 python -m src.scoring.extract --estimate      # estimated cost, sends nothing (free)
-python -m src.scoring.extract --company rwe   # extract one company
-python -m src.scoring.extract --all           # extract every report
+python -m src.scoring.extract --company eon   # extract one company (all its PDFs)
+python -m src.scoring.extract --all           # extract every company
 ```
 
 Each run shows the estimated cost and asks you to type `yes` before anything
@@ -165,7 +192,8 @@ transition-lens/
 │   │   ├── extract.py      main script
 │   │   ├── fields.py       what to extract, definitions, instructions for Claude
 │   │   ├── pdf_pages.py    finds and cuts out the relevant pages
-│   │   └── verify.py       checks each quote against the cited page
+│   │   ├── verify.py       checks each quote against the cited page
+│   │   └── combine.py      merges each company's PDFs, flags conflicts
 │   ├── greenwashing/       Module 2
 │   ├── netzero/            Module 3
 │   └── portfolio/          Module 4
@@ -173,7 +201,7 @@ transition-lens/
 ├── data/
 │   ├── raw/                Claude's raw answers, later other source data
 │   └── processed/          extracted.csv and the review file
-└── reports/                report PDFs (not uploaded to GitHub)
+└── reports/<company>/      report PDFs (ignored by git, never uploaded)
 ```
 
 ## Roadmap
