@@ -25,7 +25,10 @@ class EvidenceFields(BaseModel):
     """The evidence every value carries, so a human can check it."""
 
     page: Optional[int] = Field(
-        description="PDF page number (from the document title) where the value is stated."
+        description=(
+            "Position in the attached PDF of the page where the value is stated "
+            "(1 = its first page). Not the page number printed on the page."
+        )
     )
     quote: Optional[str] = Field(
         description="Short verbatim quote from that page containing the value as printed."
@@ -157,23 +160,28 @@ SYSTEM_PROMPT = (
 )
 
 GENERAL_RULES = """\
-The documents above are selected pages from the report "{file_name}". Each \
-document is ONE page and its title gives that page's number in the original PDF \
-(e.g. "PDF page 47"). This number often differs from the page number printed on \
-the page itself: always report the number from the document title.
+The attached PDF contains {page_count} pages selected from the report \
+"{file_name}". The rest of the report was left out to save cost, so a value \
+missing from these pages may still exist elsewhere: just return null.
+
+PAGE NUMBERS: whenever you give a page, give its position in the attached PDF: \
+1 for its first page, 2 for the second, up to {page_count}. Do NOT use the page \
+numbers printed on the pages, which come from the full report. When a note \
+mentions a page, write it as "attachment page N".
 
 Fill in every field defined below. For each one:
 - value: the value exactly as defined, or null if these pages do not state it. \
 Never estimate, calculate or infer a value that is not stated (unit conversions \
 such as million tonnes to tonnes are fine).
-- page: the PDF page number (from the document title) where the value is stated.
+- page: the position in the attached PDF of the page where the value is stated.
 - quote: a short quote (at most about 30 words) copied character for character \
 from that page, containing the figure as printed. For a table, quote the row \
 label and the figure, joining non-adjacent parts with "...". null if value is null.
 - note: anything a checker should know (unit conversions, which of several \
 figures you chose and why, boundary or restatement issues). If value is null, \
 say what related information you found instead, with its page (e.g. "Only \
-location-based Scope 2 is reported: 1.2 Mt CO2e on PDF page 88"). Otherwise null.
+location-based Scope 2 is reported: 1.2 Mt CO2e on attachment page 8"). \
+Otherwise null.
 
 Rules:
 - STRICT DEFINITIONS: if the report only gives a close relative of a metric \
@@ -190,12 +198,13 @@ Field definitions:
 """
 
 
-def build_instructions(file_name: str) -> str:
-    """Fill the general rules with the file name and the field definitions."""
+def build_instructions(file_name: str, page_count: int) -> str:
+    """Fill the general rules with the file details and the field definitions."""
     definition_lines = []
     for field_name, field_info in ReportExtraction.model_fields.items():
         definition_lines.append(f"- {field_name}: {field_info.description}")
     return GENERAL_RULES.format(
         file_name=file_name,
+        page_count=page_count,
         field_definitions="\n".join(definition_lines),
     )

@@ -72,34 +72,32 @@ def select_relevant_pages(page_texts: list[str]) -> list[int]:
     return sorted(chosen)
 
 
-def single_page_pdf_base64(reader: PdfReader, page_number: int) -> str:
-    """Cut one page out of the report as its own small PDF, encoded for the API."""
-    writer = PdfWriter()
-    writer.add_page(reader.pages[page_number - 1])
-    writer.compress_identical_objects()  # drop duplicate/unused data to shrink the file
-    buffer = io.BytesIO()
-    writer.write(buffer)
-    return base64.standard_b64encode(buffer.getvalue()).decode("utf-8")
-
-
-def build_page_documents(pdf_path: Path, page_numbers: list[int]) -> list[dict]:
+def build_selected_pages_document(pdf_path: Path, page_numbers: list[int]) -> dict:
     """
-    Turn the chosen pages into "document" blocks for the Claude API.
+    Copy the chosen pages into ONE smaller PDF and wrap it for the Claude API.
 
-    Each page is sent as a separate one-page PDF whose title is its page number
-    in the original report. That way Claude can cite page numbers reliably,
-    and it still sees tables and charts exactly as they look in the report.
+    Claude still sees the pages exactly as they look in the report (tables,
+    charts, layout). They go in a single PDF rather than one file per page
+    because pages share fonts: cutting pages out one by one copies those fonts
+    into every file (Enel's 26 pages became 58 MB that way, versus 6 MB here).
+
+    Inside this PDF the pages are numbered 1, 2, 3...; extract.py translates
+    those positions back to the original page numbers.
     """
     reader = PdfReader(pdf_path)
-    documents = []
+    writer = PdfWriter()
     for page_number in page_numbers:
-        documents.append({
-            "type": "document",
-            "source": {
-                "type": "base64",
-                "media_type": "application/pdf",
-                "data": single_page_pdf_base64(reader, page_number),
-            },
-            "title": f"PDF page {page_number}",
-        })
-    return documents
+        writer.add_page(reader.pages[page_number - 1])
+    writer.compress_identical_objects()  # store shared fonts/images only once
+    buffer = io.BytesIO()
+    writer.write(buffer)
+
+    return {
+        "type": "document",
+        "source": {
+            "type": "base64",
+            "media_type": "application/pdf",
+            "data": base64.standard_b64encode(buffer.getvalue()).decode("utf-8"),
+        },
+        "title": pdf_path.name,
+    }

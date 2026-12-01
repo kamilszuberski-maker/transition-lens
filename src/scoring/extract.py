@@ -29,6 +29,7 @@ result is skipped, so you never pay twice. Add --force to redo it anyway.
 import argparse
 import json
 import os
+import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -45,7 +46,7 @@ from src.scoring.combine import (
     rebuild_csvs,
 )
 from src.scoring.fields import SYSTEM_PROMPT, ReportExtraction, build_instructions
-from src.scoring.pdf_pages import build_page_documents, read_page_texts, select_relevant_pages
+from src.scoring.pdf_pages import build_selected_pages_document, read_page_texts, select_relevant_pages
 from src.scoring.verify import check_quote
 
 # If Opus ever declines a request (very unlikely for ESG reports), this beta
@@ -135,9 +136,9 @@ def prepare_request(pdf_path: Path) -> tuple[list[str], list[int], list[dict]]:
         )
 
     pages = select_relevant_pages(page_texts)
-    documents = build_page_documents(pdf_path, pages)
+    document = build_selected_pages_document(pdf_path, pages)
 
-    size_mb = sum(len(doc["source"]["data"]) for doc in documents) / 1_000_000
+    size_mb = len(document["source"]["data"]) / 1_000_000
     if size_mb > MAX_REQUEST_MEGABYTES:
         raise ExtractionError(
             f"The selected pages are {size_mb:.0f} MB, above the API limit. "
@@ -146,9 +147,32 @@ def prepare_request(pdf_path: Path) -> tuple[list[str], list[int], list[dict]]:
 
     messages = [{
         "role": "user",
-        "content": [*documents, {"type": "text", "text": build_instructions(pdf_path.name)}],
+        "content": [document, {"type": "text", "text": build_instructions(pdf_path.name, len(pages))}],
     }]
     return page_texts, pages, messages
+
+
+def original_page(position: int | None, pages: list[int]) -> int | None:
+    """
+    Claude cites pages by their position in the PDF we sent (1, 2, 3...).
+    Translate that back to the page number in the full report, e.g. with
+    pages = [1, 75, 130], position 2 -> page 75.
+    """
+    if position is None or not 1 <= position <= len(pages):
+        return None  # missing or impossible: the quote check will search every page
+    return pages[position - 1]
+
+
+def translate_page_mentions(note: str | None, pages: list[int]) -> str | None:
+    """Rewrite 'attachment page 2' inside a note as the real page, e.g. 'p.75'."""
+    if not note:
+        return note
+
+    def replace(match: re.Match) -> str:
+        page = original_page(int(match.group(1)), pages)
+        return f"p.{page}" if page else match.group(0)
+
+    return re.sub(r"attachment page (\d+)", replace, note, flags=re.IGNORECASE)
 
 
 # ---------------------------------------------------------------------------
@@ -216,9 +240,12 @@ def extract_report(client: anthropic.Anthropic, company: str, pdf_path: Path) ->
     if response.parsed_output is None:
         raise ExtractionError(f"No usable answer (stop_reason = {response.stop_reason}).")
 
-    # Convert to plain Python dictionaries, then run the automatic quote check
+    # Convert to plain Python dictionaries, translate page positions back to
+    # the full report's page numbers, then run the automatic quote check
     fields = response.parsed_output.model_dump()
     for field in fields.values():
+        field["page"] = original_page(field["page"], pages)
+        field["note"] = translate_page_mentions(field["note"], pages)
         field["quote_check"] = check_quote(field["quote"], field["page"], page_texts)
 
     usage = response.usage
