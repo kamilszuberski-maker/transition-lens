@@ -1,1 +1,196 @@
-# transition-lens
+# Transition Lens
+
+**AI-assisted analysis of how credibly Europe's largest utilities are moving to net zero.**
+
+Transition Lens reads the sustainability reports of eight major European
+utilities, extracts the climate data that matters, and scores each company on
+a transparent framework where every number can be traced back to the exact
+page and sentence it came from. It then tests whether companies' climate
+claims hold up against independent evidence, tracks their emissions against
+their own targets, and asks whether investing in the leaders would have paid off.
+
+---
+
+## Why this project?
+
+- **Utilities are where the energy transition happens.** The same companies
+  are closing coal plants and building wind and solar farms, so their
+  reports show how fast decarbonisation is really moving.
+- **ESG ratings disagree with each other.** Berg, Kölbel and Rigobon (2022,
+  *Review of Finance*, "Aggregate Confusion") found correlations of only
+  0.38–0.71 between major ESG rating providers. Investors are often handed a
+  score without being able to see how it was built.
+- **The data is buried.** Under the EU's new reporting rules (CSRD), key
+  climate figures now sit inside annual reports of 300+ pages.
+
+Transition Lens takes the opposite approach to a black-box rating: a small
+number of clearly defined metrics, extracted with AI, each **backed by a page
+number and a verbatim quote**, and combined with weights you can see and change.
+
+## What it does
+
+| Module | What it does | Status |
+|---|---|---|
+| 1. ESG scoring tool | Uses the Claude API to extract defined data points from report PDFs, then scores each company on a configurable framework | 🟡 Extraction done, scoring next |
+| 2. Greenwashing detector | Extracts climate claims and checks them against evidence (EU ETS emissions, capex, generation mix) | ⚪ Planned |
+| 3. Net-zero tracker | Compares reported emissions over time with each company's stated target pathway | ⚪ Planned |
+| 4. Portfolio screener & backtest | Compares a "green" portfolio of top-scoring utilities with an equal-weight portfolio and a benchmark (return, volatility, Sharpe ratio, max drawdown) | ⚪ Planned |
+
+## Key findings
+
+> _Placeholder: add 3–5 headline findings once scoring is complete, e.g.
+> "X of 8 utilities have SBTi-validated targets" or "The highest-scoring
+> company has Y% taxonomy-aligned capex versus a peer median of Z%"._
+
+## Screenshots
+
+> _Placeholder: add a dashboard screenshot here, e.g.
+> `![Dashboard](docs/screenshots/dashboard.png)`._
+
+---
+
+## How the extraction works (Module 1, part 1)
+
+```
+reports/*.pdf  (150–400 pages each)
+    │
+    │ 1. Free local keyword search picks the ~20–30 most relevant pages
+    ▼
+Claude Opus 5.5 reads those pages as PDF pages (tables and charts intact)
+    │
+    │ 2. Returns structured JSON: value + page + verbatim quote + note
+    ▼
+Automatic quote check against the text of each cited page
+    │
+    │ 3. Flags any quote that can't be found on the page it cites
+    ▼
+data/processed/extracted.csv
+```
+
+Design choices that keep the data trustworthy and the costs low:
+
+- **Null, not guesses.** If a report doesn't state a value, it is recorded as
+  empty, never estimated.
+- **Strict definitions.** If a report only gives a close relative of a metric
+  (e.g. renewable share of installed *capacity* instead of *generation*), the
+  value stays empty and a note records what was found instead, so companies
+  are compared like for like.
+- **Evidence for every value.** Each value comes with the PDF page number and
+  a short verbatim quote, and the quote is automatically checked against that
+  page's text.
+- **Cost control.** Only relevant pages are sent; the cost is estimated (for
+  free) and confirmed before every run; results are saved, so no report is
+  ever paid for twice.
+
+### Data points extracted
+
+| Field | Definition |
+|---|---|
+| Company name, reporting year | Year = the financial year the data covers, not the publication year |
+| Scope 1 emissions (tCO2e) | Gross Scope 1 GHG emissions, whole group |
+| Scope 2 emissions (tCO2e) | Market-based method only |
+| Scope 3 emissions (tCO2e) | Total of all reported categories |
+| Renewable share of generation (%) | Share of electricity *output*; capacity shares don't count |
+| Coal phase-out year | Committed exit year (or the year already exited) |
+| Taxonomy-aligned capex (%) | EU Taxonomy CapEx KPI; own "green capex" definitions don't count |
+| Net-zero target year | With the scopes covered noted |
+| Interim target | Split into target year, % reduction, base year, scopes, absolute vs intensity |
+| SBTi-validated | Whether targets are validated by the Science Based Targets initiative |
+
+Full definitions: [`src/scoring/fields.py`](src/scoring/fields.py).
+
+## Companies covered
+
+| Company | Country |
+|---|---|
+| RWE | Germany |
+| E.ON | Germany |
+| Iberdrola | Spain |
+| Enel | Italy |
+| Engie | France |
+| Ørsted | Denmark |
+| EDP | Portugal |
+| PGE | Poland |
+
+The sample runs from one of Europe's most coal-dependent utilities to some of
+its most renewables-focused, which is a useful test of whether the scoring
+framework can tell them apart.
+
+## Limitations
+
+- **AI extraction can make mistakes.** That's why every value carries its page
+  and quote. _Placeholder: "X of Y values were checked by hand; Z corrections
+  were made."_
+- **Reports are self-reported.** Module 2 checks claims against independent
+  data for this reason.
+- **Page selection uses keywords**, so a figure described in unusual wording
+  could be missed. Empty values are worth checking by hand.
+- **One reporting year so far.** Module 3 will add the time series.
+
+---
+
+## Getting started
+
+You need Python 3.10 or newer and an
+[Anthropic API key](https://console.anthropic.com).
+
+```bash
+git clone https://github.com/<your-username>/transition-lens.git
+cd transition-lens
+python -m venv .venv
+source .venv/bin/activate        # on Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+cp .env.example .env             # then open .env and paste your API key
+```
+
+Put the report PDFs in `reports/` (see [`reports/README.md`](reports/README.md)), then:
+
+```bash
+python -m src.scoring.extract --estimate      # estimated cost, sends nothing (free)
+python -m src.scoring.extract --company rwe   # extract one company
+python -m src.scoring.extract --all           # extract every report
+```
+
+Each run shows the estimated cost and asks you to type `yes` before anything
+is sent to Claude. Settings such as the model, prices and search keywords are
+in [`src/config.py`](src/config.py).
+
+## Project structure
+
+```
+transition-lens/
+├── src/
+│   ├── config.py           settings: model, prices, page-selection keywords
+│   ├── scoring/            Module 1: extraction (done) and scoring (next)
+│   │   ├── extract.py      main script
+│   │   ├── fields.py       what to extract, definitions, instructions for Claude
+│   │   ├── pdf_pages.py    finds and cuts out the relevant pages
+│   │   └── verify.py       checks each quote against the cited page
+│   ├── greenwashing/       Module 2
+│   ├── netzero/            Module 3
+│   └── portfolio/          Module 4
+├── app/                    dashboard (coming soon)
+├── data/
+│   ├── raw/                Claude's raw answers, later other source data
+│   └── processed/          extracted.csv and the review file
+└── reports/                report PDFs (not uploaded to GitHub)
+```
+
+## Roadmap
+
+- [x] Project setup
+- [x] Module 1a: AI extraction with page-level evidence
+- [ ] Module 1b: transparent, configurable scoring framework
+- [ ] Dashboard
+- [ ] Module 2: greenwashing detector
+- [ ] Module 3: net-zero tracker
+- [ ] Module 4: portfolio screener and backtest
+
+---
+
+## About
+
+Built by _[Your Name]_, _[degree]_ Accounting and Finance, Durham University.
+_[LinkedIn]_ · _[Email]_
+
+_This is an independent student project for learning purposes, not investment advice._

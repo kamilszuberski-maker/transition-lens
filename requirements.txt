@@ -1,0 +1,5 @@
+# Install with:  pip install -r requirements.txt
+anthropic>=2.15,<3     # official library for the Claude API
+pypdf>=7.2,<8          # reads PDFs and cuts out single pages
+python-dotenv>=1.2,<2  # loads your API key from the .env file
+pandas>=3.1,<4         # tables and CSV files

@@ -1,0 +1,19 @@
+# --- Secrets: your API key must never reach GitHub ---
+.env
+
+# --- Company report PDFs ---
+# These are the companies' copyright and can be large. They are stored in the
+# separate private repo "transition-lens-reports" instead.
+*.pdf
+
+# --- Python virtual environment and caches ---
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# --- Operating system / editor clutter ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
