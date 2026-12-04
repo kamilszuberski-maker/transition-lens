@@ -9,6 +9,9 @@ page and sentence it came from. It then tests whether companies' climate
 claims hold up against independent evidence, tracks their emissions against
 their own targets, and asks whether investing in the leaders would have paid off.
 
+**[See the results website →](https://kamilszuberski-maker.github.io/transition-lens/)**
+Every value links to the page of the report it came from.
+
 ---
 
 ## Why this project?
@@ -38,14 +41,17 @@ number and a verbatim quote**, and combined with weights you can see and change.
 
 ## Key findings
 
-> _Placeholder: add 3–5 headline findings once scoring is complete, e.g.
-> "X of 8 utilities have SBTi-validated targets" or "The highest-scoring
-> company has Y% taxonomy-aligned capex versus a peer median of Z%"._
+Headline facts from the extracted data are on the
+[results website](https://kamilszuberski-maker.github.io/transition-lens/#findings).
+
+> _Placeholder: add 3–5 headline findings here once scoring is complete, e.g.
+> "The highest-scoring company has Y% taxonomy-aligned capex versus a peer
+> median of Z%"._
 
 ## Screenshots
 
-> _Placeholder: add a dashboard screenshot here, e.g.
-> `![Dashboard](docs/screenshots/dashboard.png)`._
+> _Placeholder: add a screenshot of the results website here, e.g.
+> `![Results website](docs/screenshots/website.png)`._
 
 ---
 
@@ -147,7 +153,7 @@ You need Python 3.10 or newer and an
 [Anthropic API key](https://console.anthropic.com).
 
 ```bash
-git clone https://github.com/<your-username>/transition-lens.git
+git clone https://github.com/kamilszuberski-maker/transition-lens.git
 cd transition-lens
 python -m venv .venv
 source .venv/bin/activate        # on Windows: .venv\Scripts\activate
@@ -182,6 +188,23 @@ Each run shows the estimated cost and asks you to type `yes` before anything
 is sent to Claude. Settings such as the model, prices and search keywords are
 in [`src/config.py`](src/config.py).
 
+## The results website
+
+The website in [`docs/`](docs/) shows the extracted data: headline facts, a
+chart and table comparing the companies, and a pop-up for every value with its
+page, the exact quote and the result of the automatic quote check. It uses
+the Orchard design system and is published free with GitHub Pages
+(Settings → Pages → Deploy from a branch → `main`, folder `/docs`).
+
+After an extraction, refresh the site's data (free, no API calls):
+
+```bash
+python -m src.website.build_data   # writes docs/data.js from the saved results
+```
+
+Then commit and push `docs/data.js`. To preview the site on your computer,
+run `python -m http.server --directory docs` and open http://localhost:8000.
+
 ## Project structure
 
 ```
@@ -194,10 +217,17 @@ transition-lens/
 │   │   ├── pdf_pages.py    finds and cuts out the relevant pages
 │   │   ├── verify.py       checks each quote against the cited page
 │   │   └── combine.py      merges each company's PDFs, flags conflicts
+│   ├── website/
+│   │   └── build_data.py   turns the results into the website's data file
 │   ├── greenwashing/       Module 2
 │   ├── netzero/            Module 3
 │   └── portfolio/          Module 4
-├── app/                    dashboard (coming soon)
+├── docs/                   the results website (GitHub Pages)
+│   ├── index.html, app.js, site.css   the page
+│   ├── data.js             the results (made by build_data.py)
+│   ├── orchard/            Orchard design system styles and components
+│   └── vendor/             React (MIT licence)
+├── app/                    reserved for a later scoring dashboard
 ├── data/
 │   ├── raw/                Claude's raw answers, later other source data
 │   └── processed/          extracted.csv and the review file
@@ -209,7 +239,8 @@ transition-lens/
 - [x] Project setup
 - [x] Module 1a: AI extraction with page-level evidence
 - [ ] Module 1b: transparent, configurable scoring framework
-- [ ] Dashboard
+- [x] Results website, v1 (extracted data with sources)
+- [ ] Add scores to the website
 - [ ] Module 2: greenwashing detector
 - [ ] Module 3: net-zero tracker
 - [ ] Module 4: portfolio screener and backtest
@@ -218,7 +249,7 @@ transition-lens/
 
 ## About
 
-Built by _[Your Name]_, _[degree]_ Accounting and Finance, Durham University.
-_[LinkedIn]_ · _[Email]_
+Built by Kamil Szuberski, first-year Accounting and Finance student, Durham University.
+[LinkedIn](https://www.linkedin.com/in/kamil-szuberski2007)
 
 _This is an independent student project for learning purposes, not investment advice._

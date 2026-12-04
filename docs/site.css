@@ -1,0 +1,182 @@
+/*
+ * Styles for the parts of the Transition Lens page that Orchard doesn't
+ * provide: page sections, the bar chart, the data table, the company panel
+ * and the evidence pop-up. Every colour, size and gap comes from Orchard's
+ * tokens (the var(--...) values in orchard/tokens.css), so the page keeps
+ * the design system's look. Class names start with "tl-" (Transition Lens).
+ */
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Leave room for the sticky navigation bar when jumping to a section */
+section[id] { scroll-margin-top: var(--nav-height); }
+
+.tl-muted { color: var(--label-secondary); }
+.tl-num { font-variant-numeric: tabular-nums; }
+
+/* ---------------------------------------------------------------------------
+   Page sections: alternate white and light grey grounds
+   --------------------------------------------------------------------------- */
+.tl-section { padding: var(--space-section) var(--space-5); background: var(--bg); color: var(--label); }
+.tl-section-alt { background: var(--bg-alt); }
+.tl-inner { max-width: var(--width-content); margin: 0 auto; }
+.tl-section-head { max-width: 720px; margin: 0 auto var(--space-12); text-align: center; }
+.tl-section-head h2 { margin: 0; }
+.tl-section-head p { margin: var(--space-4) 0 0; }
+.tl-subhead { margin: var(--space-16) 0 var(--space-6); }
+
+@media (max-width: 734px) {
+  .tl-section { padding: var(--space-20) var(--space-5); }
+  .tl-section-head { margin-bottom: var(--space-8); }
+  .tl-subhead { margin-top: var(--space-12); }
+}
+
+/* A white panel with a soft shadow, for use on the grey ground */
+.tl-panel { padding: var(--space-10); border-radius: var(--radius-lg); background: var(--bg-elevated); box-shadow: var(--shadow-card); }
+/* A flat grey panel, for use on the white ground */
+.tl-panel-flat { padding: var(--space-10); border-radius: var(--radius-lg); background: var(--bg-alt); }
+@media (max-width: 734px) { .tl-panel, .tl-panel-flat { padding: var(--space-6) var(--space-5); } }
+
+/* Findings: Orchard's tile grid, kept to the content width */
+.tl-findings .oc-tiles { padding: 0; }
+.tl-findings .oc-card-title { font-variant-numeric: proportional-nums; }
+
+/* ---------------------------------------------------------------------------
+   Bar chart (one colour; companies ranked largest first)
+   --------------------------------------------------------------------------- */
+.tl-chart { margin: 0; }
+.tl-chart-controls { display: flex; justify-content: center; margin-bottom: var(--space-8); overflow-x: auto; padding: 2px; }
+.tl-chart-head { margin-bottom: var(--space-6); }
+.tl-chart-head h3 { margin: 0; }
+.tl-chart-head p { margin: var(--space-1) 0 0; }
+
+.tl-bars { list-style: none; margin: 0; padding: 0; }
+.tl-bar-row { position: relative; }
+.tl-bar-button {
+  display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: center; gap: var(--space-4);
+  width: 100%; min-height: 44px; padding: 0 var(--space-2); border: 0; border-radius: var(--radius-sm);
+  background: transparent; color: var(--label); font: inherit; text-align: left; cursor: pointer;
+}
+.tl-bar-button:hover { background: var(--bg-alt); }
+.tl-bar-button:focus-visible { outline: 2px solid var(--focus); outline-offset: 0; }
+.tl-bar-name { font-size: 14px; line-height: 1.4286; font-weight: 600; letter-spacing: -0.016em; }
+/* The track starts at a thin baseline, and every bar grows from it */
+.tl-bar-track { display: flex; align-items: center; gap: var(--space-2); min-height: 44px; border-left: 1px solid var(--separator); }
+/* Bars: at most 24px thick, square at the baseline, 4px rounded at the end */
+.tl-bar { flex: none; height: 20px; min-width: 2px; border-radius: 0 4px 4px 0; background: var(--system-blue); transition: opacity .2s; }
+.tl-bar-button:hover .tl-bar, .tl-bar-button:focus-visible .tl-bar { opacity: .75; }
+.tl-bar-value { font-size: 14px; line-height: 1.4286; letter-spacing: -0.016em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Small box with the full figure and its source, on hover or keyboard focus */
+.tl-tip {
+  position: absolute; z-index: 2; left: 128px; bottom: calc(100% - 6px); max-width: min(420px, 90vw);
+  padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); background: var(--bg-elevated);
+  box-shadow: var(--shadow-overlay); pointer-events: none; opacity: 0; transition: opacity .15s;
+}
+.tl-tip strong { display: block; font-size: 14px; font-variant-numeric: tabular-nums; }
+.tl-tip span { display: block; font-size: 12px; color: var(--label-secondary); }
+.tl-bar-button:hover + .tl-tip, .tl-bar-button:focus-visible + .tl-tip { opacity: 1; }
+
+.tl-chart-notes { margin: var(--space-6) 0 0; padding: 0; list-style: none; font-size: 12px; line-height: 1.5; color: var(--label-secondary); }
+
+@media (max-width: 734px) {
+  .tl-chart-controls { justify-content: flex-start; }
+  .tl-bar-button { grid-template-columns: 76px minmax(0, 1fr); gap: var(--space-2); padding: 0; }
+  .tl-tip { left: 84px; }
+}
+
+/* ---------------------------------------------------------------------------
+   Data table (every value; scrolls sideways on small screens)
+   --------------------------------------------------------------------------- */
+.tl-table-wrap { overflow-x: auto; border-radius: var(--radius-lg); background: var(--bg-elevated); box-shadow: var(--shadow-card); }
+.tl-table-wrap:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.tl-table { width: 100%; min-width: 980px; border-collapse: collapse; font-size: 14px; line-height: 1.4286; letter-spacing: -0.016em; }
+.tl-table th, .tl-table td { padding: 0; border-bottom: 1px solid var(--separator); text-align: left; vertical-align: middle; }
+.tl-table tbody tr:last-child th, .tl-table tbody tr:last-child td { border-bottom: 0; }
+.tl-table thead th { padding: var(--space-3); font-size: 12px; font-weight: 600; color: var(--label-secondary); white-space: nowrap; }
+.tl-table thead th:first-child, .tl-table tbody th { padding-left: var(--space-5); }
+/* Company names stay in view while the table scrolls sideways */
+.tl-table tbody th, .tl-table thead th:first-child { position: sticky; left: 0; z-index: 1; background: var(--bg-elevated); }
+.tl-table tbody th { padding-right: var(--space-3); font-weight: 600; white-space: nowrap; }
+.tl-cell {
+  display: flex; align-items: center; gap: var(--space-1); width: 100%; min-height: 48px; padding: var(--space-2) var(--space-3);
+  border: 0; background: transparent; color: var(--label); font: inherit; text-align: left; cursor: pointer;
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.tl-cell:hover { background: var(--bg-alt); }
+.tl-cell:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.tl-cell .oc-icon { color: var(--warning); flex: none; }
+.tl-missing { color: var(--label-tertiary); }
+.tl-table-key { margin: var(--space-4) 0 0; font-size: 12px; line-height: 1.5; color: var(--label-secondary); }
+.tl-table-key .oc-icon { color: var(--warning); vertical-align: -3px; }
+
+/* ---------------------------------------------------------------------------
+   One company at a time
+   --------------------------------------------------------------------------- */
+.tl-picker { max-width: 360px; margin: 0 auto var(--space-8); }
+.tl-company-head { margin-bottom: var(--space-6); }
+.tl-company-head h3 { margin: 0; }
+.tl-company-head p { margin: var(--space-1) 0 0; }
+.tl-facts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--separator); }
+.tl-facts li { border-bottom: 1px solid var(--separator); }
+.tl-fact {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; align-items: center; gap: var(--space-4);
+  width: 100%; min-height: 56px; padding: var(--space-3) var(--space-2); border: 0; border-radius: var(--radius-sm);
+  background: transparent; color: var(--label); font: inherit; text-align: left; cursor: pointer;
+}
+.tl-fact:hover { background: var(--bg); }
+.tl-fact:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.tl-fact-label { font-size: 17px; line-height: 1.4706; font-weight: 600; letter-spacing: -0.022em; }
+.tl-fact-source { display: block; font-size: 12px; font-weight: 400; color: var(--label-secondary); }
+.tl-fact-value { font-size: 17px; line-height: 1.4706; letter-spacing: -0.022em; font-variant-numeric: tabular-nums; }
+.tl-fact-end { display: flex; align-items: center; justify-content: flex-end; gap: var(--space-2); color: var(--label-tertiary); }
+.tl-sources { margin-top: var(--space-8); }
+.tl-sources h4 { margin: 0 0 var(--space-2); }
+.tl-sources ul { margin: 0; padding-left: var(--space-5); font-size: 14px; line-height: 1.6; }
+
+@media (max-width: 734px) {
+  .tl-fact { grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-1) var(--space-3); padding: var(--space-3) 0; }
+  .tl-fact-value { grid-column: 1; }
+  .tl-fact-end { grid-column: 2; grid-row: 1 / span 2; }
+}
+
+/* ---------------------------------------------------------------------------
+   Method, limits and about
+   --------------------------------------------------------------------------- */
+.tl-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); }
+@media (max-width: 734px) { .tl-steps { grid-template-columns: 1fr; } }
+
+.tl-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--space-6); margin: 0; }
+.tl-stat dt { order: 2; font-size: 14px; line-height: 1.4286; color: var(--label-secondary); }
+.tl-stat { display: flex; flex-direction: column; gap: var(--space-1); }
+.tl-stat dd { order: 1; margin: 0; font-family: var(--font-text); font-size: 40px; line-height: 1.1; font-weight: 600; }
+
+.tl-defs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-10); margin: 0; }
+.tl-defs dt { font-size: 17px; font-weight: 600; letter-spacing: -0.022em; }
+.tl-defs dd { margin: var(--space-1) 0 0; font-size: 14px; line-height: 1.4286; color: var(--label-secondary); }
+@media (max-width: 734px) { .tl-defs { grid-template-columns: 1fr; } }
+
+.tl-limits { max-width: 720px; margin: 0 auto; padding-left: var(--space-5); }
+.tl-limits li + li { margin-top: var(--space-3); }
+
+.tl-about { max-width: 720px; margin: 0 auto; text-align: center; }
+.tl-about h2 { margin: 0 0 var(--space-4); }
+.tl-about p { margin: 0; }
+.tl-about-links { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-6); margin-top: var(--space-6); font-size: 17px; }
+.tl-roadmap { display: inline-block; margin: var(--space-4) 0 0; padding-left: var(--space-5); text-align: left; }
+
+/* ---------------------------------------------------------------------------
+   Evidence pop-up
+   --------------------------------------------------------------------------- */
+.tl-ev + .tl-ev { margin-top: var(--space-6); padding-top: var(--space-6); border-top: 1px solid var(--separator); }
+.tl-ev-value { margin: 0; font-family: var(--font-display); font-size: 28px; line-height: 1.1428; font-weight: 600; }
+.tl-ev-source { margin: var(--space-2) 0 0; font-size: 14px; color: var(--label-secondary); }
+.tl-ev-quote { margin: var(--space-4) 0 0; padding: var(--space-4) var(--space-5); border-radius: var(--radius-md); background: var(--bg-alt); font-size: 17px; line-height: 1.4706; letter-spacing: -0.022em; }
+.tl-ev-check { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2); margin-top: var(--space-3); font-size: 12px; line-height: 1.5; color: var(--label-secondary); }
+.tl-ev-note { margin: var(--space-3) 0 0; font-size: 14px; color: var(--label-secondary); }
+.tl-ev-link { margin: var(--space-4) 0 0; font-size: 17px; }
+.tl-ev-explain { margin: var(--space-6) 0 0; padding-top: var(--space-4); border-top: 1px solid var(--separator); font-size: 12px; line-height: 1.5; color: var(--label-secondary); }
+
+/* Shown if the page can't load its data */
+.tl-fallback { max-width: 560px; margin: var(--space-20) auto; padding: 0 var(--space-5); font-size: 17px; line-height: 1.47; text-align: center; }
