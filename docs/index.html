@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transition Lens: climate data from Europe's utilities</title>
+  <meta name="description" content="2025 climate data from eight European utilities, read from their own reports by AI. Every number links to the page and the sentence it came from.">
+
+  <!-- Orchard design system: colours, spacing and type first, then the components -->
+  <link rel="stylesheet" href="orchard/tokens.css">
+  <link rel="stylesheet" href="orchard/bundle.css">
+  <!-- Styles for the parts of this page that Orchard doesn't have (chart, data table) -->
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <div id="root">
+    <noscript>
+      <p class="tl-fallback">This page needs JavaScript. The same data is in
+      <a href="https://github.com/kamilszuberski-maker/transition-lens/tree/main/data/processed">the project's CSV files</a>.</p>
+    </noscript>
+  </div>
+
+  <!-- Order matters: React, then Orchard (which uses React), then the data, then the page -->
+  <script src="vendor/react.production.min.js"></script>
+  <script src="vendor/react-dom.production.min.js"></script>
+  <script src="orchard/bundle.js"></script>
+  <script src="data.js"></script>  <!-- made by: python -m src.website.build_data -->
+  <script src="app.js"></script>
+</body>
+</html>

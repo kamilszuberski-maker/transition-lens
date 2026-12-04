@@ -29,6 +29,14 @@ EXTRACTIONS_DIR = RAW_DIR / "claude_extractions"
 EXTRACTED_CSV = PROCESSED_DIR / "extracted.csv"  # one row per company
 REVIEW_CSV = PROCESSED_DIR / "extracted_for_review.csv"  # one row per value
 
+# The list of official source URLs (in the private reports repository)
+SOURCES_CSV = REPORTS_DIR / "sources.csv"
+
+# The website, published with GitHub Pages from the docs/ folder.
+# src/website/build_data.py writes the results into WEBSITE_DATA.
+DOCS_DIR = PROJECT_ROOT / "docs"
+WEBSITE_DATA = DOCS_DIR / "data.js"
+
 # ---------------------------------------------------------------------------
 # Claude settings
 # ---------------------------------------------------------------------------

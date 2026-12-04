@@ -1,0 +1,129 @@
+/* Orchard design system tokens (Kamil Szuberski), generated from its tokens.json. */
+:root {
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-text: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-section: 120px;
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 28px;
+  --radius-pill: 980px;
+  --nav-height: 44px;
+  --width-content: 980px;
+  --width-wide: 1440px;
+  --shadow-thumb: 0 3px 8px rgba(0, 0, 0, 0.12), 0 3px 1px rgba(0, 0, 0, 0.04);
+  --bg: #ffffff;
+  --bg-alt: #f5f5f7;
+  --bg-elevated: #ffffff;
+  --fill: #e8e8ed;
+  --fill-selected: #ffffff;
+  --thumb: #ffffff;
+  --nav-bg: rgba(251, 251, 253, 0.8);
+  --scrim: rgba(0, 0, 0, 0.4);
+  --label: #1d1d1f;
+  --label-secondary: #6e6e73;
+  --label-tertiary: #86868b;
+  --separator: #d2d2d7;
+  --control-border: #86868b;
+  --accent: #0071e3;
+  --accent-hover: #0067d6;
+  --accent-pressed: #0062c4;
+  --on-accent: #ffffff;
+  --accent-soft: #e8f2fd;
+  --link: #0066cc;
+  --focus: #0071e3;
+  --success: #1f7a35;
+  --success-soft: #e9f6ec;
+  --warning: #b64400;
+  --warning-soft: #fff1e6;
+  --danger: #d70015;
+  --danger-soft: #fdecec;
+  --system-blue: #0088ff;
+  --system-green: #34c759;
+  --system-orange: #ff8d28;
+  --system-red: #ff383c;
+  --system-yellow: #ffcc00;
+  --system-teal: #00c3d0;
+  --system-indigo: #6155f5;
+  --system-purple: #cb30e0;
+  --system-pink: #ff2d55;
+  --shadow-card: 2px 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-card-hover: 2px 8px 24px rgba(0, 0, 0, 0.12);
+  --shadow-overlay: 0 16px 48px rgba(0, 0, 0, 0.18);
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --bg: #000000;
+  --bg-alt: #161617;
+  --bg-elevated: #1d1d1f;
+  --fill: #333336;
+  --fill-selected: #636366;
+  --thumb: #ffffff;
+  --nav-bg: rgba(22, 22, 23, 0.8);
+  --scrim: rgba(0, 0, 0, 0.6);
+  --label: #f5f5f7;
+  --label-secondary: #a1a1a6;
+  --label-tertiary: #86868b;
+  --separator: #424245;
+  --control-border: #86868b;
+  --accent: #0071e3;
+  --accent-hover: #0067d6;
+  --accent-pressed: #0062c4;
+  --on-accent: #ffffff;
+  --accent-soft: #0b2541;
+  --link: #2997ff;
+  --focus: #2997ff;
+  --success: #30d158;
+  --success-soft: #0e2a16;
+  --warning: #ff9230;
+  --warning-soft: #3a2108;
+  --danger: #ff4245;
+  --danger-soft: #3a0e10;
+  --system-blue: #0091ff;
+  --system-green: #30d158;
+  --system-orange: #ff9230;
+  --system-red: #ff4245;
+  --system-yellow: #ffd600;
+  --system-teal: #00d2e0;
+  --system-indigo: #6d7cff;
+  --system-purple: #db34f2;
+  --system-pink: #ff375f;
+  --shadow-card: 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --shadow-card-hover: 0 0 0 1px rgba(255, 255, 255, 0.12);
+  --shadow-overlay: 0 16px 48px rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
+}
+
+.hero { font-family: var(--font-display); font-size: 80px; line-height: 1.05; font-weight: 600; letter-spacing: -0.015em; }
+.headline-elevated { font-family: var(--font-display); font-size: 64px; line-height: 1.0625; font-weight: 600; letter-spacing: -0.009em; }
+.headline { font-family: var(--font-display); font-size: 56px; line-height: 1.0714; font-weight: 600; letter-spacing: -0.005em; }
+.headline-reduced { font-family: var(--font-display); font-size: 48px; line-height: 1.0834; font-weight: 600; letter-spacing: -0.003em; }
+.title-1 { font-family: var(--font-display); font-size: 40px; line-height: 1.1; font-weight: 600; letter-spacing: 0em; }
+.title-2 { font-family: var(--font-display); font-size: 32px; line-height: 1.125; font-weight: 600; letter-spacing: 0.004em; }
+.title-3 { font-family: var(--font-display); font-size: 28px; line-height: 1.1428; font-weight: 600; letter-spacing: 0.007em; }
+.title-4 { font-family: var(--font-display); font-size: 24px; line-height: 1.1667; font-weight: 600; letter-spacing: 0.009em; }
+.eyebrow { font-family: var(--font-text); font-size: 21px; line-height: 1.1904; font-weight: 600; letter-spacing: 0.011em; }
+.intro { font-family: var(--font-text); font-size: 21px; line-height: 1.381; font-weight: 400; letter-spacing: 0.011em; }
+.body { font-family: var(--font-text); font-size: 17px; line-height: 1.4706; font-weight: 400; letter-spacing: -0.022em; }
+.body-strong { font-family: var(--font-text); font-size: 17px; line-height: 1.4706; font-weight: 600; letter-spacing: -0.022em; }
+.callout { font-family: var(--font-text); font-size: 14px; line-height: 1.4286; font-weight: 400; letter-spacing: -0.016em; }
+.caption { font-family: var(--font-text); font-size: 12px; line-height: 1.3333; font-weight: 400; letter-spacing: -0.01em; }
+.code { font-family: var(--font-mono); font-size: 14px; line-height: 1.4286; font-weight: 400; letter-spacing: 0em; }
+
+/* Responsive sizes from the Orchard guidelines */
+@media (max-width: 1068px) { .hero { font-size: 56px; } }
+@media (max-width: 734px) { .hero { font-size: 40px; } .headline { font-size: 40px; } .headline-elevated { font-size: 40px; } .headline-reduced { font-size: 32px; } .intro { font-size: 19px; } }
+

@@ -1,3 +1,6 @@
-# Dashboard (coming soon)
+# Scoring dashboard (later)
 
-The interactive dashboard for exploring scores and evidence will live here.
+Reserved for an interactive scoring dashboard in a later stage of the project.
+
+The results website is in [`docs/`](../docs/) and is published with GitHub
+Pages: https://kamilszuberski-maker.github.io/transition-lens/
