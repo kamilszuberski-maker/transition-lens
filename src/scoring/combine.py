@@ -25,6 +25,7 @@ import re
 import pandas as pd
 
 from src import config
+from src.scoring.fields import ReportExtraction
 from src.scoring.hand_checks import apply_hand_checks
 
 INTERIM_TARGET_PARTS = ["target_year", "reduction_pct", "base_year", "scopes_covered", "target_type"]
@@ -72,6 +73,8 @@ def display_value(field_name: str, field: dict) -> str | None:
     value = field["value"]
     if field_name.endswith("_tco2e"):
         return f"{value:,.0f}"
+    if field_name.endswith("_per_kwh"):
+        return f"{value:g} g/kWh"
     if field_name.endswith("_pct"):
         return f"{value:g}%"
     return str(value)
@@ -81,7 +84,7 @@ def numbers_close(a, b, field_name: str) -> bool:
     """Are two numbers the same once rounding is allowed for?"""
     if a is None or b is None:
         return a is None and b is None
-    if field_name.endswith("_tco2e"):
+    if field_name.endswith(("_tco2e", "_per_kwh")):
         return abs(a - b) <= config.CONFLICT_TOLERANCE_RELATIVE * max(abs(a), abs(b))
     if field_name.endswith("_pct") or field_name == "reduction_pct":
         return abs(a - b) <= config.CONFLICT_TOLERANCE_PERCENTAGE_POINTS
@@ -131,7 +134,9 @@ def combine_field(field_name: str, results: list[dict], company_year: int | None
     same_year, notes = [], []
 
     for result in results:
-        field = result["fields"][field_name]
+        field = result["fields"].get(field_name)
+        if field is None:
+            continue  # this report was read before the field was added to fields.py
         file_year = result["fields"]["reporting_year"]["value"]
         if not has_value(field_name, field):
             if field["note"]:
@@ -215,8 +220,10 @@ def combine_company(company: str, results: list[dict]) -> dict:
     known_years = [year for year in years if year is not None]
     company_year = max(known_years) if known_years else None
 
+    # Every field in fields.py, in its order there. A field added after a
+    # report was read starts empty, so a hand check can still fill it in.
     fields = {}
-    for field_name in results[0]["fields"]:  # keeps the original field order
+    for field_name in ReportExtraction.model_fields:
         if field_name in DESCRIPTIVE_FIELDS:
             fields[field_name] = combine_descriptive_field(field_name, results, company_year)
         else:

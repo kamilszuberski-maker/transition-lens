@@ -25,10 +25,16 @@ window.TL_DATA = {
    "explain": "Emissions elsewhere in the value chain, such as gas sold to customers who burn it, or power bought from others and resold."
   },
   {
+   "key": "scope1_intensity_gco2e_per_kwh",
+   "short": "Per kWh",
+   "label": "Emissions per kWh",
+   "explain": "Scope 1 emissions for each kWh of power the company generated (for some companies, power and heat), in grams of CO2e. It shows how clean a company's own generation is, whatever its size. These figures were taken from the reports by hand, with the page and quote, because the first AI run didn't ask for them."
+  },
+  {
    "key": "renewable_generation_share_pct",
    "short": "Renewables",
    "label": "Renewable share of generation",
-   "explain": "Share of the electricity the company generated that came from renewable sources. It counts output (TWh), not installed capacity, and is only shown where the report states the percentage itself."
+   "explain": "Share of the energy the company generated that came from renewable sources. It counts output (TWh), not installed capacity. Where a report gives the figures but not the percentage, it was worked out by hand, with the sum shown."
   },
   {
    "key": "coal_phase_out_year",
@@ -61,6 +67,113 @@ window.TL_DATA = {
    "explain": "Whether the Science Based Targets initiative, an independent body, has checked the company's targets against what climate science requires."
   }
  ],
+ "scoring": {
+  "halves": [
+   {
+    "key": "now",
+    "label": "Where they are now"
+   },
+   {
+    "key": "heading",
+    "label": "Where they're heading"
+   }
+  ],
+  "default_weight_now": 50,
+  "measures": [
+   {
+    "key": "intensity",
+    "half": "now",
+    "field": "scope1_intensity_gco2e_per_kwh",
+    "label": "Emissions per kWh",
+    "short": "Per kWh",
+    "rule": "0 g of CO2e per kWh earns 100 points, falling in a straight line to 0 points at 213 g or more, the average for electricity generated in the EU in 2024.",
+    "sources": [
+     {
+      "name": "Ember, European Electricity Review 2025",
+      "url": "https://ember-energy.org/latest-insights/european-electricity-review-2025/five-years-of-progress/"
+     }
+    ]
+   },
+   {
+    "key": "renewables",
+    "half": "now",
+    "field": "renewable_generation_share_pct",
+    "label": "Renewable share",
+    "short": "Renewables",
+    "rule": "Points equal the percentage: 100% of generation from renewables earns 100 points.",
+    "sources": []
+   },
+   {
+    "key": "green_capex",
+    "half": "now",
+    "field": "taxonomy_aligned_capex_pct",
+    "label": "Green capex",
+    "short": "Green capex",
+    "rule": "Points equal the share of capital spending aligned with the EU Taxonomy.",
+    "sources": [
+     {
+      "name": "EU Taxonomy Regulation (EU) 2020/852",
+      "url": "https://eur-lex.europa.eu/eli/reg/2020/852/oj"
+     }
+    ]
+   },
+   {
+    "key": "net_zero",
+    "half": "heading",
+    "field": "net_zero_target_year",
+    "label": "Net-zero year",
+    "short": "Net zero",
+    "rule": "2040 or earlier earns 100 points, when the IEA's net-zero pathway has the world's power sector at net zero. 2050, which EU law already requires of the whole economy, earns 50. 2060 or later earns 0.",
+    "sources": [
+     {
+      "name": "IEA, Achieving Net Zero Electricity Sectors in G7 Members",
+      "url": "https://www.iea.org/reports/achieving-net-zero-electricity-sectors-in-g7-members/executive-summary"
+     },
+     {
+      "name": "European Climate Law, Regulation (EU) 2021/1119",
+      "url": "https://eur-lex.europa.eu/eli/reg/2021/1119/oj"
+     }
+    ]
+   },
+   {
+    "key": "interim_pace",
+    "half": "heading",
+    "field": "interim_target",
+    "label": "Interim target pace",
+    "short": "Target pace",
+    "rule": "The pace is the promised cut divided by the years from base year to target year. 7.6% a year or faster earns 100 points: SBTi guidance says an average utility must cut its emissions per kWh by 76% from 2020 to 2030 to stay on a 1.5°C path.",
+    "sources": [
+     {
+      "name": "SBTi, Setting science-based targets: a guide for electric utilities (2020)",
+      "url": "https://archive.wbcsd.org/contentwbc/download/9739/147091/1"
+     }
+    ]
+   },
+   {
+    "key": "coal_exit",
+    "half": "heading",
+    "field": "coal_phase_out_year",
+    "label": "Coal exit year",
+    "short": "Coal exit",
+    "rule": "2030 or earlier (or already out) earns 100 points, falling to 0 at 2040. The IEA's net-zero pathway phases out unabated coal power in advanced economies by 2030 and everywhere by 2040.",
+    "sources": [
+     {
+      "name": "IEA, Net Zero by 2050 (2021)",
+      "url": "https://www.iea.org/reports/net-zero-by-2050"
+     }
+    ]
+   },
+   {
+    "key": "sbti",
+    "half": "heading",
+    "field": "sbti_validated",
+    "label": "SBTi-validated",
+    "short": "SBTi",
+    "rule": "Targets validated by the Science Based Targets initiative earn 100 points; otherwise 0.",
+    "sources": []
+   }
+  ]
+ },
  "quote_checks": {
   "exact": "The quote appears word for word on the cited page.",
   "close": "At least 80% of the quote's words appear on the cited page. This is common for tables, whose text comes out of the PDF jumbled.",
@@ -70,12 +183,12 @@ window.TL_DATA = {
   "not checked": "The report wasn't available when the site was built, so the quote wasn't checked."
  },
  "coverage": {
-  "total": 72,
-  "found": 61,
-  "conflict": 1,
-  "missing": 10,
-  "quotes_verified": 61,
-  "hand_checked": 2
+  "total": 80,
+  "found": 76,
+  "conflict": 0,
+  "missing": 4,
+  "quotes_verified": 76,
+  "hand_checked": 18
  },
  "findings": [
   {
@@ -85,8 +198,8 @@ window.TL_DATA = {
   },
   {
    "topic": "Coal",
-   "number": "4 of 8",
-   "text": "report a coal exit year of 2030 or earlier: RWE, E.ON, ENGIE and Ørsted. Iberdrola, Enel, EDP and PGE don't state a year."
+   "number": "6 of 8",
+   "text": "report a coal exit year of 2030 or earlier: RWE, E.ON, Iberdrola, ENGIE, Ørsted and EDP. Enel and PGE don't state a year."
   },
   {
    "topic": "Net zero",
@@ -183,9 +296,41 @@ window.TL_DATA = {
      "ai_answer": null,
      "note": "19.47 million t CO2e (2025) converted to 19,470,000 t. Covers categories 1-7, 9, 10, 11, 13 and 15. Categories 8, 12 and 14 are stated as not relevant and not reported."
     },
+    "scope1_intensity_gco2e_per_kwh": {
+     "status": "found",
+     "short": "415 g/kWh",
+     "full": "415 g CO2e per kWh",
+     "number": 415.0,
+     "file": "RWE_Annual_Report_2025.pdf",
+     "report": "Annual Report 2025 (incl. Group Sustainability Statement)",
+     "page": 115,
+     "link_page": 115,
+     "url": "https://www.rwe.com/-/media/RWE/documents/05-investor-relations/finanzkalendar-und-veroeffentlichungen/2025-GJ/RWE-Annual-Report-2025.pdf#page=115",
+     "opens_page": true,
+     "quote": "the reduction of our CO2 emissions per megawatt hour of electricity generated (specific emissions) to 0.415 metric tons from 0.447 metric tons",
+     "check": "exact",
+     "hand_checked": true,
+     "reason": "RWE reports 0.415 tonnes of CO2 per MWh of electricity generated, which is 415 g per kWh. It counts CO2 from RWE's power stations.",
+     "ai_answer": "no value",
+     "note": null
+    },
     "renewable_generation_share_pct": {
-     "status": "missing",
-     "note": "[RWE_Annual_Report_2025.pdf] No renewable generation share is stated. p.113 reports 'RWE renewable energy production' of 50,530,705 MWh and non-renewable energy production of 71,811,507 MWh. A share is not given and was not calculated. | [RWE_Supplementary_Sustainability_Report_2025.pdf] No renewable generation share is stated in the attached pages."
+     "status": "found",
+     "short": "41.3%",
+     "full": "41.3%",
+     "number": 41.3,
+     "file": "RWE_Annual_Report_2025.pdf",
+     "report": "Annual Report 2025 (incl. Group Sustainability Statement)",
+     "page": 113,
+     "link_page": 113,
+     "url": "https://www.rwe.com/-/media/RWE/documents/05-investor-relations/finanzkalendar-und-veroeffentlichungen/2025-GJ/RWE-Annual-Report-2025.pdf#page=113",
+     "opens_page": true,
+     "quote": "RWE renewable energy production MWh 50,530,705 48,796,356 RWE non-renewable energy production1 MWh 71,811,507 69,004,779",
+     "check": "exact",
+     "hand_checked": true,
+     "reason": "RWE doesn't state the share as a percentage, so it is calculated from its production figures: 50,530,705 MWh renewable out of 122,342,212 MWh in total = 41.3%.",
+     "ai_answer": "no value",
+     "note": null
     },
     "coal_phase_out_year": {
      "status": "found",
@@ -277,6 +422,57 @@ window.TL_DATA = {
      "ai_answer": null,
      "note": "Near-term (2030) and long-term (2040) Scope 1-3 GHG reduction targets were validated by the SBTi."
     }
+   },
+   "score": {
+    "measures": {
+     "intensity": {
+      "value": 415.0,
+      "stated": true,
+      "points": 0.0,
+      "detail": "415 g/kWh"
+     },
+     "renewables": {
+      "value": 41.3,
+      "stated": true,
+      "points": 41.3,
+      "detail": "41.3%"
+     },
+     "green_capex": {
+      "value": 94.0,
+      "stated": true,
+      "points": 94.0,
+      "detail": "94%"
+     },
+     "net_zero": {
+      "value": 2040,
+      "stated": true,
+      "points": 100.0,
+      "detail": "2040"
+     },
+     "interim_pace": {
+      "value": 8.8875,
+      "stated": true,
+      "points": 100.0,
+      "detail": "−71.1% from 2022 to 2030 (8 years) = 8.9% a year"
+     },
+     "coal_exit": {
+      "value": 2030,
+      "stated": true,
+      "points": 100.0,
+      "detail": "2030"
+     },
+     "sbti": {
+      "value": 1,
+      "stated": true,
+      "points": 100.0,
+      "detail": "Yes"
+     }
+    },
+    "halves": {
+     "now": 45.1,
+     "heading": 100.0
+    },
+    "total": 72.5
    }
   },
   {
@@ -357,9 +553,41 @@ window.TL_DATA = {
      "ai_answer": null,
      "note": "Market-based total chosen (used by E.ON for management control): 58.38 Mt = 58,380,000 t. The location-based total is 58.93 Mt (58,930,000 t). Categories covered: purchased power sold to end-customers (fuel- and energy-related activities); combustion of natural gas sold (use of sold products); purchased goods and services incl. capital goods; downstream leased assets (power/heat generation); employee commuting; upstream leased assets (vehicles); business travel. The other seven categories are not reported as immaterial. | Also stated in EON_Sustainability_Factbook_2025.pdf p.18: 58,380,000"
     },
+    "scope1_intensity_gco2e_per_kwh": {
+     "status": "found",
+     "short": "98 g/kWh",
+     "full": "98 g CO2e per kWh",
+     "number": 98.0,
+     "file": "EON_Sustainability_Factbook_2025.pdf",
+     "report": "Sustainability Factbook 2025",
+     "page": 27,
+     "link_page": 27,
+     "url": "https://annualreport.eon.com/content/dam/eon-annualreport/documents/en/EON%20Sustainability%20Factbook%202025.pdf#page=27",
+     "opens_page": true,
+     "quote": "Scope 1 Power Generation1 (metric tons of CO2e per GWh) 98 91",
+     "check": "exact",
+     "hand_checked": true,
+     "reason": "98 tonnes per GWh is 98 g per kWh. E.ON says the figure covers its share of the power from combined heat and power plants and local renewable assets; it no longer runs large power stations.",
+     "ai_answer": "no value",
+     "note": null
+    },
     "renewable_generation_share_pct": {
-     "status": "missing",
-     "note": "[EON_Integrated_Annual_Report_2025.pdf] No renewable share of electricity generation is stated. p.101 says E.ON produced 13 million MWh of energy (power and heat) in own units in 2025, of which 6 million MWh was renewable. This is energy rather than electricity only, and no percentage is given, so it was not calculated. | [EON_Sustainability_Factbook_2025.pdf] Ambiguous, so left null. The Power Generation table on p.27 shows 'Renewable (Onshore Wind, Hydropower, Photovoltaic)' at 25.1%, but it separately lists 'Bio-Based Solid and Gaseous Fuels' at 40.1%, which are also renewable. The PAI scorecard (p.52) says 6 of 13 million MWh of energy produced was renewable, and p.53 shows non-renewable energy production at 47%. That figure covers energy (incl. heat), not electricity only."
+     "status": "found",
+     "short": "53%",
+     "full": "53%",
+     "number": 53.0,
+     "file": "EON_Sustainability_Factbook_2025.pdf",
+     "report": "Sustainability Factbook 2025",
+     "page": 53,
+     "link_page": 53,
+     "url": "https://annualreport.eon.com/content/dam/eon-annualreport/documents/en/EON%20Sustainability%20Factbook%202025.pdf#page=53",
+     "opens_page": true,
+     "quote": "Non-renewable energy production 47 43 percent",
+     "check": "exact",
+     "hand_checked": true,
+     "reason": "E.ON states that 47% of its energy production is non-renewable, so 53% is renewable. This covers heat as well as power, like the figures for RWE and ENGIE. Counting power only, its factbook (p.27) gives 65%: 25.1% wind, hydro and solar plus 40.1% biomass and biogas.",
+     "ai_answer": "no value",
+     "note": null
     },
     "coal_phase_out_year": {
      "status": "found",
@@ -451,6 +679,57 @@ window.TL_DATA = {
      "ai_answer": null,
      "note": "Validated: the near-term 2030 targets (Scope 1 and 2 reduction aligned with 1.5°C). The long-term 2040/2050 targets are described as geared to the EU climate-neutrality target, not SBTi-validated. | Also stated in EON_Sustainability_Factbook_2025.pdf p.21: True"
     }
+   },
+   "score": {
+    "measures": {
+     "intensity": {
+      "value": 98.0,
+      "stated": true,
+      "points": 54.0,
+      "detail": "98 g/kWh"
+     },
+     "renewables": {
+      "value": 53.0,
+      "stated": true,
+      "points": 53.0,
+      "detail": "53%"
+     },
+     "green_capex": {
+      "value": 78.0,
+      "stated": true,
+      "points": 78.0,
+      "detail": "78%"
+     },
+     "net_zero": {
+      "value": 2050,
+      "stated": true,
+      "points": 50.0,
+      "detail": "2050"
+     },
+     "interim_pace": {
+      "value": 4.545454545454546,
+      "stated": true,
+      "points": 59.8,
+      "detail": "−50% from 2019 to 2030 (11 years) = 4.5% a year"
+     },
+     "coal_exit": {
+      "value": 2030,
+      "stated": true,
+      "points": 100.0,
+      "detail": "2030"
+     },
+     "sbti": {
+      "value": 1,
+      "stated": true,
+      "points": 100.0,
+      "detail": "Yes"
+     }
+    },
+    "halves": {
+     "now": 61.67,
+     "heading": 77.45
+    },
+    "total": 69.6
    }
   },
   {
@@ -531,6 +810,24 @@ window.TL_DATA = {
      "ai_answer": null,
      "note": "Converted 25,210 kt to 25,210,000 t. The figure excludes discontinued operations; including them it would be 30,013 kt. The categories covered are not itemised on these pages. | Also stated in Iberdrola_Sustainability_Report_2025.pdf p.49: 25,209,659"
     },
+    "scope1_intensity_gco2e_per_kwh": {
+     "status": "found",
+     "short": "39 g/kWh",
+     "full": "39 g CO2e per kWh",
+     "number": 39.0,
+     "file": "Iberdrola_Integrated_Report_2025.pdf",
+     "report": "Integrated Report 2025 (published March 2026; summary report, no ESRS statement)",
+     "page": 45,
+     "link_page": 45,
+     "url": "https://www.iberdrola.com/shareholders-investors/operational-financial-information/annual-reports",
+     "opens_page": false,
+     "quote": "the emissions intensity of electricity generation, which in 2010 amounted to 250 g CO2/kWh and stood at 39 g CO2/kWh in 2025",
+     "check": "exact",
+     "hand_checked": true,
+     "reason": "Iberdrola's figure for its continuing businesses, which matches its other 2025 figures such as Scope 1. Including the businesses it is selling, it would be 60 g, as the report's footnote says.",
+     "ai_answer": "no value",
+     "note": null
+    },
     "renewable_generation_share_pct": {
      "status": "found",
      "short": "68%",
@@ -550,8 +847,22 @@ window.TL_DATA = {
      "note": "68% is the renewable share of net production (GWh) in the p.7 chart. The remainder is 17% nuclear, 10% combined cycle and 5% cogeneration. Emission-free production (including nuclear) is 85% (p.11). p.31 labels the full 129,043 GWh as 'renewable production', which appears inconsistent with this chart."
     },
     "coal_phase_out_year": {
-     "status": "missing",
-     "note": "[Iberdrola_Integrated_Report_2025.pdf] Coal is not mentioned on the attached pages. The 2025 generation mix shows no coal (renewables, nuclear, combined cycle, cogeneration; p.7), but no exit year is stated. | [Iberdrola_Sustainability_Report_2025.pdf] p.36 mentions the 'closing of the last coal-fired plants, in Lada and Velilla' but gives no year. p.45 shows coal fuel consumption of 0 MWh in both 2024 and 2025. No exit year is stated in these pages."
+     "status": "found",
+     "short": "2024",
+     "full": "2024",
+     "number": 2024,
+     "file": "Iberdrola_Sustainability_Report_2025.pdf",
+     "report": "Sustainability Report 2025 (incl. ESRS Sustainability Statement)",
+     "page": 45,
+     "link_page": 45,
+     "url": "https://www.iberdrola.com/shareholders-investors/operational-financial-information/annual-reports",
+     "opens_page": false,
+     "quote": "Fuel consumption from coal and coal products (MWh) 0 0",
+     "check": "exact",
+     "hand_checked": true,
+     "reason": "Iberdrola has already left coal: it burned none in 2024 or 2025 (this page), and its Sustainability Report (p.36) says its last coal plants, Lada and Velilla, have closed. The report doesn't give the closure year, so 2024 is recorded, meaning 'by 2024 at the latest'.",
+     "ai_answer": "no value",
+     "note": null
     },
     "taxonomy_aligned_capex_pct": {
      "status": "found",
@@ -591,9 +902,9 @@ window.TL_DATA = {
     },
     "interim_target": {
      "status": "found",
-     "short": "Target by 2030",
-     "full": "Target by 2030 · no reduction percentage stated · Scopes 1+2",
-     "number": null,
+     "short": "−100% by 2030",
+     "full": "−100% by 2030 · vs 2020 · Scopes 1+2 · absolute target",
+     "number": 100,
      "file": "Iberdrola_Integrated_Report_2025.pdf",
      "report": "Integrated Report 2025 (published March 2026; summary report, no ESRS statement)",
      "page": 76,
@@ -602,10 +913,10 @@ window.TL_DATA = {
      "opens_page": false,
      "quote": "“Iberdrola, S.A.” undertakes to use its best endeavours to meet its goal of achieving carbon neutrality for its Scope 1 and Scope 2 emissions by 2030.",
      "check": "exact",
-     "hand_checked": false,
-     "reason": null,
-     "ai_answer": null,
-     "note": "This is a carbon-neutrality goal, not a stated percentage reduction, so reduction_pct, base_year and target_type are left null. Attachment pages 11 and 13 describe the 2030 goal as 'CO2eq neutrality for Scope 1' only. p.42 gives a 2030 intensity target of 'Carbon Neutral' defined as <10 g CO2/kWh for generation, versus 39.2 g in 2025. The commitments are described as aspirational."
+     "hand_checked": true,
+     "reason": "Iberdrola aims to be carbon neutral in Scopes 1 and 2 by 2030 but states no percentage. For scoring, this counts as a 100% cut from 2020, the base year Iberdrola measures its progress from (Sustainability Report p.36). 'Carbon neutral' may allow offsets for the last emissions; Iberdrola's plan aims for under 10 g CO2 per kWh by 2030 (Sustainability Report p.34).",
+     "ai_answer": "no % by 2030 Scopes 1+2, p.76 of Iberdrola_Integrated_Report_2025.pdf",
+     "note": null
     },
     "sbti_validated": {
      "status": "found",
@@ -625,6 +936,57 @@ window.TL_DATA = {
      "ai_answer": null,
      "note": "p.44 states that the trajectory (Scope 1 neutrality by 2030, net zero across all scopes before 2040) was certified by SBTi as consistent with the Paris Agreement. p.42 lists 'Comply with SBTi milestone by 2030 and 2040' and notes that subsidiary Neoenergia obtained SBTi endorsement. | Also stated in Iberdrola_Sustainability_Report_2025.pdf p.34: True"
     }
+   },
+   "score": {
+    "measures": {
+     "intensity": {
+      "value": 39.0,
+      "stated": true,
+      "points": 81.7,
+      "detail": "39 g/kWh"
+     },
+     "renewables": {
+      "value": 68.0,
+      "stated": true,
+      "points": 68.0,
+      "detail": "68%"
+     },
+     "green_capex": {
+      "value": 92.9,
+      "stated": true,
+      "points": 92.9,
+      "detail": "92.9%"
+     },
+     "net_zero": {
+      "value": 2040,
+      "stated": true,
+      "points": 100.0,
+      "detail": "2040"
+     },
+     "interim_pace": {
+      "value": 10.0,
+      "stated": true,
+      "points": 100.0,
+      "detail": "−100% from 2020 to 2030 (10 years) = 10.0% a year"
+     },
+     "coal_exit": {
+      "value": 2024,
+      "stated": true,
+      "points": 100.0,
+      "detail": "2024"
+     },
+     "sbti": {
+      "value": 1,
+      "stated": true,
+      "points": 100.0,
+      "detail": "Yes"
+     }
+    },
+    "halves": {
+     "now": 80.87,
+     "heading": 100.0
+    },
+    "total": 90.4
    }
   },
   {
@@ -697,6 +1059,24 @@ window.TL_DATA = {
      "reason": null,
      "ai_answer": null,
      "note": "Converted 40.74 MtCO2eq to 40,740,000 t. Categories reported: 1, 2, 3, 4, 6, 7 and 11."
+    },
+    "scope1_intensity_gco2e_per_kwh": {
+     "status": "found",
+     "short": "97 g/kWh",
+     "full": "97 g CO2e per kWh",
+     "number": 97.0,
+     "file": "Enel_Integrated_Annual_Report_2025.pdf",
+     "report": "Integrated Annual Report 2025 (incl. Sustainability Statement)",
+     "page": 148,
+     "link_page": 148,
+     "url": "https://www.enel.com/content/dam/enel-com/documenti/investitori/informazioni-finanziarie/2025/annuali/en/integrated-annual-report_2025.pdf#page=148",
+     "opens_page": true,
+     "quote": "Scope 1 GHG emissions Intensity relating to Power Generation (SBTi) gCO2eq/kWh 97 101",
+     "check": "exact",
+     "hand_checked": true,
+     "reason": "Enel's own figure for Scope 1 emissions per kWh of power generated, the measure its SBTi-validated target uses.",
+     "ai_answer": "no value",
+     "note": null
     },
     "renewable_generation_share_pct": {
      "status": "found",
@@ -792,6 +1172,57 @@ window.TL_DATA = {
      "ai_answer": null,
      "note": "The four 2030 and 2040 targets are SBTi validated: Scope 1 generation intensity, Scope 1+3 integrated power intensity, absolute Scope 3 gas sales, and additional Scope 1, 2 and 3. The new 2028 short-term targets come from the strategic plan and are not SBTi validated."
     }
+   },
+   "score": {
+    "measures": {
+     "intensity": {
+      "value": 97.0,
+      "stated": true,
+      "points": 54.5,
+      "detail": "97 g/kWh"
+     },
+     "renewables": {
+      "value": 68.8,
+      "stated": true,
+      "points": 68.8,
+      "detail": "68.8%"
+     },
+     "green_capex": {
+      "value": 86.6,
+      "stated": true,
+      "points": 86.6,
+      "detail": "86.6%"
+     },
+     "net_zero": {
+      "value": 2040,
+      "stated": true,
+      "points": 100.0,
+      "detail": "2040"
+     },
+     "interim_pace": {
+      "value": 6.153846153846154,
+      "stated": true,
+      "points": 81.0,
+      "detail": "−80% from 2017 to 2030 (13 years) = 6.2% a year"
+     },
+     "coal_exit": {
+      "value": null,
+      "stated": false,
+      "points": 0.0,
+      "detail": "Not stated"
+     },
+     "sbti": {
+      "value": 1,
+      "stated": true,
+      "points": 100.0,
+      "detail": "Yes"
+     }
+    },
+    "halves": {
+     "now": 69.97,
+     "heading": 70.25
+    },
+    "total": 70.1
    }
   },
   {
@@ -865,9 +1296,41 @@ window.TL_DATA = {
      "ai_answer": null,
      "note": "122.6 Mt CO2e converted to 122,600,000 t. Covers categories 3.1, 3.2, 3.3 (incl. 3.3.D), 3.6, 3.7, 3.11 and 3.15. Categories 3.4, 3.5, 3.8, 3.9, 3.10, 3.12, 3.13 and 3.14 are excluded as not significant or not relevant (p.124)."
     },
+    "scope1_intensity_gco2e_per_kwh": {
+     "status": "found",
+     "short": "121 g/kWh",
+     "full": "121 g CO2e per kWh",
+     "number": 121.0,
+     "file": "ENGIE_Universal_Registration_Document_2025.pdf",
+     "report": "Universal Registration Document 2025 (incl. Sustainability Statement)",
+     "page": 122,
+     "link_page": 122,
+     "url": "https://www.engie.com/app/uploads/2026/03/ENGIE_DEU_2025_UK.pdf#page=122",
+     "opens_page": true,
+     "quote": "The carbon intensity of energy production (Scope 1) was 121kg CO2 eq./MWh eq. in 2025",
+     "check": "exact",
+     "hand_checked": true,
+     "reason": "121 kg per MWh is 121 g per kWh. ENGIE's figure covers the heat it produces as well as electricity ('MWh eq.').",
+     "ai_answer": "no value",
+     "note": null
+    },
     "renewable_generation_share_pct": {
-     "status": "missing",
-     "note": "[ENGIE_Universal_Registration_Document_2025.pdf] No renewable generation share percentage is stated. p.121 gives absolute 2025 production: renewable Scope 1 88,911 GWh vs non-renewable Scope 1 86,305 GWh, and renewable Scope 3 16,889 GWh vs non-renewable Scope 3 70,946 GWh. No percentage was calculated from these. p.40 gives a renewable CAPACITY share of 50%, which does not count."
+     "status": "found",
+     "short": "50.7%",
+     "full": "50.7%",
+     "number": 50.7,
+     "file": "ENGIE_Universal_Registration_Document_2025.pdf",
+     "report": "Universal Registration Document 2025 (incl. Sustainability Statement)",
+     "page": 121,
+     "link_page": 121,
+     "url": "https://www.engie.com/app/uploads/2026/03/ENGIE_DEU_2025_UK.pdf#page=121",
+     "opens_page": true,
+     "quote": "Renewable energy production – Scope 1 (GWh) 88,911 90,697 ... Non-renewable energy production – Scope 1 (GWh) 86,305 100,559",
+     "check": "exact",
+     "hand_checked": true,
+     "reason": "ENGIE doesn't state the share of its generation as a percentage (its 50% figure is for capacity), so it is calculated from its own plants: 88,911 GWh renewable out of 175,216 GWh = 50.7%. This includes heat as well as power.",
+     "ai_answer": "no value",
+     "note": null
     },
     "coal_phase_out_year": {
      "status": "found",
@@ -959,6 +1422,57 @@ window.TL_DATA = {
      "ai_answer": null,
      "note": "Three 2017-2030 targets are validated: -66% carbon intensity of energy production (Scopes 1 and 2); -56% intensity of energy sales (Scopes 1, 3.3.D, 3.15); -32.5% other Scope 3 emissions. The validation is at well-below 2°C, not 1.5°C."
     }
+   },
+   "score": {
+    "measures": {
+     "intensity": {
+      "value": 121.0,
+      "stated": true,
+      "points": 43.2,
+      "detail": "121 g/kWh"
+     },
+     "renewables": {
+      "value": 50.7,
+      "stated": true,
+      "points": 50.7,
+      "detail": "50.7%"
+     },
+     "green_capex": {
+      "value": 61.0,
+      "stated": true,
+      "points": 61.0,
+      "detail": "61%"
+     },
+     "net_zero": {
+      "value": 2045,
+      "stated": true,
+      "points": 75.0,
+      "detail": "2045"
+     },
+     "interim_pace": {
+      "value": 5.076923076923077,
+      "stated": true,
+      "points": 66.8,
+      "detail": "−66% from 2017 to 2030 (13 years) = 5.1% a year"
+     },
+     "coal_exit": {
+      "value": 2027,
+      "stated": true,
+      "points": 100.0,
+      "detail": "2027"
+     },
+     "sbti": {
+      "value": 1,
+      "stated": true,
+      "points": 100.0,
+      "detail": "Yes"
+     }
+    },
+    "halves": {
+     "now": 51.63,
+     "heading": 85.45
+    },
+    "total": 68.5
    }
   },
   {
@@ -1031,6 +1545,24 @@ window.TL_DATA = {
      "reason": null,
      "ai_answer": null,
      "note": "Covers categories C1-C7, C9 and C11. The company states C8, C10 and C12-C15 are not relevant (p.80). The 2024 figure is restated; its trailing '4' is a footnote marker. The C2 figure reflects a methodology change."
+    },
+    "scope1_intensity_gco2e_per_kwh": {
+     "status": "found",
+     "short": "4 g/kWh",
+     "full": "4 g CO2e per kWh",
+     "number": 4.0,
+     "file": "Orsted_Annual_Report_2025.pdf",
+     "report": "Annual Report 2025 (incl. Sustainability Statements)",
+     "page": 31,
+     "link_page": 31,
+     "url": "https://cdn.orsted.com/-/media/annual-2025/annual-report-2025.pdf?rev=34ff0f324dc1429bac1bc84382c30a9d#page=31",
+     "opens_page": true,
+     "quote": "Our scope 1 and 2 greenhouse gas intensity decreased to 4 g CO 2e/kWh in 2025",
+     "check": "exact",
+     "hand_checked": true,
+     "reason": "Ørsted only reports Scopes 1 and 2 together. Its Scope 2 emissions are under 1% of the total (736 t against 184,732 t of Scope 1), so this is in effect its Scope 1 figure.",
+     "ai_answer": "no value",
+     "note": null
     },
     "renewable_generation_share_pct": {
      "status": "found",
@@ -1140,6 +1672,57 @@ window.TL_DATA = {
      "ai_answer": null,
      "note": "The 2030 near-term targets and the 2040 net-zero/long-term targets (scope 1-2 intensity, scope 1-3 intensity, scope 3 and C11 absolute) are listed as SBTi-validated (attachment pages 5, 6 and 10)."
     }
+   },
+   "score": {
+    "measures": {
+     "intensity": {
+      "value": 4.0,
+      "stated": true,
+      "points": 98.1,
+      "detail": "4 g/kWh"
+     },
+     "renewables": {
+      "value": 99.0,
+      "stated": true,
+      "points": 99.0,
+      "detail": "99%"
+     },
+     "green_capex": {
+      "value": 99.0,
+      "stated": true,
+      "points": 99.0,
+      "detail": "99%"
+     },
+     "net_zero": {
+      "value": 2040,
+      "stated": true,
+      "points": 100.0,
+      "detail": "2040"
+     },
+     "interim_pace": {
+      "value": 8.0,
+      "stated": true,
+      "points": 100.0,
+      "detail": "−96% from 2018 to 2030 (12 years) = 8.0% a year"
+     },
+     "coal_exit": {
+      "value": 2024,
+      "stated": true,
+      "points": 100.0,
+      "detail": "2024"
+     },
+     "sbti": {
+      "value": 1,
+      "stated": true,
+      "points": 100.0,
+      "detail": "Yes"
+     }
+    },
+    "halves": {
+     "now": 98.7,
+     "heading": 100.0
+    },
+    "total": 99.3
    }
   },
   {
@@ -1220,49 +1803,59 @@ window.TL_DATA = {
      "ai_answer": null,
      "note": "2025 column. Converted 6,826 ktCO2e to 6,826,000 tCO2e. Categories reported: 1-7, 11 and 15. Categories 8, 9, 10, 12, 13 and 14 are not reported ('-'). | Also stated in EDP_Additional_Sustainability_Indicators_2025.pdf p.25: 6,825,707"
     },
+    "scope1_intensity_gco2e_per_kwh": {
+     "status": "found",
+     "short": "46 g/kWh",
+     "full": "46 g CO2e per kWh",
+     "number": 46.0,
+     "file": "EDP_Integrated_Annual_Report_2025.pdf",
+     "report": "Integrated Annual Report 2025 (incl. Sustainability Statement)",
+     "page": 525,
+     "link_page": 525,
+     "url": "https://edp.com/sites/default/files/document/2026-03/EDP_2025IntegratedAnnualReport.pdf#page=525",
+     "opens_page": true,
+     "quote": "Specific CO2 emissions Global g/kWh 46 25",
+     "check": "exact",
+     "hand_checked": true,
+     "reason": "EDP's CO2 per kWh across all its generation. Its headline figure of 51 g (p.82) also includes Scope 2, so 46 g is used to match the other companies.",
+     "ai_answer": "no value",
+     "note": null
+    },
     "renewable_generation_share_pct": {
-     "status": "conflict",
-     "note": "CONFLICT between reports: 87% in EDP_Additional_Sustainability_Indicators_2025.pdf p.27; 89.1% in EDP_Integrated_Annual_Report_2025.pdf p.522",
-     "candidates": [
-      {
-       "short": "87%",
-       "full": "87%",
-       "number": 87.0,
-       "file": "EDP_Additional_Sustainability_Indicators_2025.pdf",
-       "report": "Additional Sustainability Indicators 2025",
-       "page": 27,
-       "link_page": 27,
-       "url": "https://edp.com/sites/default/files/document/2026-05/AdditionalSustainabilityIndicators2025.pdf#page=27",
-       "opens_page": true,
-       "quote": "Total generation mix: 87% renewable 2025.",
-       "check": "exact",
-       "hand_checked": false,
-       "reason": null,
-       "ai_answer": null,
-       "note": "The same page also says 'Group energy mix: 87% renewable in 2025'. The figure is given within the non-renewable energy consumption note, but it is explicitly labelled as the generation mix."
-      },
-      {
-       "short": "89.1%",
-       "full": "89.1%",
-       "number": 89.1,
-       "file": "EDP_Integrated_Annual_Report_2025.pdf",
-       "report": "Integrated Annual Report 2025 (incl. Sustainability Statement)",
-       "page": 522,
-       "link_page": 522,
-       "url": "https://edp.com/sites/default/files/document/2026-03/EDP_2025IntegratedAnnualReport.pdf#page=522",
-       "opens_page": true,
-       "quote": "Share generation ... Renewable % 89.1 94.8",
-       "check": "exact",
-       "hand_checked": false,
-       "reason": null,
-       "ai_answer": null,
-       "note": "Gross generation share for 2025. The same page shows a share of net generation from renewable sources of 89% (57.4 of 64.2 TWh). p.596 says 'approximately 90%'. The installed capacity share (87%) was not used."
-      }
-     ]
+     "status": "found",
+     "short": "89%",
+     "full": "89%",
+     "number": 89.0,
+     "file": "EDP_Integrated_Annual_Report_2025.pdf",
+     "report": "Integrated Annual Report 2025 (incl. Sustainability Statement)",
+     "page": 584,
+     "link_page": 584,
+     "url": "https://edp.com/sites/default/files/document/2026-03/EDP_2025IntegratedAnnualReport.pdf#page=584",
+     "opens_page": true,
+     "quote": "Renewable generation: 89%.",
+     "check": "exact",
+     "hand_checked": true,
+     "reason": "EDP's reports give two figures: 87% for its 'total generation mix' (Additional Sustainability Indicators, p.27) and 89%. 89% is used because the main annual report gives it as the renewable share of generation in more than one place (also p.62).",
+     "ai_answer": "different values in different reports (87.0 on p.27 of EDP_Additional_Sustainability_Indicators_2025.pdf; 89.1 on p.522 of EDP_Integrated_Annual_Report_2025.pdf)",
+     "note": null
     },
     "coal_phase_out_year": {
-     "status": "missing",
-     "note": "[EDP_Additional_Sustainability_Indicators_2025.pdf] No coal phase-out commitment year is stated. p.25 says Portugal coal (Sines) was decommissioned in November 2023 and that the remaining thermal capacity is gas CCGT. However, attachment pages 7-8 mention increased coal generation in 2025 (Soto III, Los Barrios) and the conversion of Aboño from coal to gas, so a full group coal exit is not established. | [EDP_Integrated_Annual_Report_2025.pdf] No committed coal exit year is stated. p.78 lists the action 'Near 0 coal-fired generation 2020-2025', but residual coal plants remain: Los Barrios and Soto III 'await response on closure requests'. Technology conversion plans to eliminate residual coal run 2025-2040. Coal made up 0.7% of 2025 generation (p.68)."
+     "status": "found",
+     "short": "2025",
+     "full": "2025",
+     "number": 2025,
+     "file": "EDP_Integrated_Annual_Report_2025.pdf",
+     "report": "Integrated Annual Report 2025 (incl. Sustainability Statement)",
+     "page": 78,
+     "link_page": 78,
+     "url": "https://edp.com/sites/default/files/document/2026-03/EDP_2025IntegratedAnnualReport.pdf#page=78",
+     "opens_page": true,
+     "quote": "Near 0 coal-fired generation 2020-2025 ... Residual coal generation: Los Barrios and Soto III await response on closure requests.",
+     "check": "exact",
+     "hand_checked": true,
+     "reason": "EDP's transition plan sets 2020–2025 for reaching near-zero coal generation. Its last two coal plants, Los Barrios and Soto III, are waiting for the authorities to approve their closure, so 2025 is recorded as the planned exit year.",
+     "ai_answer": "no value",
+     "note": null
     },
     "taxonomy_aligned_capex_pct": {
      "status": "found",
@@ -1336,6 +1929,57 @@ window.TL_DATA = {
      "ai_answer": null,
      "note": "Near-term 2030 and long-term/net-zero 2040 targets covering Scope 1, 2 and 3 were validated in 2023. The report notes that the 2024 baseline recalculation will require the targets to be revisited, a process not yet started. | Also stated in EDP_Additional_Sustainability_Indicators_2025.pdf p.25: True"
     }
+   },
+   "score": {
+    "measures": {
+     "intensity": {
+      "value": 46.0,
+      "stated": true,
+      "points": 78.4,
+      "detail": "46 g/kWh"
+     },
+     "renewables": {
+      "value": 89.0,
+      "stated": true,
+      "points": 89.0,
+      "detail": "89%"
+     },
+     "green_capex": {
+      "value": 92.9,
+      "stated": true,
+      "points": 92.9,
+      "detail": "92.9%"
+     },
+     "net_zero": {
+      "value": 2040,
+      "stated": true,
+      "points": 100.0,
+      "detail": "2040"
+     },
+     "interim_pace": {
+      "value": 9.5,
+      "stated": true,
+      "points": 100.0,
+      "detail": "−95% from 2020 to 2030 (10 years) = 9.5% a year"
+     },
+     "coal_exit": {
+      "value": 2025,
+      "stated": true,
+      "points": 100.0,
+      "detail": "2025"
+     },
+     "sbti": {
+      "value": 1,
+      "stated": true,
+      "points": 100.0,
+      "detail": "Yes"
+     }
+    },
+    "halves": {
+     "now": 86.77,
+     "heading": 100.0
+    },
+    "total": 93.4
    }
   },
   {
@@ -1409,9 +2053,41 @@ window.TL_DATA = {
      "ai_answer": null,
      "note": "Covers categories 1-7 and 9-11. Categories 8 and 12-15 are reported as n/a (p.255). Category 3 dominates at 21,299,272 t."
     },
+    "scope1_intensity_gco2e_per_kwh": {
+     "status": "found",
+     "short": "752 g/kWh",
+     "full": "752 g CO2e per kWh",
+     "number": 752.0,
+     "file": "PGE_Management_Board_Report_2025.pdf",
+     "report": "Management Board's Report on Activities 2025 (incl. Sustainability Statement)",
+     "page": 66,
+     "link_page": 66,
+     "url": "https://www.gkpge.pl/en/content/download/1c17c9bb500a8cc7ea488bc573451f3e/file/pge_sz_2025_en.pdf?inLanguage=eng-GB&version=3&contentId=231076#page=66",
+     "opens_page": true,
+     "quote": "Electricity generation, net TWh 55.20 56.16 56.77 66.13 68.95 ... Heat production PJ 51.23 48.42 50.25 52.79 56.77",
+     "check": "exact",
+     "hand_checked": true,
+     "reason": "PGE doesn't report its emissions per kWh, so this is calculated: Scope 1 emissions of 52.2 Mt divided by its net electricity (55.20 TWh) plus heat (51.23 PJ, which is 14.23 TWh) gives 752 g per kWh. Counting electricity only, it would be 946 g.",
+     "ai_answer": "no value",
+     "note": null
+    },
     "renewable_generation_share_pct": {
-     "status": "missing",
-     "note": "[PGE_Management_Board_Report_2025.pdf] No renewable generation share percentage is stated. p.64 gives net generation of 55.20 TWh, including RES generation of 2.41 TWh. The share is not stated, so it was not calculated."
+     "status": "found",
+     "short": "4.4%",
+     "full": "4.4%",
+     "number": 4.4,
+     "file": "PGE_Management_Board_Report_2025.pdf",
+     "report": "Management Board's Report on Activities 2025 (incl. Sustainability Statement)",
+     "page": 66,
+     "link_page": 66,
+     "url": "https://www.gkpge.pl/en/content/download/1c17c9bb500a8cc7ea488bc573451f3e/file/pge_sz_2025_en.pdf?inLanguage=eng-GB&version=3&contentId=231076#page=66",
+     "opens_page": true,
+     "quote": "Electricity generation, net TWh 55.20 56.16 56.77 66.13 68.95 including RES generation TWh 2.41 2.77",
+     "check": "exact",
+     "hand_checked": true,
+     "reason": "PGE doesn't state the share as a percentage, so it is calculated: 2.41 TWh from renewables out of 55.20 TWh of net generation = 4.4%.",
+     "ai_answer": "no value",
+     "note": null
     },
     "coal_phase_out_year": {
      "status": "missing",
@@ -1461,6 +2137,57 @@ window.TL_DATA = {
      "status": "missing",
      "note": "[PGE_Management_Board_Report_2025.pdf] SBTi is not mentioned in the attached pages."
     }
+   },
+   "score": {
+    "measures": {
+     "intensity": {
+      "value": 752.0,
+      "stated": true,
+      "points": 0.0,
+      "detail": "752 g/kWh"
+     },
+     "renewables": {
+      "value": 4.4,
+      "stated": true,
+      "points": 4.4,
+      "detail": "4.4%"
+     },
+     "green_capex": {
+      "value": 42.9,
+      "stated": true,
+      "points": 42.9,
+      "detail": "42.9%"
+     },
+     "net_zero": {
+      "value": 2050,
+      "stated": true,
+      "points": 50.0,
+      "detail": "2050"
+     },
+     "interim_pace": {
+      "value": null,
+      "stated": false,
+      "points": 0.0,
+      "detail": "Not stated"
+     },
+     "coal_exit": {
+      "value": null,
+      "stated": false,
+      "points": 0.0,
+      "detail": "Not stated"
+     },
+     "sbti": {
+      "value": null,
+      "stated": false,
+      "points": 0.0,
+      "detail": "Not stated"
+     }
+    },
+    "halves": {
+     "now": 15.77,
+     "heading": 12.5
+    },
+    "total": 14.1
    }
   }
  ]

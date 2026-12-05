@@ -36,6 +36,9 @@ section[id] { scroll-margin-top: var(--nav-height); }
 .tl-panel { padding: var(--space-10); border-radius: var(--radius-lg); background: var(--bg-elevated); box-shadow: var(--shadow-card); }
 /* A flat grey panel, for use on the white ground */
 .tl-panel-flat { padding: var(--space-10); border-radius: var(--radius-lg); background: var(--bg-alt); }
+/* Hover colours that show on either kind of panel */
+.tl-panel-flat .tl-bar-button:hover { background: var(--fill); }
+.tl-panel .tl-fact:hover { background: var(--bg-alt); }
 @media (max-width: 734px) { .tl-panel, .tl-panel-flat { padding: var(--space-6) var(--space-5); } }
 
 /* Findings: Orchard's tile grid, kept to the content width */
@@ -181,6 +184,45 @@ section[id] { scroll-margin-top: var(--nav-height); }
 .tl-ev-hand .tl-ev-hand-title { margin: 0; font-weight: 600; color: var(--accent); }
 .tl-cell .oc-icon.tl-hand-icon, .tl-table-key .tl-hand-icon { color: var(--accent); }
 .tl-ev-explain { margin: var(--space-6) 0 0; padding-top: var(--space-4); border-top: 1px solid var(--separator); font-size: 12px; line-height: 1.5; color: var(--label-secondary); }
+
+/* ---------------------------------------------------------------------------
+   Scores: weight slider, ranked bars, points table and the rules
+   --------------------------------------------------------------------------- */
+.tl-weight { max-width: 560px; margin: 0 auto var(--space-10); }
+.tl-weight-labels { display: flex; justify-content: space-between; gap: var(--space-4); font-size: 14px; line-height: 1.4286; color: var(--label-secondary); }
+.tl-weight-labels strong { color: var(--label); }
+/* The browser's own slider, in the accent colour, tall enough to touch */
+.tl-range { display: block; width: 100%; height: 44px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.tl-range:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: var(--radius-sm); }
+.tl-weight-reset { display: flex; justify-content: center; }
+
+.tl-bar-static { cursor: default; }
+.tl-bar-static:focus-visible { outline: 2px solid var(--focus); outline-offset: 0; }
+.tl-bar-score { transition: width .3s, opacity .2s; }
+@media (prefers-reduced-motion: reduce) { .tl-bar-score { transition: none; } }
+
+.tl-score-table { min-width: 940px; }
+.tl-score-table .tl-group-head { text-align: center; color: var(--label); border-bottom: 1px solid var(--separator); }
+/* The second header row has no company column, so its first cell isn't pinned */
+.tl-score-table thead tr + tr th:first-child { position: static; padding-left: var(--space-3); }
+.tl-score-table td.tl-total, .tl-score-table td.tl-half-col { padding: var(--space-2) var(--space-3); font-variant-numeric: tabular-nums; }
+.tl-score-table .tl-total { font-weight: 600; }
+.tl-score-table .tl-half-col { background: var(--bg-alt); font-weight: 600; }
+
+.tl-rules-intro { max-width: 720px; margin: 0 0 var(--space-6); color: var(--label-secondary); }
+.tl-rules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-10); }
+.tl-rules h4 { margin: 0 0 var(--space-3); }
+.tl-rules dl { margin: 0; }
+.tl-rule + .tl-rule { margin-top: var(--space-5); }
+.tl-rule dt { font-size: 17px; font-weight: 600; letter-spacing: -0.022em; }
+.tl-rule dd { margin: var(--space-1) 0 0; font-size: 14px; line-height: 1.4286; color: var(--label-secondary); }
+.tl-rule-sources { display: flex; flex-direction: column; gap: var(--space-1); }
+@media (max-width: 734px) { .tl-rules { grid-template-columns: 1fr; } }
+
+/* In the evidence pop-up: how the value counts in the score */
+.tl-ev-score { margin-top: var(--space-4); padding: var(--space-4) var(--space-5); border-radius: var(--radius-md); background: var(--bg-alt); font-size: 14px; line-height: 1.4286; }
+.tl-ev-score p { margin: var(--space-2) 0 0; }
+.tl-ev-score .tl-ev-score-title { margin: 0; font-weight: 600; }
 
 /* Shown if the page can't load its data */
 .tl-fallback { max-width: 560px; margin: var(--space-20) auto; padding: 0 var(--space-5); font-size: 17px; line-height: 1.47; text-align: center; }

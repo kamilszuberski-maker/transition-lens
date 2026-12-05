@@ -7,8 +7,9 @@ Run it after an extraction:
 
 It reads every saved result in data/raw/claude_extractions/, combines each
 company's reports with exactly the same rules as the CSV files (combine.py),
-adds a link to the right page of every official source PDF, works out a few
-headline findings, and writes everything to docs/data.js. The website
+adds a link to the right page of every official source PDF, scores each
+company (score.py), works out a few headline findings, and writes everything
+to docs/data.js. The website
 (docs/index.html) reads that file, so the site always shows the latest results.
 
 Nothing here calls the Claude API: it costs nothing and gives the same output
@@ -24,6 +25,7 @@ from pypdf import PdfReader
 
 from src import config
 from src.scoring.combine import has_value, load_results, combine_company
+from src.scoring.score import score_company
 
 # ---------------------------------------------------------------------------
 # Words shown on the website
@@ -55,10 +57,15 @@ FIELDS = [
     {"key": "scope3_tco2e", "short": "Scope 3", "label": "Scope 3 emissions",
      "explain": "Emissions elsewhere in the value chain, such as gas sold to customers who burn it, "
                 "or power bought from others and resold."},
+    {"key": "scope1_intensity_gco2e_per_kwh", "short": "Per kWh", "label": "Emissions per kWh",
+     "explain": "Scope 1 emissions for each kWh of power the company generated (for some companies, "
+                "power and heat), in grams of CO2e. It shows how clean a company's own generation is, "
+                "whatever its size. These figures were taken from the reports by hand, with the page "
+                "and quote, because the first AI run didn't ask for them."},
     {"key": "renewable_generation_share_pct", "short": "Renewables", "label": "Renewable share of generation",
-     "explain": "Share of the electricity the company generated that came from renewable sources. "
-                "It counts output (TWh), not installed capacity, and is only shown where the report "
-                "states the percentage itself."},
+     "explain": "Share of the energy the company generated that came from renewable sources. It counts "
+                "output (TWh), not installed capacity. Where a report gives the figures but not the "
+                "percentage, it was worked out by hand, with the sum shown."},
     {"key": "coal_phase_out_year", "short": "Coal exit", "label": "Coal exit year",
      "explain": "Year by which the company has committed to stop generating electricity from coal "
                 "and lignite, or the year it already did."},
@@ -127,6 +134,8 @@ def formatted(key: str, field: dict) -> tuple[str, str, float | None]:
     value = field["value"]
     if key.endswith("_tco2e"):
         return tonnes_short(value), f"{value:,.0f} t CO2e", value
+    if key.endswith("_per_kwh"):
+        return f"{value:g} g/kWh", f"{value:g} g CO2e per kWh", value
     if key.endswith("_pct"):
         return f"{value:g}%", f"{value:g}%", value
     if isinstance(value, bool):
@@ -248,6 +257,8 @@ def build_company(company: str, results: list[dict], sources: dict) -> dict:
         "reports": reports,
         "cost_usd": combined["cost_usd"],
         "fields": {f["key"]: build_field(f["key"], combined["fields"][f["key"]], sources) for f in FIELDS},
+        # The website recalculates the total when the slider moves, from these
+        "score": score_company(combined["fields"]),
     }
 
 
@@ -380,6 +391,14 @@ def build() -> dict:
         "pages_total": sum(rep["pages_total"] or 0 for c in companies for rep in c["reports"]) or None,
         "cost_usd": round(sum(r["cost_usd"] for r in all_results), 2),
         "fields": FIELDS,
+        "scoring": {
+            "halves": [{"key": key, "label": label} for key, label in config.SCORE_HALVES.items()],
+            "default_weight_now": config.DEFAULT_WEIGHT_NOW_PCT,
+            "measures": [
+                {k: m[k] for k in ("key", "half", "field", "label", "short", "rule", "sources")}
+                for m in config.SCORE_MEASURES
+            ],
+        },
         "quote_checks": QUOTE_CHECKS,
         "coverage": coverage(companies),
         "findings": findings(companies),

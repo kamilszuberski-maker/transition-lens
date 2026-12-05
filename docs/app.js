@@ -89,6 +89,9 @@
     return (ev.page ? "Page " + ev.page + ", " : "") + ev.report;
   }
 
+  // A white panel sits on a grey section, a grey panel on a white one
+  function panelClass(alt) { return alt ? "tl-panel" : "tl-panel-flat"; }
+
   // A page section with a heading and an optional intro line
   function Section(props) {
     return h("section", {
@@ -137,6 +140,188 @@
   }
 
   // ---------------------------------------------------------------------------
+  // Scores: out of 100, half "where they are now", half "where they're heading".
+  // The points come from src/scoring/score.py; this page only re-weights the
+  // two halves when the slider moves.
+  // ---------------------------------------------------------------------------
+
+  const SCORING = DATA.scoring;
+  const HALF_LABEL = {};
+  SCORING.halves.forEach(function (half) { HALF_LABEL[half.key] = half.label; });
+  const MEASURE_BY_FIELD = {};
+  SCORING.measures.forEach(function (m) { MEASURE_BY_FIELD[m.field] = m; });
+  function measuresIn(half) { return SCORING.measures.filter(function (m) { return m.half === half; }); }
+
+  // Total out of 100, with weightNow per cent on "where they are now"
+  function totalScore(company, weightNow) {
+    const halves = company.score.halves;
+    return (weightNow / 100) * halves.now + (1 - weightNow / 100) * halves.heading;
+  }
+
+  // Companies ranked by total, highest first (ties in alphabetical order)
+  function ranked(weightNow) {
+    return DATA.companies.slice().sort(function (a, b) {
+      return totalScore(b, weightNow) - totalScore(a, weightNow) || a.name.localeCompare(b.name);
+    });
+  }
+
+  function WeightSlider(props) {
+    const now = props.value;
+    const heading = 100 - now;
+    return h("div", { className: "tl-weight" },
+      h("div", { className: "tl-weight-labels", "aria-hidden": "true" },
+        h("span", null, HALF_LABEL.now + " ", h("strong", { className: "tl-num" }, now + "%")),
+        h("span", null, HALF_LABEL.heading + " ", h("strong", { className: "tl-num" }, heading + "%"))),
+      h("input", {
+        type: "range",
+        className: "tl-range",
+        min: 0,
+        max: 100,
+        step: 10,
+        value: now,
+        "aria-label": "Weight on " + HALF_LABEL.now.toLowerCase(),
+        "aria-valuetext": HALF_LABEL.now + " " + now + "%, " + HALF_LABEL.heading.toLowerCase() + " " + heading + "%",
+        onChange: function (e) { props.onChange(Number(e.target.value)); },
+      }),
+      h("div", { className: "tl-weight-reset" },
+        h(Button, {
+          variant: "plain",
+          size: "sm",
+          disabled: now === SCORING.default_weight_now,
+          onClick: function () { props.onChange(SCORING.default_weight_now); },
+        }, "Back to " + SCORING.default_weight_now + "/" + (100 - SCORING.default_weight_now))));
+  }
+
+  function ScoreChart(props) {
+    const weight = props.weight;
+    return h("figure", { className: "tl-chart" },
+      h("figcaption", { className: "tl-chart-head" },
+        h("h3", { className: "title-4" }, "Total score"),
+        h("p", { className: "callout tl-muted" }, "Out of 100, highest first. Hover over a bar to see both halves.")),
+      h("ul", { className: "tl-bars" },
+        ranked(weight).map(function (c) {
+          const total = totalScore(c, weight);
+          const halves = c.score.halves;
+          const split = "Now " + Math.round(halves.now) + " · Heading " + Math.round(halves.heading);
+          return h("li", { key: c.id, className: "tl-bar-row" },
+            // Not a button: there is nothing to open. It can still be reached
+            // with the keyboard, so the tooltip shows on focus too.
+            h("div", {
+              className: "tl-bar-button tl-bar-static",
+              tabIndex: 0,
+              "aria-label": c.name + ": " + Math.round(total) + " out of 100. " + split + ".",
+            },
+              h("span", { className: "tl-bar-name" }, c.name),
+              h("span", { className: "tl-bar-track", "aria-hidden": "true" },
+                h("span", { className: "tl-bar tl-bar-score", style: { width: "calc((100% - 88px) * " + (total / 100).toFixed(4) + ")" } }),
+                h("span", { className: "tl-bar-value" }, String(Math.round(total))))),
+            h("div", { className: "tl-tip", "aria-hidden": "true" },
+              h("strong", null, Math.round(total) + " out of 100"),
+              h("span", null, split)));
+        })));
+  }
+
+  // One cell of the points table: opens the value's source and its points
+  function PointsCell(props) {
+    const c = props.company;
+    const m = props.measure;
+    const result = c.score.measures[m.key];
+    return h("button", {
+      type: "button",
+      className: "tl-cell",
+      "aria-label": c.name + ", " + m.label + ": " + Math.round(result.points) + " points" +
+        (result.stated ? "" : ", not stated") + ". Show details.",
+      onClick: function () { props.onOpen(c.id, m.field); },
+    }, result.stated
+      ? h("span", null, String(Math.round(result.points)))
+      : h("span", { className: "tl-missing" }, "Not stated"));
+  }
+
+  function ScoreTable(props) {
+    const weight = props.weight;
+    const groups = SCORING.halves.map(function (half) {
+      return { key: half.key, label: half.label, measures: measuresIn(half.key), weight: half.key === "now" ? weight : 100 - weight };
+    });
+    return h("div", null,
+      h("div", { className: "tl-table-wrap", role: "region", "aria-label": "Points for each measure", tabIndex: 0 },
+        h("table", { className: "tl-table tl-score-table" },
+          h("caption", { className: "oc-sr-only" }, "Points out of 100 for each measure, by company, highest total first. Select a value to see its source."),
+          h("thead", null,
+            h("tr", null,
+              h("th", { scope: "col", rowSpan: 2 }, "Company"),
+              h("th", { scope: "col", rowSpan: 2 }, "Total"),
+              groups.map(function (g) {
+                return h("th", { key: g.key, scope: "colgroup", colSpan: g.measures.length + 1, className: "tl-group-head" },
+                  g.label + " · " + g.weight + "%");
+              })),
+            h("tr", null,
+              groups.map(function (g) {
+                return [
+                  g.measures.map(function (m) { return h("th", { key: m.key, scope: "col", title: m.label }, m.short); }),
+                  h("th", { key: g.key + "-avg", scope: "col", className: "tl-half-col" }, "Average"),
+                ];
+              }))),
+          h("tbody", null,
+            ranked(weight).map(function (c) {
+              return h("tr", { key: c.id },
+                h("th", { scope: "row" }, c.name),
+                h("td", { className: "tl-total" }, String(Math.round(totalScore(c, weight)))),
+                groups.map(function (g) {
+                  return [
+                    g.measures.map(function (m) {
+                      return h("td", { key: m.key }, h(PointsCell, { company: c, measure: m, onOpen: props.onOpen }));
+                    }),
+                    h("td", { key: g.key + "-avg", className: "tl-half-col" }, String(Math.round(c.score.halves[g.key]))),
+                  ];
+                }));
+            })))),
+      h("p", { className: "tl-table-key" },
+        "Points out of 100. Select any value to see where it came from and how it was scored. " +
+        "Not stated earns 0 points. Each half is the average of its measures. Scroll sideways on small screens."));
+  }
+
+  function ScoreRules() {
+    return h("div", { className: "tl-rules" },
+      SCORING.halves.map(function (half) {
+        return h("div", { key: half.key },
+          h("h4", { className: "body-strong" }, half.label),
+          h("dl", null,
+            measuresIn(half.key).map(function (m) {
+              return h("div", { key: m.key, className: "tl-rule" },
+                h("dt", null, m.label),
+                h("dd", null, m.rule),
+                m.sources.length
+                  ? h("dd", { className: "tl-rule-sources" },
+                    m.sources.map(function (src) {
+                      return h(Link, { key: src.url, href: src.url, external: true }, src.name);
+                    }))
+                  : null);
+            })));
+      }));
+  }
+
+  function Scores(props) {
+    const [weight, setWeight] = useState(SCORING.default_weight_now);
+    return h(Section, {
+      id: "scores",
+      alt: props.alt,
+      title: "Scored out of 100.",
+      intro: "Half the score is where each company is now, half is where it's heading. Every point comes from a " +
+        "published benchmark, and missing values earn nothing. Move the slider to change the balance.",
+    },
+      h("div", { className: panelClass(props.alt) },
+        h(WeightSlider, { value: weight, onChange: setWeight }),
+        h(ScoreChart, { weight: weight })),
+      h("h3", { className: "title-3 tl-subhead" }, "Points for each measure"),
+      h(ScoreTable, { weight: weight, onOpen: props.onOpen }),
+      h("h3", { className: "title-3 tl-subhead" }, "How the points work"),
+      h("p", { className: "body tl-rules-intro" },
+        "Each measure earns 0 to 100 points on a straight line between two benchmark values. " +
+        "Scope 2 and 3 emissions are shown in the data but not scored."),
+      h(ScoreRules));
+  }
+
+  // ---------------------------------------------------------------------------
   // Compare: bar chart and full table
   // ---------------------------------------------------------------------------
 
@@ -144,6 +329,7 @@
     { value: "scope1_tco2e", label: "Scope 1" },
     { value: "scope2_market_tco2e", label: "Scope 2" },
     { value: "scope3_tco2e", label: "Scope 3" },
+    { value: "scope1_intensity_gco2e_per_kwh", label: "Per kWh" },
     { value: "taxonomy_aligned_capex_pct", label: "Green capex" },
     { value: "renewable_generation_share_pct", label: "Renewables" },
   ];
@@ -152,6 +338,7 @@
     const key = props.metric;
     const info = FIELD[key];
     const isPercent = key.slice(-4) === "_pct";
+    const unit = isPercent ? "Per cent" : key.slice(-8) === "_per_kwh" ? "Grams of CO2e per kWh" : "Tonnes of CO2-equivalent";
 
     const rows = DATA.companies.map(function (c) { return { company: c, field: c.fields[key] }; });
     const found = rows
@@ -170,7 +357,7 @@
       h("figcaption", { className: "tl-chart-head" },
         h("h3", { className: "title-4" }, info.label),
         h("p", { className: "callout tl-muted" },
-          (isPercent ? "Per cent" : "Tonnes of CO2-equivalent") + ", latest reporting year, highest first. Select a bar to see its source.")),
+          unit + ", latest reporting year, highest first. Select a bar to see its source.")),
       found.length
         ? h("ul", { className: "tl-bars" },
           found.map(function (r) {
@@ -261,11 +448,11 @@
     const [metric, setMetric] = useState(CHART_OPTIONS[0].value);
     return h(Section, {
       id: "compare",
-      alt: true,
+      alt: props.alt,
       title: countWord(DATA.companies.length, true) + " utilities, side by side.",
       intro: "Pick a measure to rank the companies. Every bar and value opens the page and the sentence it came from.",
     },
-      h("div", { className: "tl-panel" },
+      h("div", { className: panelClass(props.alt) },
         h("div", { className: "tl-chart-controls" },
           h(SegmentedControl, { options: CHART_OPTIONS, value: metric, onChange: setMetric, label: "Measure to compare" })),
         h(BarChart, { metric: metric, onOpen: props.onOpen })),
@@ -285,6 +472,7 @@
 
     return h(Section, {
       id: "companies",
+      alt: props.alt,
       title: "One company at a time.",
       intro: "Every value for one company, with the report and page it came from.",
     },
@@ -295,7 +483,7 @@
           onChange: function (e) { setCompanyId(e.target.value); },
           options: DATA.companies.map(function (c) { return { value: c.id, label: c.name }; }),
         })),
-      h("div", { className: "tl-panel-flat" },
+      h("div", { className: panelClass(props.alt) },
         h("div", { className: "tl-company-head" },
           h("h3", { className: "title-2" }, company.name),
           h("p", { className: "callout tl-muted" }, details)),
@@ -388,6 +576,10 @@
         field.note ? h("p", { className: "tl-ev-note" }, "Note from the extraction: " + field.note) : null);
     }
 
+    // If this value counts towards the score, show its points and the rule
+    const measure = MEASURE_BY_FIELD[open.fieldKey];
+    const scored = measure ? company.score.measures[measure.key] : null;
+
     return h(Modal, {
       open: true,
       size: "md",
@@ -396,6 +588,13 @@
       actions: h(Button, { onClick: props.onClose }, "Done"),
     },
       body,
+      scored
+        ? h("div", { className: "tl-ev-score" },
+          h("p", { className: "tl-ev-score-title" },
+            "In the score: " + Math.round(scored.points) + " of 100 points" + (scored.stated ? "" : " (not stated)")),
+          h("p", null, "Scored on: " + scored.detail + "."),
+          h("p", { className: "tl-muted" }, measure.rule))
+        : null,
       h("p", { className: "tl-ev-explain" }, info.explain));
   }
 
@@ -403,7 +602,7 @@
   // Method, limits and about
   // ---------------------------------------------------------------------------
 
-  function Method() {
+  function Method(props) {
     const cov = DATA.coverage;
     const pages = DATA.pages_total
       ? "Keyword search picks the pages about emissions, renewables, coal, green capex and targets: " +
@@ -418,7 +617,7 @@
 
     return h(Section, {
       id: "method",
-      alt: true,
+      alt: props.alt,
       title: "How it works.",
       intro: "Four steps, from PDF to the numbers on this page. The code is open on GitHub.",
     },
@@ -445,21 +644,23 @@
         })));
   }
 
-  function Limits() {
+  function Limits(props) {
     const points = [
       "AI can misread a table. That's why every value links to its page and quote, and quotes that don't match are marked 'Check by hand'.",
       "These are the companies' own figures, taken as reported. Nothing here is adjusted or audited.",
-      "Companies draw their boundaries differently, for example in which Scope 3 categories they count, so compare with care.",
-      "The renewable share is only shown when a report states it as a percentage. It isn't worked out from other figures.",
-      "One reporting year only, and no scores yet: a transparent scoring framework is the next step.",
-      "This is a student project, not investment advice.",
+      "Companies draw their boundaries differently, for example whether emissions per kWh include heat, or which Scope 3 categories they count, so compare with care.",
+      "Where a report gives the figures but not the percentage or the emissions per kWh, they were worked out by hand, with the sum shown.",
+      "The score is one way of weighing the data, not a verdict. Each benchmark is a judgement, so the rules and sources are listed with the scores, and you can change the weights.",
+      "Scope 2 and 3 emissions are shown but not scored, because companies count them too differently to compare fairly.",
+      "Interim targets are compared by their yearly pace, whether they cut total tonnes or emissions per kWh. The pace used comes from SBTi guidance published in 2020.",
+      "One reporting year only. This is a student project, not investment advice.",
     ];
-    return h(Section, { id: "limits", title: "What to keep in mind." },
+    return h(Section, { id: "limits", alt: props.alt, title: "What to keep in mind." },
       h("ul", { className: "tl-limits body" }, points.map(function (p, i) { return h("li", { key: i }, p); })));
   }
 
-  function About() {
-    return h("section", { id: "about", className: "tl-section tl-section-alt", "aria-labelledby": "about-title" },
+  function About(props) {
+    return h("section", { id: "about", className: "tl-section" + (props.alt ? " tl-section-alt" : ""), "aria-labelledby": "about-title" },
       h("div", { className: "tl-about" },
         h("h2", { id: "about-title", className: "title-1" }, "About"),
         h("p", { className: "intro" }, "Built by Kamil Szuberski, first-year Accounting and Finance student at Durham University."),
@@ -468,7 +669,6 @@
           h(Link, { href: GITHUB_URL, external: true }, "Code on GitHub")),
         h("p", { className: "body-strong", style: { marginTop: "var(--space-10)" } }, "Coming next"),
         h("ol", { className: "tl-roadmap body" },
-          h("li", null, "A transparent ESG scoring framework"),
           h("li", null, "A greenwashing detector"),
           h("li", null, "A net-zero progress tracker"),
           h("li", null, "A portfolio backtest"))));
@@ -480,6 +680,7 @@
 
   const NAV = [
     { label: "Findings", href: "#findings" },
+    { label: "Scores", href: "#scores" },
     { label: "Compare", href: "#compare" },
     { label: "Companies", href: "#companies" },
     { label: "Method", href: "#method" },
@@ -523,23 +724,25 @@
           ground: "alt",
           eyebrow: "Transition Lens",
           title: "Every number, back to its page.",
-          intro: countWord(n, true) + " European utilities’ climate data, read from their own reports by AI and checked against the source.",
+          intro: countWord(n, true) + " European utilities’ climate data, read from their own reports by AI, checked against the source and scored against published benchmarks.",
           actions: h(React.Fragment, null,
-            h(Button, { href: "#compare" }, "Compare the companies"),
+            h(Button, { href: "#scores" }, "See the scores"),
             h(Link, { href: "#method", chevron: true }, "How it works")),
         }),
+        // Sections alternate white and grey, starting white after the grey hero
         h(Findings),
-        h(Compare, { onOpen: openEvidence }),
-        h(Companies, { onOpen: openEvidence }),
-        h(Method),
-        h(Limits),
-        h(About)),
+        h(Scores, { onOpen: openEvidence, alt: true }),
+        h(Compare, { onOpen: openEvidence, alt: false }),
+        h(Companies, { onOpen: openEvidence, alt: true }),
+        h(Method, { alt: false }),
+        h(Limits, { alt: true }),
+        h(About, { alt: false })),
       h(Footer, {
         note: h("p", null,
           "Figures are taken from each company's latest annual or sustainability report, extracted with AI and checked automatically. Last updated " +
           DATA.generated + ". Not investment advice."),
         columns: [
-          { title: "On this page", links: NAV.slice(0, 4) },
+          { title: "On this page", links: NAV.slice(0, 5) },
           { title: "Project", links: [{ label: "Code on GitHub", href: GITHUB_URL }, { label: "LinkedIn", href: LINKEDIN_URL }] },
         ],
         legal: "Copyright 2026 Kamil Szuberski.",

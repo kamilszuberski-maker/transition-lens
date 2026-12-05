@@ -103,6 +103,15 @@ class ReportExtraction(BaseModel):
             "CO2e. If only some categories are covered, say which in note."
         )
     )
+    scope1_intensity_gco2e_per_kwh: NumberValue = Field(
+        description=(
+            "Scope 1 emissions per kWh of electricity (or of electricity and heat) the "
+            "group generated, in grams CO2e per kWh, as stated by the company. Convert "
+            "units (e.g. 0.415 t/MWh -> 415, 98 t/GWh -> 98) and say so in note. A figure "
+            "that includes Scope 3, or is per euro of revenue, does not count. If only a "
+            "Scope 1+2 figure is given, use it and say so in note."
+        )
+    )
     renewable_generation_share_pct: NumberValue = Field(
         description=(
             "Share of the company's electricity GENERATION (output, e.g. in TWh) that "

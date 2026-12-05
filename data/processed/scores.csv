@@ -1,0 +1,9 @@
+company,total,now_score,heading_score,intensity_points,intensity_scored_on,renewables_points,renewables_scored_on,green_capex_points,green_capex_scored_on,net_zero_points,net_zero_scored_on,interim_pace_points,interim_pace_scored_on,coal_exit_points,coal_exit_scored_on,sbti_points,sbti_scored_on
+orsted,99.3,98.7,100.0,98.1,4 g/kWh,99.0,99%,99.0,99%,100.0,2040,100.0,−96% from 2018 to 2030 (12 years) = 8.0% a year,100.0,2024,100.0,Yes
+edp,93.4,86.77,100.0,78.4,46 g/kWh,89.0,89%,92.9,92.9%,100.0,2040,100.0,−95% from 2020 to 2030 (10 years) = 9.5% a year,100.0,2025,100.0,Yes
+iberdrola,90.4,80.87,100.0,81.7,39 g/kWh,68.0,68%,92.9,92.9%,100.0,2040,100.0,−100% from 2020 to 2030 (10 years) = 10.0% a year,100.0,2024,100.0,Yes
+rwe,72.5,45.1,100.0,0.0,415 g/kWh,41.3,41.3%,94.0,94%,100.0,2040,100.0,−71.1% from 2022 to 2030 (8 years) = 8.9% a year,100.0,2030,100.0,Yes
+enel,70.1,69.97,70.25,54.5,97 g/kWh,68.8,68.8%,86.6,86.6%,100.0,2040,81.0,−80% from 2017 to 2030 (13 years) = 6.2% a year,0.0,Not stated,100.0,Yes
+eon,69.6,61.67,77.45,54.0,98 g/kWh,53.0,53%,78.0,78%,50.0,2050,59.8,−50% from 2019 to 2030 (11 years) = 4.5% a year,100.0,2030,100.0,Yes
+engie,68.5,51.63,85.45,43.2,121 g/kWh,50.7,50.7%,61.0,61%,75.0,2045,66.8,−66% from 2017 to 2030 (13 years) = 5.1% a year,100.0,2027,100.0,Yes
+pge,14.1,15.77,12.5,0.0,752 g/kWh,4.4,4.4%,42.9,42.9%,50.0,2050,0.0,Not stated,0.0,Not stated,0.0,Not stated

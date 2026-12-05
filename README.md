@@ -34,7 +34,7 @@ number and a verbatim quote**, and combined with weights you can see and change.
 
 | Module | What it does | Status |
 |---|---|---|
-| 1. ESG scoring tool | Uses the Claude API to extract defined data points from report PDFs, then scores each company on a configurable framework | 🟡 Extraction done, scoring next |
+| 1. ESG scoring tool | Uses the Claude API to extract defined data points from report PDFs, then scores each company out of 100 against published benchmarks | ✅ Done |
 | 2. Greenwashing detector | Extracts climate claims and checks them against evidence (EU ETS emissions, capex, generation mix) | ⚪ Planned |
 | 3. Net-zero tracker | Compares reported emissions over time with each company's stated target pathway | ⚪ Planned |
 | 4. Portfolio screener & backtest | Compares a "green" portfolio of top-scoring utilities with an equal-weight portfolio and a benchmark (return, volatility, Sharpe ratio, max drawdown) | ⚪ Planned |
@@ -48,8 +48,9 @@ to its page and quote on the
 - **7 of 8** have emissions targets validated by the Science Based Targets
   initiative (SBTi): RWE, E.ON, Iberdrola, Enel, ENGIE, Ørsted and EDP.
   PGE's report doesn't mention the SBTi.
-- **4 of 8** report a coal exit year of 2030 or earlier: RWE, E.ON, ENGIE and
-  Ørsted. Iberdrola, Enel, EDP and PGE don't state a year.
+- **6 of 8** report a coal exit year of 2030 or earlier (or have already
+  left coal): RWE, E.ON, Iberdrola, ENGIE, Ørsted and EDP. Enel and PGE don't
+  state a year.
 - **2040–2050:** net-zero target years range from 2040 (RWE, Iberdrola, Enel,
   Ørsted and EDP) to 2050 (E.ON and PGE).
 - **283×:** PGE's direct (Scope 1) emissions of 52.2 Mt are 283 times
@@ -57,15 +58,59 @@ to its page and quote on the
 - **42.9%–99%** of capital spending is aligned with the EU Taxonomy, from PGE
   (lowest) to Ørsted (highest).
 
-61 of the 72 values were found, and the quote behind every one of them was
-matched on the cited page: 57 word for word and 4 as close matches (tables
-whose text comes out of the PDF jumbled). One value is flagged because two
-reports disagree (EDP's renewable share), and two were decided by hand, with
-the reasons in [`data/hand_checks.csv`](data/hand_checks.csv).
+76 of the 80 values were found, and the quote behind every one of them was
+matched on the cited page: 72 word for word and 4 as close matches (tables
+whose text comes out of the PDF jumbled). 18 of them were decided by hand,
+with the page, quote and reason in [`data/hand_checks.csv`](data/hand_checks.csv),
+mostly emissions per kWh and renewable shares that the reports give as raw
+figures rather than as a ready-made number.
 
-_Scores will be added once the scoring framework (Module 1b) is complete._
+## Scores
+
+Each company is scored out of 100: half for **where it is now** (emissions
+per kWh, renewable share, green capex) and half for **where it's heading**
+(net-zero year, interim target pace, coal exit, SBTi validation). Every
+measure earns 0–100 points against a published benchmark, and anything a
+report doesn't state earns 0 points.
+
+| Rank | Company | Score | Now | Heading |
+|---|---|---|---|---|
+| 1 | Ørsted | **99** | 99 | 100 |
+| 2 | EDP | **93** | 87 | 100 |
+| 3 | Iberdrola | **90** | 81 | 100 |
+| 4 | RWE | **73** | 45 | 100 |
+| 5 | Enel | **70** | 70 | 70 |
+| 6 | E.ON | **70** | 62 | 77 |
+| 7 | ENGIE | **69** | 52 | 85 |
+| 8 | PGE | **14** | 16 | 13 |
+
+RWE shows why the two halves are kept apart: its power stations still emit
+415 g of CO2 per kWh (0 points now), but its targets are among the strongest
+(100 points heading). On the website a slider changes the balance between
+the halves, and every point opens the value and the page it came from.
+
+| Measure | 100 points | 0 points | Benchmark source |
+|---|---|---|---|
+| Emissions per kWh (Scope 1) | 0 g CO2e | 213 g or more | Average EU power in 2024: [Ember](https://ember-energy.org/latest-insights/european-electricity-review-2025/five-years-of-progress/) |
+| Renewable share of generation | 100% | 0% | Points = the % |
+| Green capex (EU Taxonomy) | 100% | 0% | Points = the %: [EU Taxonomy](https://eur-lex.europa.eu/eli/reg/2020/852/oj) |
+| Net-zero year | 2040 or earlier | 2060 or later (2050 = 50) | Power sector at net zero by 2040: [IEA](https://www.iea.org/reports/achieving-net-zero-electricity-sectors-in-g7-members/executive-summary); 2050 is the EU's legal minimum: [European Climate Law](https://eur-lex.europa.eu/eli/reg/2021/1119/oj) |
+| Interim target pace | 7.6% a year or faster | 0% a year | A 76% cut in emissions per kWh from 2020 to 2030: [SBTi guidance for utilities (2020)](https://archive.wbcsd.org/contentwbc/download/9739/147091/1) |
+| Coal exit year | 2030 or earlier | 2040 or later | Coal power out of advanced economies by 2030, everywhere by 2040: [IEA Net Zero by 2050](https://www.iea.org/reports/net-zero-by-2050) |
+| SBTi-validated targets | Yes | No | |
+
+Points fall in a straight line between the two benchmark values, and the
+measures within each half count equally. Scope 2 and 3 emissions are shown
+but not scored, because companies count them too differently. The numbers
+are in [`src/config.py`](src/config.py) and the scores in
+[`data/processed/scores.csv`](data/processed/scores.csv).
 
 ## Screenshots
+
+**Scored out of 100.** A slider sets the balance between "now" and
+"heading", and the table shows the points behind every score.
+
+![The scores section: a slider set to 50/50, bars ranking the eight utilities from Ørsted (99) to PGE (14), and a table of points for each of the seven measures](docs/screenshots/website-scores.png)
 
 **Compare the companies.** Pick a measure to rank all eight.
 
@@ -132,6 +177,7 @@ Design choices that keep the data trustworthy and the costs low:
 | Scope 1 emissions (tCO2e) | Gross Scope 1 GHG emissions, whole group |
 | Scope 2 emissions (tCO2e) | Market-based method only |
 | Scope 3 emissions (tCO2e) | Total of all reported categories |
+| Emissions per kWh (g CO2e/kWh) | Scope 1 emissions per kWh generated (added by hand for 2025; extracted by AI in future runs) |
 | Renewable share of generation (%) | Share of electricity *output*; capacity shares don't count |
 | Coal phase-out year | Committed exit year (or the year already exited) |
 | Taxonomy-aligned capex (%) | EU Taxonomy CapEx KPI; own "green capex" definitions don't count |
@@ -161,8 +207,15 @@ framework can tell them apart.
 ## Limitations
 
 - **AI extraction can make mistakes.** That's why every value carries its page
-  and quote. _Placeholder: "X of Y values were checked by hand; Z corrections
-  were made."_
+  and quote, and 18 values were decided by hand, each with its reason.
+- **The score is one way of weighing the data, not a verdict.** Each
+  benchmark is a judgement, which is why the rules and sources are published
+  and the weights can be changed. Interim targets are compared by their
+  yearly pace, whether they cut total tonnes or emissions per kWh, and the
+  SBTi pace used comes from guidance published in 2020.
+- **Companies draw their boundaries differently**, for example whether
+  emissions per kWh include heat (ENGIE, PGE) or which Scope 3 categories
+  they count.
 - **Reports are self-reported.** Module 2 checks claims against independent
   data for this reason.
 - **Page selection uses keywords**, so a figure described in unusual wording
@@ -215,7 +268,10 @@ in [`src/config.py`](src/config.py).
 ## Values checked by hand
 
 Some values need a judgement the AI can't make reliably, for example when a
-company has one net-zero year for Scopes 1 and 2 and a later one for Scope 3.
+company has one net-zero year for Scopes 1 and 2 and a later one for Scope 3,
+or when a report gives the generation figures but not the renewable share.
+Emissions per kWh were also added this way, because the first AI run didn't
+ask for them (future runs will).
 These decisions are recorded in [`data/hand_checks.csv`](data/hand_checks.csv),
 one row per value, with the page, the exact quote and the reason. The code
 checks each quote against the PDF and applies the decisions when it builds the
@@ -224,14 +280,16 @@ AI's original answer. After editing the file, rebuild (free):
 
 ```bash
 python -m src.scoring.extract --rebuild-csv
+python -m src.scoring.score
 python -m src.website.build_data
 ```
 
 ## The results website
 
-The website in [`docs/`](docs/) shows the extracted data: headline facts, a
-chart and table comparing the companies, and a pop-up for every value with its
-page, the exact quote and the result of the automatic quote check. It uses
+The website in [`docs/`](docs/) shows the scores and the extracted data:
+headline facts, the scores with a weight slider, a chart and table comparing
+the companies, and a pop-up for every value with its page, the exact quote,
+the result of the automatic quote check and the points it earns. It uses
 the Orchard design system and is published free with GitHub Pages
 (Settings → Pages → Deploy from a branch → `main`, folder `/docs`).
 
@@ -250,13 +308,14 @@ run `python -m http.server --directory docs` and open http://localhost:8000.
 transition-lens/
 ├── src/
 │   ├── config.py           settings: model, prices, page-selection keywords
-│   ├── scoring/            Module 1: extraction (done) and scoring (next)
+│   ├── scoring/            Module 1: extraction and scoring
 │   │   ├── extract.py      main script
 │   │   ├── fields.py       what to extract, definitions, instructions for Claude
 │   │   ├── pdf_pages.py    finds and cuts out the relevant pages
 │   │   ├── verify.py       checks each quote against the cited page
 │   │   ├── combine.py      merges each company's PDFs, flags conflicts
-│   │   └── hand_checks.py  applies the values decided by hand
+│   │   ├── hand_checks.py  applies the values decided by hand
+│   │   └── score.py        scores each company out of 100
 │   ├── website/
 │   │   └── build_data.py   turns the results into the website's data file
 │   ├── greenwashing/       Module 2
@@ -267,11 +326,11 @@ transition-lens/
 │   ├── data.js             the results (made by build_data.py)
 │   ├── orchard/            Orchard design system styles and components
 │   └── vendor/             React (MIT licence)
-├── app/                    reserved for a later scoring dashboard
+├── app/                    reserved (the scores are on the website)
 ├── data/
 │   ├── hand_checks.csv     values decided by hand, with reasons
 │   ├── raw/                Claude's raw answers, later other source data
-│   └── processed/          extracted.csv and the review file
+│   └── processed/          extracted.csv, the review file and scores.csv
 └── reports/<company>/      report PDFs (ignored by git, never uploaded)
 ```
 
@@ -279,9 +338,9 @@ transition-lens/
 
 - [x] Project setup
 - [x] Module 1a: AI extraction with page-level evidence
-- [ ] Module 1b: transparent, configurable scoring framework
+- [x] Module 1b: transparent, configurable scoring framework
 - [x] Results website, v1 (extracted data with sources)
-- [ ] Add scores to the website
+- [x] Add scores to the website
 - [ ] Module 2: greenwashing detector
 - [ ] Module 3: net-zero tracker
 - [ ] Module 4: portfolio screener and backtest

@@ -29,6 +29,9 @@ EXTRACTIONS_DIR = RAW_DIR / "claude_extractions"
 EXTRACTED_CSV = PROCESSED_DIR / "extracted.csv"  # one row per company
 REVIEW_CSV = PROCESSED_DIR / "extracted_for_review.csv"  # one row per value
 
+# Each company's score out of 100 (see src/scoring/score.py)
+SCORES_CSV = PROCESSED_DIR / "scores.csv"
+
 # Values decided by a person, with the reason (see src/scoring/hand_checks.py)
 HAND_CHECKS_CSV = PROJECT_ROOT / "data" / "hand_checks.csv"
 
@@ -90,6 +93,7 @@ TOPIC_KEYWORDS = {
     "emissions": [
         "scope 1", "scope 2", "scope 3", "market-based", "market based",
         "tco2e", "tco2", "ghg emissions", "greenhouse gas emissions", "e1-6",
+        "/kwh", "/mwh", "specific emissions", "emissions intensity", "carbon intensity",
     ],
     "renewables": [
         "renewable", "generation mix", "power generation",
@@ -108,3 +112,95 @@ TOPIC_KEYWORDS = {
         "reduction target", "base year", "transition plan", "e1-4",
     ],
 }
+
+# ---------------------------------------------------------------------------
+# Scoring (see src/scoring/score.py)
+# ---------------------------------------------------------------------------
+# Every company is scored out of 100. Half the score is "where they are now",
+# half is "where they're heading" (the website has a slider to change this).
+# The measures within each half count equally.
+SCORE_HALVES = {
+    "now": "Where they are now",
+    "heading": "Where they're heading",
+}
+DEFAULT_WEIGHT_NOW_PCT = 50  # "where they're heading" gets the rest
+
+# Each measure earns 0 to 100 points. Points go in a straight line from
+# `zero` (0 points) to `full` (100 points), and stay at 0 or 100 beyond them.
+# For example, net zero: full = 2040, zero = 2060, so 2050 earns 50 points.
+# A value the reports don't state earns 0 points and is shown as "Not stated".
+SCORE_MEASURES = [
+    {
+        "key": "intensity", "half": "now", "field": "scope1_intensity_gco2e_per_kwh",
+        "label": "Emissions per kWh", "short": "Per kWh",
+        "full": 0, "zero": 213,
+        "rule": "0 g of CO2e per kWh earns 100 points, falling in a straight line to 0 points "
+                "at 213 g or more, the average for electricity generated in the EU in 2024.",
+        "sources": [
+            {"name": "Ember, European Electricity Review 2025",
+             "url": "https://ember-energy.org/latest-insights/european-electricity-review-2025/five-years-of-progress/"},
+        ],
+    },
+    {
+        "key": "renewables", "half": "now", "field": "renewable_generation_share_pct",
+        "label": "Renewable share", "short": "Renewables",
+        "full": 100, "zero": 0,
+        "rule": "Points equal the percentage: 100% of generation from renewables earns 100 points.",
+        "sources": [],
+    },
+    {
+        "key": "green_capex", "half": "now", "field": "taxonomy_aligned_capex_pct",
+        "label": "Green capex", "short": "Green capex",
+        "full": 100, "zero": 0,
+        "rule": "Points equal the share of capital spending aligned with the EU Taxonomy.",
+        "sources": [
+            {"name": "EU Taxonomy Regulation (EU) 2020/852",
+             "url": "https://eur-lex.europa.eu/eli/reg/2020/852/oj"},
+        ],
+    },
+    {
+        "key": "net_zero", "half": "heading", "field": "net_zero_target_year",
+        "label": "Net-zero year", "short": "Net zero",
+        "full": 2040, "zero": 2060,
+        "rule": "2040 or earlier earns 100 points, when the IEA's net-zero pathway has the world's "
+                "power sector at net zero. 2050, which EU law already requires of the whole "
+                "economy, earns 50. 2060 or later earns 0.",
+        "sources": [
+            {"name": "IEA, Achieving Net Zero Electricity Sectors in G7 Members",
+             "url": "https://www.iea.org/reports/achieving-net-zero-electricity-sectors-in-g7-members/executive-summary"},
+            {"name": "European Climate Law, Regulation (EU) 2021/1119",
+             "url": "https://eur-lex.europa.eu/eli/reg/2021/1119/oj"},
+        ],
+    },
+    {
+        "key": "interim_pace", "half": "heading", "field": "interim_target",
+        "label": "Interim target pace", "short": "Target pace",
+        "full": 7.6, "zero": 0,
+        "rule": "The pace is the promised cut divided by the years from base year to target year. "
+                "7.6% a year or faster earns 100 points: SBTi guidance says an average utility must "
+                "cut its emissions per kWh by 76% from 2020 to 2030 to stay on a 1.5°C path.",
+        "sources": [
+            {"name": "SBTi, Setting science-based targets: a guide for electric utilities (2020)",
+             "url": "https://archive.wbcsd.org/contentwbc/download/9739/147091/1"},
+        ],
+    },
+    {
+        "key": "coal_exit", "half": "heading", "field": "coal_phase_out_year",
+        "label": "Coal exit year", "short": "Coal exit",
+        "full": 2030, "zero": 2040,
+        "rule": "2030 or earlier (or already out) earns 100 points, falling to 0 at 2040. The IEA's "
+                "net-zero pathway phases out unabated coal power in advanced economies by 2030 and "
+                "everywhere by 2040.",
+        "sources": [
+            {"name": "IEA, Net Zero by 2050 (2021)", "url": "https://www.iea.org/reports/net-zero-by-2050"},
+        ],
+    },
+    {
+        "key": "sbti", "half": "heading", "field": "sbti_validated",
+        "label": "SBTi-validated", "short": "SBTi",
+        "full": 1, "zero": 0,
+        "rule": "Targets validated by the Science Based Targets initiative earn 100 points; "
+                "otherwise 0.",
+        "sources": [],
+    },
+]
