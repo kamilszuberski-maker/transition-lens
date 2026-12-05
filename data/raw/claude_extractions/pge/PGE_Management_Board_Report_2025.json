@@ -1,0 +1,118 @@
+{
+  "company": "pge",
+  "source_file": "PGE_Management_Board_Report_2025.pdf",
+  "extracted_at": "2026-12-04T18:21:18+00:00",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "pages_sent": [
+    1,
+    4,
+    18,
+    41,
+    46,
+    50,
+    63,
+    64,
+    85,
+    87,
+    199,
+    222,
+    227,
+    230,
+    233,
+    235,
+    240,
+    242,
+    247,
+    254,
+    255,
+    256
+  ],
+  "input_tokens": 71108,
+  "output_tokens": 1842,
+  "cost_usd": 0.3213,
+  "request_id": "req_011Chh9cSmfJBXkUQ13Ym9sK",
+  "fields": {
+    "company_name": {
+      "page": 1,
+      "quote": "MANAGEMENT BOARD'S REPORT on activities of PGE Polska Grupa Energetyczna S.A. and PGE Capital Group",
+      "note": null,
+      "value": "PGE Polska Grupa Energetyczna S.A.",
+      "quote_check": "exact"
+    },
+    "reporting_year": {
+      "page": 1,
+      "quote": "for year ended December 31, 2025",
+      "note": null,
+      "value": 2025,
+      "quote_check": "exact"
+    },
+    "scope1_tco2e": {
+      "page": 254,
+      "quote": "Gross Scope 1 GHG emissions 52,200,270 55,472,854 -6% 70,986,410",
+      "note": "Figure from the E1-6 table for the PGE CG for 2025, in t CO2e. The table on p.255 gives 52,199,862 t CO2e for the 'consolidated group for accounting purposes'.",
+      "value": 52200270.0,
+      "quote_check": "exact"
+    },
+    "scope2_market_tco2e": {
+      "page": 254,
+      "quote": "Gross Scope 2 GHG emissions (marketbased method) 41,297,281",
+      "note": "The leading '4' is a footnote marker; the value is 1,297,281 t CO2e. Footnote 2 (p.255) says the market-based figure equals the location-based figure. It used national average factors, and no contractual instruments were taken into account.",
+      "value": 1297281.0,
+      "quote_check": "close"
+    },
+    "scope3_tco2e": {
+      "page": 254,
+      "quote": "Total indirect Scope 3 GHG emissions3 23,907,689",
+      "note": "Covers categories 1-7 and 9-11. Categories 8 and 12-15 are reported as n/a (p.255). Category 3 dominates at 21,299,272 t.",
+      "value": 23907689.0,
+      "quote_check": "exact"
+    },
+    "renewable_generation_share_pct": {
+      "page": null,
+      "quote": null,
+      "note": "No renewable generation share percentage is stated. p.64 gives net generation of 55.20 TWh, including RES generation of 2.41 TWh. The share is not stated, so it was not calculated.",
+      "value": null,
+      "quote_check": "no quote"
+    },
+    "coal_phase_out_year": {
+      "page": null,
+      "quote": null,
+      "note": "No group-wide date for ending coal-based electricity generation is stated. p.242 says the phase-out pathway depends on political decisions. p.247 shows a District Heating segment Decarbonisation Plan 'assuming a phase-out of coal by 2030', but this covers that segment only, not the Coal Energy (lignite/hard coal) segment.",
+      "value": null,
+      "quote_check": "no quote"
+    },
+    "taxonomy_aligned_capex_pct": {
+      "page": 230,
+      "quote": "CapEx 11,117 89.7% 4,769 42.9%",
+      "note": "EU Taxonomy-aligned CapEx is PLN 4,769m out of total CapEx of PLN 11,117m.",
+      "value": 42.9,
+      "quote_check": "exact"
+    },
+    "net_zero_target_year": {
+      "page": 199,
+      "quote": "The Strategy assumes the achievement of climate neutrality by 2050",
+      "note": "The scopes covered are not specified in these pages. The target is also restated on p.242.",
+      "value": 2050,
+      "quote_check": "exact"
+    },
+    "interim_target": {
+      "page": null,
+      "quote": null,
+      "note": "No interim GHG reduction target was found in the attached pages. The E1-4 targets section is not included. p.256 shows the achieved reduction versus the 2021 base year (Scope 1 -26.5%), not a target. Footnote 2 on p.255 says no targets were set for 2025, 2030 or 2050 regarding Scope 2 contractual instruments.",
+      "target_year": null,
+      "reduction_pct": null,
+      "base_year": null,
+      "scopes_covered": null,
+      "target_type": null,
+      "quote_check": "no quote"
+    },
+    "sbti_validated": {
+      "page": null,
+      "quote": null,
+      "note": "SBTi is not mentioned in the attached pages.",
+      "value": null,
+      "quote_check": "no quote"
+    }
+  }
+}

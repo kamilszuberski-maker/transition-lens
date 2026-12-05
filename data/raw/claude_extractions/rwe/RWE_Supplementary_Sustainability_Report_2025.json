@@ -1,0 +1,104 @@
+{
+  "company": "rwe",
+  "source_file": "RWE_Supplementary_Sustainability_Report_2025.pdf",
+  "extracted_at": "2026-12-04T18:05:01+00:00",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "pages_sent": [
+    1,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12,
+    13
+  ],
+  "input_tokens": 26091,
+  "output_tokens": 1099,
+  "cost_usd": 0.1263,
+  "request_id": "req_011Chh8NcGRC3iaWqg1Hjo8X",
+  "fields": {
+    "company_name": {
+      "page": 6,
+      "quote": "Since this Directive applies to all RWE AG affiliated companies included in the consolidated financial statements",
+      "note": "The cover (p.1) shows only the brand 'RWE'.",
+      "value": "RWE AG",
+      "quote_check": "exact"
+    },
+    "reporting_year": {
+      "page": 1,
+      "quote": "Supplementary Sustainability Report 2025",
+      "note": "The KPI tables on attachment pages 4-5 report 2025 as the most recent year.",
+      "value": 2025,
+      "quote_check": "on page 2"
+    },
+    "scope1_tco2e": {
+      "page": null,
+      "quote": null,
+      "note": "No GHG emissions data in the attached pages. Only NOx, SO2 and dust emissions are reported (p.9).",
+      "value": null,
+      "quote_check": "no quote"
+    },
+    "scope2_market_tco2e": {
+      "page": null,
+      "quote": null,
+      "note": "No Scope 2 data in the attached pages.",
+      "value": null,
+      "quote_check": "no quote"
+    },
+    "scope3_tco2e": {
+      "page": null,
+      "quote": null,
+      "note": "No Scope 3 data in the attached pages.",
+      "value": null,
+      "quote_check": "no quote"
+    },
+    "renewable_generation_share_pct": {
+      "page": null,
+      "quote": null,
+      "note": "No renewable generation share is stated in the attached pages.",
+      "value": null,
+      "quote_check": "no quote"
+    },
+    "coal_phase_out_year": {
+      "page": null,
+      "quote": null,
+      "note": "Coal is mentioned but no exit year is stated. p.11 refers to 'phaseout technologies (coal and nuclear)'. p.9 notes the Amer hard coal plant was fully converted to biomass as of 31 December 2024. p.6 mentions the objective to begin recultivation of the Hambach mine by 2030; this is not a coal exit commitment.",
+      "value": null,
+      "quote_check": "no quote"
+    },
+    "taxonomy_aligned_capex_pct": {
+      "page": null,
+      "quote": null,
+      "note": "Not stated in the attached pages.",
+      "value": null,
+      "quote_check": "no quote"
+    },
+    "net_zero_target_year": {
+      "page": null,
+      "quote": null,
+      "note": "No net-zero target is stated in the attached pages.",
+      "value": null,
+      "quote_check": "no quote"
+    },
+    "interim_target": {
+      "page": null,
+      "quote": null,
+      "note": "No GHG reduction target is stated in the attached pages. Only non-GHG targets appear: NOx -35% and SO2 -70% per MWh by 2030 vs 2022 (p.7), and specific water consumption -40% by 2030 vs 2022 (p.6).",
+      "target_year": null,
+      "reduction_pct": null,
+      "base_year": null,
+      "scopes_covered": null,
+      "target_type": null,
+      "quote_check": "no quote"
+    },
+    "sbti_validated": {
+      "page": null,
+      "quote": null,
+      "note": "SBTi is not mentioned in the attached pages.",
+      "value": null,
+      "quote_check": "no quote"
+    }
+  }
+}

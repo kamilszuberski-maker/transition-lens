@@ -1,0 +1,120 @@
+{
+  "company": "enel",
+  "source_file": "Enel_Integrated_Annual_Report_2025.pdf",
+  "extracted_at": "2026-12-04T18:17:47+00:00",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "pages_sent": [
+    1,
+    75,
+    130,
+    131,
+    132,
+    134,
+    136,
+    144,
+    145,
+    147,
+    148,
+    150,
+    157,
+    158,
+    180,
+    185,
+    236,
+    237,
+    289,
+    304,
+    312,
+    318,
+    319,
+    323
+  ],
+  "input_tokens": 72870,
+  "output_tokens": 2736,
+  "cost_usd": 0.3462,
+  "request_id": "req_011Chh9LQx6FQUzTaqXsxdGD",
+  "fields": {
+    "company_name": {
+      "page": 130,
+      "quote": "Enel’s decarbonization roadmap is based on four targets validated by the SBTi in 2022",
+      "note": "The report refers to the company as 'Enel' / 'Enel Group'. The legal entity name (Enel SpA) is not stated on the attached pages.",
+      "value": "Enel",
+      "quote_check": "exact"
+    },
+    "reporting_year": {
+      "page": 147,
+      "quote": "Total gross Scope 1 GHG emissions(1) MtCO2eq 18.95 20.20",
+      "note": "The emissions tables give 2025 as the current year against 2024.",
+      "value": 2025,
+      "quote_check": "exact"
+    },
+    "scope1_tco2e": {
+      "page": 147,
+      "quote": "Total gross Scope 1 GHG emissions(1) MtCO2eq 18.95",
+      "note": "Converted 18.95 MtCO2eq to 18,950,000 t. The figure includes 0.76 Mt from non-consolidated activities under operational control.",
+      "value": 18950000.0,
+      "quote_check": "exact"
+    },
+    "scope2_market_tco2e": {
+      "page": 147,
+      "quote": "Total gross Scope 2 GHG emissions - market based MtCO2eq 4.75",
+      "note": "Converted 4.75 MtCO2eq to 4,750,000 t. The location-based figure is 2.84 Mt.",
+      "value": 4750000.0,
+      "quote_check": "exact"
+    },
+    "scope3_tco2e": {
+      "page": 147,
+      "quote": "Total gross Scope 3 GHG emissions(1) MtCO2eq 40.74",
+      "note": "Converted 40.74 MtCO2eq to 40,740,000 t. Categories reported: 1, 2, 3, 4, 6, 7 and 11.",
+      "value": 40740000.0,
+      "quote_check": "exact"
+    },
+    "renewable_generation_share_pct": {
+      "page": 185,
+      "quote": "68.8% of total Group net electricity generation",
+      "note": "Covers consolidated net generation: 128.06 TWh renewable out of 186.10 TWh. p.131 rounds this to 69%. The renewable share of installed capacity (71.1%) was not used.",
+      "value": 68.8,
+      "quote_check": "exact"
+    },
+    "coal_phase_out_year": {
+      "page": null,
+      "quote": null,
+      "note": "No committed coal exit year is stated. p.131 says coal decommissioning 'has been substantially completed' and the remaining coal plants will be closed 'as soon as technically feasible'. p.180 says Brindisi and Torrevaldaliga Nord (3,680 MW) are no longer allowed to use coal from December 2025, but 5 coal plants (4,627 MW) remain in the capacity count.",
+      "value": null,
+      "quote_check": "no quote"
+    },
+    "taxonomy_aligned_capex_pct": {
+      "page": 318,
+      "quote": "Capex of environmentally sustainable activities (Taxonomy-aligned) (A.1) 10,942 86.6",
+      "note": "Aligned capex is €10,942m out of total capex of €12,634m (p.319).",
+      "value": 86.6,
+      "quote_check": "exact"
+    },
+    "net_zero_target_year": {
+      "page": 136,
+      "quote": "Long term (2040) ... <2.5 MtCO2eq Net zero emissions",
+      "note": "The 2040 targets cover Scopes 1, 2 and 3. They include Scope 1 power generation intensity of 0 g/kWh by 2040 (p.130) and a 100% reduction of Scope 3 from gas sales. The 'Additional Scope 1, 2 and 3' target is -90% vs 2017 with residual emissions below 2.5 Mt, labelled net zero.",
+      "value": 2040,
+      "quote_check": "exact"
+    },
+    "interim_target": {
+      "page": 136,
+      "quote": "GHG targets 11.5 MtCO2eq 10.4 MtCO2eq <2.5 MtCO2eq ... % reduction compared to 2017 (SBTi baseline) -50% -55% -90%",
+      "note": "Chosen as the nearest-year target explicitly covering Scope 1 and 2. It is the 2028 short-term 'Additional Scope 1, 2 and 3 emissions' target of 11.5 Mt. Its coverage is narrow: only 1% of Scope 1, 100% of Scope 2 and 19% of Scope 3. Other targets: 2030 at 10.4 Mt (-55% vs 2017, SBTi validated); 2040 below 2.5 Mt (-90%). Scope 1 power generation intensity: 98 g/kWh in 2028 (-73% vs 2017), 72 g/kWh in 2030 (-80%), 0 in 2040. Scope 1+3 integrated power intensity: 107 g/kWh in 2028, 73 in 2030, 0 in 2040. Absolute Scope 3 from gas sales: 12.5 Mt in 2028, 10.3 Mt in 2030 (-55%), 0 in 2040.",
+      "target_year": 2028,
+      "reduction_pct": 50.0,
+      "base_year": 2017,
+      "scopes_covered": "1+2+3",
+      "target_type": "absolute",
+      "quote_check": "exact"
+    },
+    "sbti_validated": {
+      "page": 130,
+      "quote": "Enel’s decarbonization roadmap is based on four targets validated by the SBTi in 2022",
+      "note": "The four 2030 and 2040 targets are SBTi validated: Scope 1 generation intensity, Scope 1+3 integrated power intensity, absolute Scope 3 gas sales, and additional Scope 1, 2 and 3. The new 2028 short-term targets come from the strategic plan and are not SBTi validated.",
+      "value": true,
+      "quote_check": "exact"
+    }
+  }
+}

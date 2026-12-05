@@ -1,0 +1,121 @@
+{
+  "company": "engie",
+  "source_file": "ENGIE_Universal_Registration_Document_2025.pdf",
+  "extracted_at": "2026-12-04T18:18:20+00:00",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "pages_sent": [
+    1,
+    17,
+    40,
+    108,
+    111,
+    113,
+    115,
+    116,
+    117,
+    121,
+    122,
+    123,
+    124,
+    125,
+    145,
+    147,
+    148,
+    149,
+    201,
+    202,
+    215,
+    243,
+    346,
+    365,
+    411
+  ],
+  "input_tokens": 87451,
+  "output_tokens": 2355,
+  "cost_usd": 0.3969,
+  "request_id": "req_011Chh9NfwnLYKfwwWr8kZPo",
+  "fields": {
+    "company_name": {
+      "page": 17,
+      "quote": "Universal registration document 2025 — ENGIE 15",
+      "note": "Name appears as 'ENGIE' throughout; legal form not stated on these pages.",
+      "value": "ENGIE",
+      "quote_check": "exact"
+    },
+    "reporting_year": {
+      "page": 122,
+      "quote": "In Mt CO2 eq. 2017 2025 2024",
+      "note": "The URD 2025 covers financial year 2025, i.e. data at December 31, 2025.",
+      "value": 2025,
+      "quote_check": "exact"
+    },
+    "scope1_tco2e": {
+      "page": 122,
+      "quote": "Scope 1 GHG emissions☐☐ 80.5 22.2 21.9",
+      "note": "From the E1-6 table, 2025 column: 22.2 Mt CO2e converted to 22,200,000 t. Excludes steel gas emissions at DK6, Knippegroen and Rodenhuize, per the p.123 methodology.",
+      "value": 22200000.0,
+      "quote_check": "exact"
+    },
+    "scope2_market_tco2e": {
+      "page": 122,
+      "quote": "Scope 2 – Market-based N/A 0.5 0.8",
+      "note": "2025 value of 0.5 Mt CO2e converted to 500,000 t.",
+      "value": 500000.0,
+      "quote_check": "exact"
+    },
+    "scope3_tco2e": {
+      "page": 122,
+      "quote": "Signiˑcant Scope 3 GHG emissions 183.6 122.6 134.7",
+      "note": "122.6 Mt CO2e converted to 122,600,000 t. Covers categories 3.1, 3.2, 3.3 (incl. 3.3.D), 3.6, 3.7, 3.11 and 3.15. Categories 3.4, 3.5, 3.8, 3.9, 3.10, 3.12, 3.13 and 3.14 are excluded as not significant or not relevant (p.124).",
+      "value": 122600000.0,
+      "quote_check": "exact"
+    },
+    "renewable_generation_share_pct": {
+      "page": null,
+      "quote": null,
+      "note": "No renewable generation share percentage is stated. p.121 gives absolute 2025 production: renewable Scope 1 88,911 GWh vs non-renewable Scope 1 86,305 GWh, and renewable Scope 3 16,889 GWh vs non-renewable Scope 3 70,946 GWh. No percentage was calculated from these. p.40 gives a renewable CAPACITY share of 50%, which does not count.",
+      "value": null,
+      "quote_check": "no quote"
+    },
+    "coal_phase_out_year": {
+      "page": 113,
+      "quote": "Exit from coal-fired power generation by 2027 globally, in the following order of priority: closure, conversion and sale of coal-fired power plants.",
+      "note": "ENGIE exited coal-based energy production in continental Europe in 2025. The global exit is committed for 2027; 0.7 GW of residual coal capacity remained at end-2025 (p.111).",
+      "value": 2027,
+      "quote_check": "close"
+    },
+    "taxonomy_aligned_capex_pct": {
+      "page": 147,
+      "quote": "TOTAL 6,620 5,813 9,583 69% 61%",
+      "note": "Aligned Taxonomy CapEx is €5,813m out of €9,583m. This is confirmed in the Taxonomy template on p.215. The 84% figure refers to the aligned share of the 2026-2028 growth capex plan, not the reporting year.",
+      "value": 61.0,
+      "quote_check": "exact"
+    },
+    "net_zero_target_year": {
+      "page": 111,
+      "quote": "with Net Zero 2045 as a target across its entire value chain (Scopes 1, 2 and 3(1))",
+      "note": "Covers Scopes 1, 2 and 3. It involves reducing emissions by at least 90% versus 2017 and removing the residual emissions.",
+      "value": 2045,
+      "quote_check": "exact"
+    },
+    "interim_target": {
+      "page": 115,
+      "quote": "The targets for the 2017-2030 period are: 1) 66% reduction in carbon intensity related to energy production (Scopes 1 and 2);",
+      "note": "This is an SBTi-certified intensity target (base of 304 g CO2e/kWh in 2017); the 2025 result is -59%. Scope 2 targets are location-based. Other 2030 targets: total GHG Scopes 1, 2 (location-based) and 3 of 120-140 Mt (absolute); energy generation Scopes 1+3.15 of 26-36 Mt; commodity sales of 63-83 Mt; methane from gas infrastructure -50% vs 2017; carbon intensity of energy sales -56% vs 2017 (Scopes 1, 3.3.D, 3.15); other Scope 3 emissions -32.5% vs 2017.",
+      "target_year": 2030,
+      "reduction_pct": 66.0,
+      "base_year": 2017,
+      "scopes_covered": "1+2",
+      "target_type": "intensity",
+      "quote_check": "exact"
+    },
+    "sbti_validated": {
+      "page": 115,
+      "quote": "ENGIE’s transition plan targets have been certified as “well below 2°C” by the SBTi since early 2023, following an initial 2°C certification in 2020.",
+      "note": "Three 2017-2030 targets are validated: -66% carbon intensity of energy production (Scopes 1 and 2); -56% intensity of energy sales (Scopes 1, 3.3.D, 3.15); -32.5% other Scope 3 emissions. The validation is at well-below 2°C, not 1.5°C.",
+      "value": true,
+      "quote_check": "close"
+    }
+  }
+}

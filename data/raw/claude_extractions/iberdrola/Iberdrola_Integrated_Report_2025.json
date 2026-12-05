@@ -1,0 +1,111 @@
+{
+  "company": "iberdrola",
+  "source_file": "Iberdrola_Integrated_Report_2025.pdf",
+  "extracted_at": "2026-12-04T18:19:56+00:00",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "pages_sent": [
+    1,
+    7,
+    11,
+    24,
+    30,
+    31,
+    32,
+    33,
+    34,
+    42,
+    44,
+    61,
+    68,
+    76,
+    78
+  ],
+  "input_tokens": 43413,
+  "output_tokens": 2708,
+  "cost_usd": 0.2278,
+  "request_id": "req_011Chh9VtJshfjjUxdZr1N9p",
+  "fields": {
+    "company_name": {
+      "page": 76,
+      "quote": "“Iberdrola, S.A.” undertakes to use its best endeavours to meet its goal of achieving carbon neutrality",
+      "note": "The brand name 'Iberdrola' is used throughout; the legal name 'Iberdrola, S.A.' appears on p.76.",
+      "value": "Iberdrola, S.A.",
+      "quote_check": "exact"
+    },
+    "reporting_year": {
+      "page": 30,
+      "quote": "In 2025, the business strengthened its contribution to electrification",
+      "note": "The report is titled 'Integrated Report' and dated March 2026. Its key figures tables (p.11) run to 2025.",
+      "value": 2025,
+      "quote_check": "exact"
+    },
+    "scope1_tco2e": {
+      "page": 11,
+      "quote": "Direct CO2 eq emissions — Scope 1 (kt) ... 5,247(2)",
+      "note": "Converted 5,247 kt to 5,247,000 t. The figure excludes discontinued operations; according to footnote (2), including them Scope 1 would be 8,480 kt CO2 eq.",
+      "value": 5247000.0,
+      "quote_check": "exact"
+    },
+    "scope2_market_tco2e": {
+      "page": null,
+      "quote": null,
+      "note": "p.11 reports 'Indirect CO2 eq emissions — Scope 2 (kt)' as 2,816 kt for 2025 (2,825 kt including discontinued operations). The calculation method (market- or location-based) is not stated on these pages, so the value is left null.",
+      "value": null,
+      "quote_check": "no quote"
+    },
+    "scope3_tco2e": {
+      "page": 11,
+      "quote": "Other indirect emissions — Scope 3 (kt) ... 25,210(2)",
+      "note": "Converted 25,210 kt to 25,210,000 t. The figure excludes discontinued operations; including them it would be 30,013 kt. The categories covered are not itemised on these pages.",
+      "value": 25210000.0,
+      "quote_check": "exact"
+    },
+    "renewable_generation_share_pct": {
+      "page": 7,
+      "quote": "Net production 129,043 GWh ... 68% Renewables",
+      "note": "68% is the renewable share of net production (GWh) in the p.7 chart. The remainder is 17% nuclear, 10% combined cycle and 5% cogeneration. Emission-free production (including nuclear) is 85% (p.11). p.31 labels the full 129,043 GWh as 'renewable production', which appears inconsistent with this chart.",
+      "value": 68.0,
+      "quote_check": "exact"
+    },
+    "coal_phase_out_year": {
+      "page": null,
+      "quote": null,
+      "note": "Coal is not mentioned on the attached pages. The 2025 generation mix shows no coal (renewables, nuclear, combined cycle, cogeneration; p.7), but no exit year is stated.",
+      "value": null,
+      "quote_check": "no quote"
+    },
+    "taxonomy_aligned_capex_pct": {
+      "page": 42,
+      "quote": "CAPEX aligned % CapEx aligned with European Taxonomy(4) ... 92.9%",
+      "note": "Footnote (4) reads 'Organic CapEx; according to the European Taxonomy Regulation.' p.33 shows the same figure as 'Alignment of consolidated CapEx' 92.9%. 99.1% is the alignment of eligible CapEx only, and 93.8% is the eligible share.",
+      "value": 92.9,
+      "quote_check": "exact"
+    },
+    "net_zero_target_year": {
+      "page": 42,
+      "quote": "Net Zero Scopes 1, 2 and 3 by 2040",
+      "note": "Covers Scopes 1, 2 and 3. p.44 phrases it as 'net zero CO2 equivalent emissions before 2040 in all scopes'.",
+      "value": 2040,
+      "quote_check": "exact"
+    },
+    "interim_target": {
+      "page": 76,
+      "quote": "“Iberdrola, S.A.” undertakes to use its best endeavours to meet its goal of achieving carbon neutrality for its Scope 1 and Scope 2 emissions by 2030.",
+      "note": "This is a carbon-neutrality goal, not a stated percentage reduction, so reduction_pct, base_year and target_type are left null. Attachment pages 11 and 13 describe the 2030 goal as 'CO2eq neutrality for Scope 1' only. p.42 gives a 2030 intensity target of 'Carbon Neutral' defined as <10 g CO2/kWh for generation, versus 39.2 g in 2025. The commitments are described as aspirational.",
+      "target_year": 2030,
+      "reduction_pct": null,
+      "base_year": null,
+      "scopes_covered": "1+2",
+      "target_type": null,
+      "quote_check": "exact"
+    },
+    "sbti_validated": {
+      "page": 44,
+      "quote": "SBTi has certified Iberdrola’s aspirational emissions reduction targets",
+      "note": "p.44 states that the trajectory (Scope 1 neutrality by 2030, net zero across all scopes before 2040) was certified by SBTi as consistent with the Paris Agreement. p.42 lists 'Comply with SBTi milestone by 2030 and 2040' and notes that subsidiary Neoenergia obtained SBTi endorsement.",
+      "value": true,
+      "quote_check": "exact"
+    }
+  }
+}

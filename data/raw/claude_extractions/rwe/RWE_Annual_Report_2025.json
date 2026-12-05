@@ -1,0 +1,118 @@
+{
+  "company": "rwe",
+  "source_file": "RWE_Annual_Report_2025.pdf",
+  "extracted_at": "2026-12-04T18:04:47+00:00",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "pages_sent": [
+    1,
+    25,
+    44,
+    81,
+    96,
+    98,
+    99,
+    103,
+    105,
+    107,
+    108,
+    109,
+    110,
+    113,
+    114,
+    115,
+    116,
+    117,
+    282,
+    283,
+    284,
+    305
+  ],
+  "input_tokens": 65796,
+  "output_tokens": 2273,
+  "cost_usd": 0.3086,
+  "request_id": "req_011Chh8LqScftWJX5cNpRHmA",
+  "fields": {
+    "company_name": {
+      "page": 1,
+      "quote": "RWE",
+      "note": "Cover shows the 'RWE' logo with 'Annual Report 2025'. The legal-entity name 'RWE AG' does not appear on the attached pages.",
+      "value": "RWE",
+      "quote_check": "on page 2"
+    },
+    "reporting_year": {
+      "page": 44,
+      "quote": "In fiscal 2025, we sold 141,428 GWh of electricity and 19,209 GWh of natural gas.",
+      "note": null,
+      "value": 2025,
+      "quote_check": "exact"
+    },
+    "scope1_tco2e": {
+      "page": 116,
+      "quote": "amounted to 51,891,063 metric tons of CO2e under Scope 1",
+      "note": "The E1-6 table on p.114 shows 'Gross Scope 1 GHG emissions ... 51.89' million t CO2e, which is consistent with this exact figure. Covers the group consolidated for accounting purposes; a further 3,221 t from investees under operational control is reported separately.",
+      "value": 51891063.0,
+      "quote_check": "exact"
+    },
+    "scope2_market_tco2e": {
+      "page": 114,
+      "quote": "Gross market-based Scope 2 GHG emissions 0.20 0.22 0.39",
+      "note": "0.22 million t CO2e (2025 column) converted to 220,000 t. p.116 gives an exact Scope 2 figure of 220,221 t without stating the method; location-based Scope 2 is also 0.22 million t. Footnote 2: the decline versus 2024 reflects improved data quality, not a real reduction in emissions.",
+      "value": 220000.0,
+      "quote_check": "exact"
+    },
+    "scope3_tco2e": {
+      "page": 114,
+      "quote": "Total gross indirect (Scope 3) GHG emissions 22.15 19.47 21.77",
+      "note": "19.47 million t CO2e (2025) converted to 19,470,000 t. Covers categories 1-7, 9, 10, 11, 13 and 15. Categories 8, 12 and 14 are stated as not relevant and not reported.",
+      "value": 19470000.0,
+      "quote_check": "exact"
+    },
+    "renewable_generation_share_pct": {
+      "page": null,
+      "quote": null,
+      "note": "No renewable generation share is stated. p.113 reports 'RWE renewable energy production' of 50,530,705 MWh and non-renewable energy production of 71,811,507 MWh. A share is not given and was not calculated.",
+      "value": null,
+      "quote_check": "no quote"
+    },
+    "coal_phase_out_year": {
+      "page": 25,
+      "quote": "we will stop producing electricity from lignite by the end of March 2030",
+      "note": "Eemshaven, the only remaining hard coal plant, must be retrofitted to run only on biomass or shut down by the end of 2029. A 2026 review could keep four lignite units (3.7 GW) as backup capacity until the end of 2033.",
+      "value": 2030,
+      "quote_check": "exact"
+    },
+    "taxonomy_aligned_capex_pct": {
+      "page": 99,
+      "quote": "CapEx 11,887 96% 11,115 94%",
+      "note": "EU Taxonomy CapEx KPI: aligned CapEx €11,115m out of total €11,887m = 94% (96% eligible). Confirmed on p.103.",
+      "value": 94.0,
+      "quote_check": "exact"
+    },
+    "net_zero_target_year": {
+      "page": 110,
+      "quote": "in order to reach net zero across the entire value chain by 2040",
+      "note": "Covers Scopes 1, 2 and 3 (entire value chain). Carbon credits will be used for residual emissions.",
+      "value": 2040,
+      "quote_check": "exact"
+    },
+    "interim_target": {
+      "page": 110,
+      "quote": "by 2030, RWE aims to reduce its Scope 1 and Scope 2 GHG emissions from power generation by 71.1% per megawatt hour, relative to the 2022 baseline",
+      "note": "Intensity target covering emissions from power generation. Other targets: Scope 1+3 emissions from all electricity sales -71.1% per MWh by 2030; remaining absolute Scope 3 -42% by 2030; and for 2040, Scope 1+2 -98.3%/MWh, Scope 1+3 electricity sales -98.3%/MWh and absolute Scope 3 -90%.",
+      "target_year": 2030,
+      "reduction_pct": 71.1,
+      "base_year": 2022,
+      "scopes_covered": "1+2",
+      "target_type": "intensity",
+      "quote_check": "exact"
+    },
+    "sbti_validated": {
+      "page": 110,
+      "quote": "were validated by the SBTi in December 2024. These targets are in line with the SBTi's 1.5ºC pathway.",
+      "note": "Near-term (2030) and long-term (2040) Scope 1-3 GHG reduction targets were validated by the SBTi.",
+      "value": true,
+      "quote_check": "exact"
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "company": "edp",
+  "source_file": "EDP_Additional_Sustainability_Indicators_2025.pdf",
+  "extracted_at": "2026-12-04T18:16:37+00:00",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "pages_sent": [
+    1,
+    8,
+    10,
+    11,
+    12,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    35,
+    46,
+    51
+  ],
+  "input_tokens": 52002,
+  "output_tokens": 2305,
+  "cost_usd": 0.2541,
+  "request_id": "req_011Chh9FLAxHbqZJFDnpNftd",
+  "fields": {
+    "company_name": {
+      "page": 1,
+      "quote": "Additional Sustainability Indicators for the EDP Group 2025",
+      "note": "The report refers to the company as 'EDP Group' (EDP). The legal entity name is not stated on these pages.",
+      "value": "EDP Group",
+      "quote_check": "on page 2"
+    },
+    "reporting_year": {
+      "page": 25,
+      "quote": "Absolute GHG emissions data for FY2024 and FY2025",
+      "note": null,
+      "value": 2025,
+      "quote_check": "exact"
+    },
+    "scope1_tco2e": {
+      "page": 25,
+      "quote": "GHG Scope 1 tCO₂e 2,985,235 2,434,827",
+      "note": "2025 actual is 2,985,235 tCO2e; 2,434,827 is the 2025 target. The figure comes from the targets table, not an ESRS E1-6 table, which is in the IAR 2025 and was not provided.",
+      "value": 2985235.0,
+      "quote_check": "close"
+    },
+    "scope2_market_tco2e": {
+      "page": 25,
+      "quote": "GHG Scope 2 (market-based) tCO₂e 322,700 287,729",
+      "note": "2025 actual is 322,700; 287,729 is the target. From 2025 the market-based figure is calculated with residual emission factors. Location-based is 317,580.",
+      "value": 322700.0,
+      "quote_check": "close"
+    },
+    "scope3_tco2e": {
+      "page": 25,
+      "quote": "GHG Scope 3 tCO₂e 6,825,707 7,231,454",
+      "note": "2025 actual is 6,825,707; 7,231,454 is the target. The category breakdown (1-15) is referenced to the IAR 2025 Annexes and is not provided here.",
+      "value": 6825707.0,
+      "quote_check": "close"
+    },
+    "renewable_generation_share_pct": {
+      "page": 27,
+      "quote": "Total generation mix: 87% renewable 2025.",
+      "note": "The same page also says 'Group energy mix: 87% renewable in 2025'. The figure is given within the non-renewable energy consumption note, but it is explicitly labelled as the generation mix.",
+      "value": 87.0,
+      "quote_check": "exact"
+    },
+    "coal_phase_out_year": {
+      "page": null,
+      "quote": null,
+      "note": "No coal phase-out commitment year is stated. p.25 says Portugal coal (Sines) was decommissioned in November 2023 and that the remaining thermal capacity is gas CCGT. However, attachment pages 7-8 mention increased coal generation in 2025 (Soto III, Los Barrios) and the conversion of Aboño from coal to gas, so a full group coal exit is not established.",
+      "value": null,
+      "quote_check": "no quote"
+    },
+    "taxonomy_aligned_capex_pct": {
+      "page": null,
+      "quote": null,
+      "note": "No EU Taxonomy-aligned CapEx percentage appears on these pages; only cross-references to IAR 2025 chapter 2.3 European Taxonomy are given.",
+      "value": null,
+      "quote_check": "no quote"
+    },
+    "net_zero_target_year": {
+      "page": 32,
+      "quote": "Paris alignment and Net Zero by 2040",
+      "note": "Covers Scope 1+2+3 and gas sold to clients, per the same sentence on p.32. Residual emissions are to be addressed through carbon removals.",
+      "value": 2040,
+      "quote_check": "exact"
+    },
+    "interim_target": {
+      "page": 10,
+      "quote": "> Scope 1+2 [intensity - gCO2e/ kWh]: reduce in 95% by 2030, compared to 2020 levels;",
+      "note": "Described as SBTi-validated on p.25. Other targets: Scope 3 absolute -45% by 2030 vs 2020; Scope 1+2 intensity -96% by 2040 vs 2020; Scope 3 absolute -90% by 2040 vs 2020.",
+      "target_year": 2030,
+      "reduction_pct": 95.0,
+      "base_year": 2020,
+      "scopes_covered": "1+2",
+      "target_type": "intensity",
+      "quote_check": "exact"
+    },
+    "sbti_validated": {
+      "page": 25,
+      "quote": "Trajectory aligned with SBTi-validated −95% Scope 1+2 intensity target by 2030 vs 2020 baseline.",
+      "note": "Validated targets: the Scope 1+2 intensity target (-95% by 2030) and the Scope 3 absolute target (-45% by 2030), both on p.25. p.32 also refers to SBTi-validated targets for Net Zero 2040.",
+      "value": true,
+      "quote_check": "close"
+    }
+  }
+}

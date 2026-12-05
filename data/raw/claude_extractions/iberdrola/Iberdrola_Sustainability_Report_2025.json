@@ -1,0 +1,118 @@
+{
+  "company": "iberdrola",
+  "source_file": "Iberdrola_Sustainability_Report_2025.pdf",
+  "extracted_at": "2026-12-04T18:20:22+00:00",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "pages_sent": [
+    1,
+    23,
+    34,
+    35,
+    36,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    54,
+    73,
+    74,
+    76,
+    78,
+    79,
+    80,
+    82,
+    130
+  ],
+  "input_tokens": 63752,
+  "output_tokens": 2851,
+  "cost_usd": 0.312,
+  "request_id": "req_011Chh9XmXQEBZjMLMDoepsu",
+  "fields": {
+    "company_name": {
+      "page": 76,
+      "quote": "Annual Financial Information of Iberdrola, S.A. and its subsidiaries",
+      "note": "The cover (p.1) shows only the 'Iberdrola' logo.",
+      "value": "Iberdrola, S.A.",
+      "quote_check": "exact"
+    },
+    "reporting_year": {
+      "page": 1,
+      "quote": "Financial Year 2025",
+      "note": null,
+      "value": 2025,
+      "quote_check": "on page 3"
+    },
+    "scope1_tco2e": {
+      "page": 48,
+      "quote": "Gross Scope 1 GHG emissions (tCO2eq) - Continuing activities ... 5,179,674 5,246,890",
+      "note": "This is the continuing-activities figure from the E1-6 table. Discontinued activities (Mexico) are reported separately: 3,233,218 tCO2e for 2025. No combined total is stated, so the two were not summed.",
+      "value": 5246890.0,
+      "quote_check": "exact"
+    },
+    "scope2_market_tco2e": {
+      "page": 48,
+      "quote": "Gross market-based Scope 2 GHG emissions (tCO2eq) - Continuing activities 2,424,223 2,778,809",
+      "note": "This is the continuing-activities figure. Discontinued activities market-based Scope 2 is reported separately: 8,088 tCO2e for 2025.",
+      "value": 2778809.0,
+      "quote_check": "exact"
+    },
+    "scope3_tco2e": {
+      "page": 49,
+      "quote": "Total Gross indirect (Scope 3) GHG emissions (tCO2eq) Continuing activities 24,878,798 25,209,659",
+      "note": "Continuing activities only; discontinued activities Scope 3 is reported separately at 4,803,372 tCO2e. Categories with values: 1, 3, 6, 7 and 11. Categories 2, 4, 5, 8, 9, 10, 12, 13, 14 and 15 are shown as N/A.",
+      "value": 25209659.0,
+      "quote_check": "close"
+    },
+    "renewable_generation_share_pct": {
+      "page": null,
+      "quote": null,
+      "note": "No renewable generation share percentage is stated. p.46 gives energy production from renewable sources of 88,190,000 MWh, non-renewable (continuing) of 31,818,000 MWh and non-renewable (discontinued) of 9,036,000 MWh; a percentage would have to be calculated. p.73 states that 85% of generation comes from 'renewable or non-emitting sources', which includes nuclear.",
+      "value": null,
+      "quote_check": "no quote"
+    },
+    "coal_phase_out_year": {
+      "page": null,
+      "quote": null,
+      "note": "p.36 mentions the 'closing of the last coal-fired plants, in Lada and Velilla' but gives no year. p.45 shows coal fuel consumption of 0 MWh in both 2024 and 2025. No exit year is stated in these pages.",
+      "value": null,
+      "quote_check": "no quote"
+    },
+    "taxonomy_aligned_capex_pct": {
+      "page": 79,
+      "quote": "CapEx 18,702,523 93.8 17,382,587 92.9",
+      "note": "EU Taxonomy CapEx KPI: 92.9% aligned (93.8% eligible). Also stated on p.78.",
+      "value": 92.9,
+      "quote_check": "exact"
+    },
+    "net_zero_target_year": {
+      "page": 35,
+      "quote": "The ambition to achieve Net Zero emissions by 2040 (Scopes 1, 2 and 3)",
+      "note": "Covers Scopes 1, 2 and 3. It is described as an aspirational ambition, with only residual emissions to be neutralised.",
+      "value": 2040,
+      "quote_check": "exact"
+    },
+    "interim_target": {
+      "page": 34,
+      "quote": "reduce the emissions intensity of electricity generation to 32 g CO2/kWh in a normal rainfall period by 2028, and to achieve CO2eq neutrality for Scope 1 by 2030",
+      "note": "No quantified interim target explicitly covering both Scope 1 and Scope 2 is stated, so all fields are left null. Targets found: (a) a generation emissions intensity of 32 gCO2/kWh by 2028 (Scope 1 generation intensity; 2025 actual 39.2 g); (b) Scope 1 CO2eq neutrality by 2030, with intensity below 10 gCO2/kWh; (c) 'Comply SBTi milestone in 2030 & 2040' for Scopes 1-3, with no figure given (p.45); (d) a 2025 incentive target of 70 gCO2/kWh or less, a 27% cut versus 2021.",
+      "target_year": null,
+      "reduction_pct": null,
+      "base_year": null,
+      "scopes_covered": null,
+      "target_type": null,
+      "quote_check": "exact"
+    },
+    "sbti_validated": {
+      "page": 34,
+      "quote": "This trajectory has been certified as consistent with the objectives of the Paris Agreement by the Science Based Target Initiative (SBTi).",
+      "note": "Refers to the Net Zero 2040 trajectory. p.45 also states 'following the pathway certified by the Science Based Targets initiative' for Scope 1 neutrality by 2030 and net zero in all scopes by 2040. The table on p.45 lists compliance with the SBTi milestones in 2030 and 2040 as 'In process'.",
+      "value": true,
+      "quote_check": "exact"
+    }
+  }
+}

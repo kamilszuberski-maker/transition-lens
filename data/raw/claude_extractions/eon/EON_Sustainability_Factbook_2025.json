@@ -1,0 +1,117 @@
+{
+  "company": "eon",
+  "source_file": "EON_Sustainability_Factbook_2025.pdf",
+  "extracted_at": "2026-12-04T18:19:28+00:00",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "pages_sent": [
+    1,
+    3,
+    7,
+    10,
+    11,
+    12,
+    15,
+    18,
+    21,
+    22,
+    24,
+    26,
+    27,
+    48,
+    49,
+    50,
+    52,
+    53,
+    54,
+    55,
+    56
+  ],
+  "input_tokens": 66097,
+  "output_tokens": 3603,
+  "cost_usd": 0.3364,
+  "request_id": "req_011Chh9THwqfEMig1vtesUya",
+  "fields": {
+    "company_name": {
+      "page": 54,
+      "quote": "E.ON SE reaffirms its support of the Ten Principles of the United Nations Global Compact",
+      "note": "Referred to as 'E.ON' throughout the report; legal entity name E.ON SE.",
+      "value": "E.ON SE",
+      "quote_check": "exact"
+    },
+    "reporting_year": {
+      "page": 3,
+      "quote": "The Sustainability Factbook, published for the first time in 2026 for the reporting year 2025",
+      "note": null,
+      "value": 2025,
+      "quote_check": "exact"
+    },
+    "scope1_tco2e": {
+      "page": 48,
+      "quote": "Scope 1: 1.86 million metric tons of CO2e.",
+      "note": "Converted 1.86 million t CO2e to 1,860,000 t. Same figure in the CO2 Emissions table on p.18 (2019 baseline: 3.98).",
+      "value": 1860000.0,
+      "quote_check": "exact"
+    },
+    "scope2_market_tco2e": {
+      "page": 18,
+      "quote": "Scope 2 (market-based)3,4 6.54",
+      "note": "Converted 6.54 million t CO2e to 6,540,000 t. Location-based Scope 2 is 3.35 Mt CO2e.",
+      "value": 6540000.0,
+      "quote_check": "exact"
+    },
+    "scope3_tco2e": {
+      "page": 18,
+      "quote": "Scope 3 (market-based)1,3,5,6 58.38",
+      "note": "Converted 58.38 million t CO2e to 58,380,000 t. The market-based figure was chosen; it is also used in the PAI scorecard on p.52. The location-based Scope 3 figure is 58.93 Mt. Footnote 5 references Scope 3 from purchased power and combustion of natural gas sold to end-customers. The full category coverage is not itemised on these pages.",
+      "value": 58380000.0,
+      "quote_check": "exact"
+    },
+    "renewable_generation_share_pct": {
+      "page": 27,
+      "quote": null,
+      "note": "Ambiguous, so left null. The Power Generation table on p.27 shows 'Renewable (Onshore Wind, Hydropower, Photovoltaic)' at 25.1%, but it separately lists 'Bio-Based Solid and Gaseous Fuels' at 40.1%, which are also renewable. The PAI scorecard (p.52) says 6 of 13 million MWh of energy produced was renewable, and p.53 shows non-renewable energy production at 47%. That figure covers energy (incl. heat), not electricity only.",
+      "value": null,
+      "quote_check": "no quote"
+    },
+    "coal_phase_out_year": {
+      "page": 53,
+      "quote": "E.ON will shut down its remaining coal-fired heat generation plants by 2030",
+      "note": "The commitment is framed as closing coal-fired heat generation plants (CHP) by 2030; also 'Phasing out remaining coal heat generation by 2030' on p.11. The same page states E.ON closed all its coal-fired power plants in Germany in 2025 or converted them to alternative fuels. Hard coal was still 0.6% of power generation in 2025 (p.27).",
+      "value": 2030,
+      "quote_check": "exact"
+    },
+    "taxonomy_aligned_capex_pct": {
+      "page": 15,
+      "quote": null,
+      "note": "Not stated as a Taxonomy CapEx KPI. p.15 says '79 percent of E.ON Group's investments were EU taxonomy-eligible' and 'Taxonomy-aligned activities accounted for 100 percent of taxonomy-eligible investments.' This uses E.ON's 'investments' measure rather than the explicit Taxonomy CapEx KPI, and the aligned share of total is not stated directly.",
+      "value": null,
+      "quote_check": "no quote"
+    },
+    "net_zero_target_year": {
+      "page": 10,
+      "quote": "We aim for the E.ON Group's Scope 1 and 2 emissions to be climate-neutral by 2040 and its Scope 3 emissions by 2050",
+      "note": "Climate neutrality for all scopes (1, 2 and 3) is targeted by 2050; Scope 1 and 2 are targeted earlier, by 2040. p.7 says: 'climate neutrality for all direct and indirect emissions by 2050'.",
+      "value": 2050,
+      "quote_check": "exact"
+    },
+    "interim_target": {
+      "page": 10,
+      "quote": "We will reduce our Scope 1 and 2 emissions by 50 percent by 2030 and by 100 percent by 2040 (versus 2019)",
+      "note": "Other targets: Scope 1, 2 and 3 combined at least -50% by 2030 vs 2019 (absolute); Scope 3 -50% by 2030 and -100% by 2050; Scope 3 purchased power resold to end-customers -75% per kWh by 2030 (intensity); emissions from energy distributed (wheeling volume) -42% by 2030; all E.ON buildings climate-neutral by 2030.",
+      "target_year": 2030,
+      "reduction_pct": 50.0,
+      "base_year": 2019,
+      "scopes_covered": "1+2",
+      "target_type": "absolute",
+      "quote_check": "exact"
+    },
+    "sbti_validated": {
+      "page": 21,
+      "quote": "In May 2022, the Science Based Targets initiative (SBTi) validated that E.ON's climate targets are in line with the Paris Climate Agreement's 1.5°C target.",
+      "note": "p.54 specifies that SBTi confirmed the near-term 2030 climate targets as 1.5°C-aligned. No statement that the long-term net-zero targets are SBTi-validated.",
+      "value": true,
+      "quote_check": "exact"
+    }
+  }
+}

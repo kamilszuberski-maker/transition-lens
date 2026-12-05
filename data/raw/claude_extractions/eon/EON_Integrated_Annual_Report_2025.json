@@ -1,0 +1,119 @@
+{
+  "company": "eon",
+  "source_file": "EON_Integrated_Annual_Report_2025.pdf",
+  "extracted_at": "2026-12-04T18:18:55+00:00",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "pages_sent": [
+    1,
+    6,
+    13,
+    32,
+    33,
+    81,
+    92,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    103,
+    104,
+    107,
+    108,
+    109,
+    121,
+    136,
+    142,
+    216
+  ],
+  "input_tokens": 71934,
+  "output_tokens": 3144,
+  "cost_usd": 0.3506,
+  "request_id": "req_011Chh9R7kNQksJ2Adwab7zc",
+  "fields": {
+    "company_name": {
+      "page": 6,
+      "quote": "E.ON—the playmaker of the energy transition—is actively engaged in bringing about a sustainable energy world.",
+      "note": "The report calls the company 'E.ON'. The legal entity name (E.ON SE) does not appear on the attached pages.",
+      "value": "E.ON",
+      "quote_check": "exact"
+    },
+    "reporting_year": {
+      "page": 99,
+      "quote": "E.ON’s Scope 1 emissions amounted to 1.86 million metric tons of CO2e in 2025.",
+      "note": null,
+      "value": 2025,
+      "quote_check": "exact"
+    },
+    "scope1_tco2e": {
+      "page": 100,
+      "quote": "Scope 1 total 1.86 1.98",
+      "note": "Converted 1.86 million metric tons CO2e to 1,860,000 t. The figure comes from the GHG emissions table (2025 column). Biogenic CO2 (2,254 kt) is excluded.",
+      "value": 1860000.0,
+      "quote_check": "exact"
+    },
+    "scope2_market_tco2e": {
+      "page": 100,
+      "quote": "Scope 2 total (market-based) 6.54 6.41",
+      "note": "Converted 6.54 million t CO2e to 6,540,000 t. The location-based figure is 3.35 Mt; E.ON uses location-based for management.",
+      "value": 6540000.0,
+      "quote_check": "exact"
+    },
+    "scope3_tco2e": {
+      "page": 100,
+      "quote": "Scope 3 total (market-based) 58.38 ... Scope 3 total (location-based) 58.93",
+      "note": "Market-based total chosen (used by E.ON for management control): 58.38 Mt = 58,380,000 t. The location-based total is 58.93 Mt (58,930,000 t). Categories covered: purchased power sold to end-customers (fuel- and energy-related activities); combustion of natural gas sold (use of sold products); purchased goods and services incl. capital goods; downstream leased assets (power/heat generation); employee commuting; upstream leased assets (vehicles); business travel. The other seven categories are not reported as immaterial.",
+      "value": 58380000.0,
+      "quote_check": "exact"
+    },
+    "renewable_generation_share_pct": {
+      "page": 101,
+      "quote": null,
+      "note": "No renewable share of electricity generation is stated. p.101 says E.ON produced 13 million MWh of energy (power and heat) in own units in 2025, of which 6 million MWh was renewable. This is energy rather than electricity only, and no percentage is given, so it was not calculated.",
+      "value": null,
+      "quote_check": "no quote"
+    },
+    "coal_phase_out_year": {
+      "page": 95,
+      "quote": "E.ON will shut down its remaining coal-fired heat generation plants by 2030 ... E.ON closed all its coal-fired power plants in Germany in 2025 or converted them to alternative fuels.",
+      "note": "Ambiguous. Coal-fired power plants in Germany were closed or converted in 2025 (Germany only stated). The full coal exit commitment (remaining coal-fired heat generation plants) is 2030. 2030 is used as the group-wide coal exit year. Coal fuel consumption of 0.39 million MWh was still reported for 2025 (p.101).",
+      "value": 2030,
+      "quote_check": "exact"
+    },
+    "taxonomy_aligned_capex_pct": {
+      "page": 107,
+      "quote": "CapEx 9,308 79 7,292 78 78",
+      "note": "78% of total CapEx (€7,292m of €9,308m) is taxonomy-aligned. 79% is eligible, and 100% of eligible CapEx is aligned. The KPI is calculated under delegated act (EU) 2026/73 and is not comparable with 2024 (80%).",
+      "value": 78.0,
+      "quote_check": "exact"
+    },
+    "net_zero_target_year": {
+      "page": 97,
+      "quote": "E.ON pursues the long-term target of achieving climate neutrality for its Scope 1 and Scope 2 emissions by 2040 and for its Scope 3 emissions by 2050.",
+      "note": "2040 covers Scope 1 and 2 only (at least 90% reduction vs 2019, residual emissions offset). Scope 3 climate neutrality is targeted for 2050 (at least 90% reduction).",
+      "value": 2040,
+      "quote_check": "exact"
+    },
+    "interim_target": {
+      "page": 97,
+      "quote": "We plan to reduce our Scope 1 and 2 as well as our Scope 3 emissions by at least 50 percent (using the location-based approach) by 2030.",
+      "note": "The target is location-based and relative to 2019 (Scope 1+2 base 8.80 Mt, target 3.45 Mt per p.142). Scope 3 also has a separate 50% reduction target by 2030. Other targets: Scope 3 from power resold cut 75% per kWh by 2030 (intensity); Scope 1+2 cut at least 90% by 2040; Scope 3 cut at least 90% by 2050.",
+      "target_year": 2030,
+      "reduction_pct": 50.0,
+      "base_year": 2019,
+      "scopes_covered": "1+2",
+      "target_type": "absolute",
+      "quote_check": "exact"
+    },
+    "sbti_validated": {
+      "page": 97,
+      "quote": "In 2022 the Science Based Target initiative (“SBTi”) validated that E.ON’s current near-term 2030 climate targets are consistent with the Paris Agreement’s 1.5°C target.",
+      "note": "Validated: the near-term 2030 targets (Scope 1 and 2 reduction aligned with 1.5°C). The long-term 2040/2050 targets are described as geared to the EU climate-neutrality target, not SBTi-validated.",
+      "value": true,
+      "quote_check": "exact"
+    }
+  }
+}

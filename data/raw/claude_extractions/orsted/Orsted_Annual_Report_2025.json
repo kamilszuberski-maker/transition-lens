@@ -1,0 +1,116 @@
+{
+  "company": "orsted",
+  "source_file": "Orsted_Annual_Report_2025.pdf",
+  "extracted_at": "2026-12-04T18:20:50+00:00",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "pages_sent": [
+    1,
+    6,
+    17,
+    31,
+    59,
+    69,
+    70,
+    73,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    82,
+    83,
+    84,
+    113,
+    114,
+    179
+  ],
+  "input_tokens": 75062,
+  "output_tokens": 2462,
+  "cost_usd": 0.3495,
+  "request_id": "req_011Chh9ZtLxzBpaHPm6CyRP4",
+  "fields": {
+    "company_name": {
+      "page": 69,
+      "quote": "Ørsted has undergone a fundamental transformation from a fossil-fuel-based utility to a global leader in offshore wind.",
+      "note": "The legal entity name (e.g. 'Ørsted A/S') does not appear on these pages; the report uses 'Ørsted'.",
+      "value": "Ørsted",
+      "quote_check": "exact"
+    },
+    "reporting_year": {
+      "page": 1,
+      "quote": "Annual Report 2025",
+      "note": null,
+      "value": 2025,
+      "quote_check": "exact"
+    },
+    "scope1_tco2e": {
+      "page": 78,
+      "quote": "Direct GHG emissions (scope 1) 184,732 733,299 (75%)",
+      "note": "Taken from the ESRS E1-6 table, which reports in tonnes CO2e, so no conversion was needed. Non-consolidated scope 1 of 35,768 t (p.79) is excluded.",
+      "value": 184732.0,
+      "quote_check": "exact"
+    },
+    "scope2_market_tco2e": {
+      "page": 78,
+      "quote": "Indirect GHG emissions (scope 2), market-based 1 736 875 (16%)",
+      "note": "Market-based figure from the ESRS E1-6 table. The '1' in the quote is a footnote marker. The location-based figure is 53,100 t.",
+      "value": 736.0,
+      "quote_check": "exact"
+    },
+    "scope3_tco2e": {
+      "page": 78,
+      "quote": "Indirect GHG emissions (scope 3) 8,812,092 7,405,6354 19%",
+      "note": "Covers categories C1-C7, C9 and C11. The company states C8, C10 and C12-C15 are not relevant (p.80). The 2024 figure is restated; its trailing '4' is a footnote marker. The C2 figure reflects a methodology change.",
+      "value": 8812092.0,
+      "quote_check": "exact"
+    },
+    "renewable_generation_share_pct": {
+      "page": 82,
+      "quote": "Share of energy generation from renewable sources % 99 97 2%p",
+      "note": "This is the share of total heat AND power generation (output in GWh/MWh), not electricity-only. Non-renewable generation was 373,781 MWh against 38,804 GWh of power generation, so an electricity-only share would also be at least about 99%. However, no electricity-only share is stated.",
+      "value": 99.0,
+      "quote_check": "exact"
+    },
+    "coal_phase_out_year": {
+      "page": 31,
+      "quote": "The increase was mainly driven by the shut-down of coal-based generation in H2 2024.",
+      "note": "Coal-based generation already ceased in H2 2024. Coal used as fuel was 0 kt in 2025 (p.76).",
+      "value": 2024,
+      "quote_check": "exact"
+    },
+    "taxonomy_aligned_capex_pct": {
+      "page": 84,
+      "quote": "Taxonomy-aligned CAPEX 992 99 0%p",
+      "note": "The 2025 value is 99%; the trailing '2' in '992' is a footnote marker. This equals DKK 58,207m of DKK 58,506m total CAPEX.",
+      "value": 99.0,
+      "quote_check": "exact"
+    },
+    "net_zero_target_year": {
+      "page": 75,
+      "quote": "In 2021, we became the first energy company to set a science-based net-zero target for 2040 covering scope 1-3 GHG emissions.",
+      "note": "Covers scopes 1-3.",
+      "value": 2040,
+      "quote_check": "exact"
+    },
+    "interim_target": {
+      "page": 76,
+      "quote": "Scope 1-2 GHG emissions intensity1 g CO2e/kWh Own operations 6 96% 2030 2018",
+      "note": "Chosen because it is the nearest scope 1-2 target still ahead: 2030, 96% intensity reduction vs 2018, to 6 g CO2e/kWh. The 2025 target of 10 g CO2e/kWh (-93% vs 2018) was met in the reporting year. Other targets: scope 1-2 intensity of 1 g (-99%) by 2040; scope 1-3 intensity excl. C11 of 75 g (-77%) by 2030 and <2.9 g (-99%) by 2040; scope 1-3 intensity for sold electricity of 24 g (-90%) by 2030; scope 3 C11 of 8 Mt (-67%) by 2030 and <2.4 Mt (-90%) by 2040; total scope 3 of 14 Mt (-50%) by 2030.",
+      "target_year": 2030,
+      "reduction_pct": 96.0,
+      "base_year": 2018,
+      "scopes_covered": "1+2",
+      "target_type": "intensity",
+      "quote_check": "close"
+    },
+    "sbti_validated": {
+      "page": 75,
+      "quote": "To provide a detailed decarbonisation trajectory, in 2024 we established SBTi-validated near-term targets for 2030, using the same KPIs as our 2040 targets.",
+      "note": "The 2030 near-term targets and the 2040 net-zero/long-term targets (scope 1-2 intensity, scope 1-3 intensity, scope 3 and C11 absolute) are listed as SBTi-validated (attachment pages 5, 6 and 10).",
+      "value": true,
+      "quote_check": "exact"
+    }
+  }
+}
