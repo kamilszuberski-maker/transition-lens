@@ -77,7 +77,7 @@
   // One badge that sums up a value: its quote check, a conflict, or not found
   function StatusBadge(props) {
     const field = props.field;
-    if (field.status === "conflict") { return h(Badge, { tone: "warning" }, "Reports differ"); }
+    if (field.status === "conflict") { return h(Badge, { tone: "warning" }, "Conflict"); }
     if (field.status === "missing") { return h(Badge, { tone: "neutral" }, "Not found"); }
     return h(CheckBadge, { check: field.check });
   }
@@ -194,7 +194,7 @@
         : h("p", { className: "body tl-muted" }, "None of the companies' reports gave this value."),
       (conflicts.length || missing.length)
         ? h("ul", { className: "tl-chart-notes" },
-          conflicts.length ? h("li", null, "Reports disagree, so no value is shown: " + names(conflicts) + ". See the table below.") : null,
+          conflicts.length ? h("li", null, "Two different values found, so none is shown: " + names(conflicts) + ". See the table below.") : null,
           missing.length ? h("li", null, "Not found in the pages read: " + names(missing) + ".") : null)
         : null);
   }
@@ -215,7 +215,7 @@
       spoken = field.full + (unchecked ? ", quote needs checking by hand" : "");
     } else if (field.status === "conflict") {
       content = h(Badge, { tone: "warning" }, "Conflict");
-      spoken = "reports disagree";
+      spoken = "two different values found";
     } else {
       content = h("span", { className: "tl-missing", "aria-hidden": "true" }, "—");
       spoken = "not found";
@@ -302,7 +302,7 @@
               value = field.full;
               source = sourceLine(field);
             } else if (field.status === "conflict") {
-              value = "Reports disagree";
+              value = "Two values found";
               source = field.candidates.length + " different values";
             }
             return h("li", { key: f.key },
@@ -367,7 +367,7 @@
     } else if (field.status === "conflict") {
       body = h("div", null,
         h("p", { className: "body" },
-          company.name + "'s reports give different values. Rather than pick one, the table leaves it blank and shows both:"),
+          "Claude found different values in " + company.name + "'s reports. Rather than pick one, the table leaves it blank and shows each value with its quote:"),
         field.candidates.map(function (candidate, i) { return h(SourceBlock, { key: i, ev: candidate }); }));
     } else {
       body = h("div", null,
@@ -400,7 +400,7 @@
       { title: "Collect the reports", text: DATA.reports + " official reports for the latest year, downloaded only from each company's investor relations or sustainability pages." },
       { title: "Pick the relevant pages", text: pages },
       { title: "Read them with AI", text: "Claude, Anthropic's AI model, reads those pages and returns each value in a fixed format, with its page number and the exact sentence it came from." },
-      { title: "Check every quote", text: "Code looks for each quote on the cited page of the PDF. If two reports from the same company disagree, the value is flagged as a conflict instead of being picked." },
+      { title: "Check every quote", text: "Code looks for each quote on the cited page of the PDF. If Claude finds different values in two reports from the same company, the value is flagged as a conflict instead of being picked." },
     ];
 
     return h(Section, {

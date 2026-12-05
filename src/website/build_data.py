@@ -109,9 +109,10 @@ def tonnes_short(tonnes: float) -> str:
 def formatted(key: str, field: dict) -> tuple[str, str, float | None]:
     """Return (short text, full text, number for charts) for one value."""
     if key == "interim_target":
-        cut = f"−{field['reduction_pct']:g}%" if field["reduction_pct"] is not None else "A cut"
+        # Some targets have no percentage, e.g. "carbon neutral by 2030"; the quote says which
+        cut = f"−{field['reduction_pct']:g}%" if field["reduction_pct"] is not None else "Target"
         by = f" by {field['target_year']}" if field["target_year"] else ""
-        details = []
+        details = [] if field["reduction_pct"] is not None else ["no reduction percentage stated"]
         if field["base_year"]:
             details.append(f"vs {field['base_year']}")
         if field["scopes_covered"]:
@@ -267,23 +268,29 @@ def findings(companies: list[dict]) -> list[dict]:
     # Science-based targets
     with_data = found(companies, "sbti_validated")
     validated = [c for c in with_data if c["fields"]["sbti_validated"]["short"] == "Yes"]
+    not_stated = [c for c in companies if c["fields"]["sbti_validated"]["status"] == "missing"]
     if with_data:
         out.append({
             "topic": "Science-based targets",
             "number": f"{len(validated)} of {total}",
             "text": "have emissions targets validated by the Science Based Targets initiative"
-                    + (f": {names(validated)}." if validated else "."),
+                    + (f": {names(validated)}." if validated else ".")
+                    + (f" {names(not_stated)}'s report doesn't mention it." if len(not_stated) == 1 else "")
+                    + (f" {names(not_stated)} don't mention it." if len(not_stated) > 1 else ""),
         })
 
     # Coal exit
     with_data = found(companies, "coal_phase_out_year")
     early = [c for c in with_data if c["fields"]["coal_phase_out_year"]["number"] <= 2030]
+    no_year = [c for c in companies if c["fields"]["coal_phase_out_year"]["status"] == "missing"]
     if len(with_data) >= 2:
         out.append({
             "topic": "Coal",
             "number": f"{len(early)} of {total}",
             "text": "report a coal exit year of 2030 or earlier"
-                    + (f": {names(early)}." if early else "."),
+                    + (f": {names(early)}." if early else ".")
+                    + (f" {names(no_year)} don't state a year." if len(no_year) > 1 else "")
+                    + (f" {names(no_year)} doesn't state a year." if len(no_year) == 1 else ""),
         })
 
     # Net-zero years
