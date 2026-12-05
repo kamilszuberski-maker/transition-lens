@@ -41,17 +41,41 @@ number and a verbatim quote**, and combined with weights you can see and change.
 
 ## Key findings
 
-Headline facts from the extracted data are on the
+From each company's 2025 annual or sustainability report. Every figure links
+to its page and quote on the
 [results website](https://kamilszuberski-maker.github.io/transition-lens/#findings).
 
-> _Placeholder: add 3–5 headline findings here once scoring is complete, e.g.
-> "The highest-scoring company has Y% taxonomy-aligned capex versus a peer
-> median of Z%"._
+- **7 of 8** have emissions targets validated by the Science Based Targets
+  initiative (SBTi): RWE, E.ON, Iberdrola, Enel, ENGIE, Ørsted and EDP.
+  PGE's report doesn't mention the SBTi.
+- **4 of 8** report a coal exit year of 2030 or earlier: RWE, E.ON, ENGIE and
+  Ørsted. Iberdrola, Enel, EDP and PGE don't state a year.
+- **2040–2050:** net-zero target years range from 2040 (RWE, Iberdrola, Enel,
+  Ørsted and EDP) to 2050 (E.ON and PGE).
+- **283×:** PGE's direct (Scope 1) emissions of 52.2 Mt are 283 times
+  Ørsted's 0.18 Mt, the highest and lowest of the eight.
+- **42.9%–99%** of capital spending is aligned with the EU Taxonomy, from PGE
+  (lowest) to Ørsted (highest).
+
+61 of the 72 values were found, and the quote behind every one of them was
+matched on the cited page: 57 word for word and 4 as close matches (tables
+whose text comes out of the PDF jumbled). One value is flagged because two
+reports disagree (EDP's renewable share), and two were decided by hand, with
+the reasons in [`data/hand_checks.csv`](data/hand_checks.csv).
+
+_Scores will be added once the scoring framework (Module 1b) is complete._
 
 ## Screenshots
 
-> _Placeholder: add a screenshot of the results website here, e.g.
-> `![Results website](docs/screenshots/website.png)`._
+**Compare the companies.** Pick a measure to rank all eight.
+
+![Bar chart ranking the eight utilities by Scope 1 emissions, from PGE at 52.2 Mt to Ørsted at 0.18 Mt](docs/screenshots/website-compare.png)
+
+**Every value links to its source.** Selecting a value shows the page, the
+exact quote, the result of the automatic quote check and a link to that page
+of the official PDF.
+
+<img src="docs/screenshots/website-evidence.png" width="560" alt="Pop-up for RWE's Scope 1 emissions: 51,891,063 t CO2e, page 116 of the Annual Report 2025, with the exact quote, an 'Exact quote' check and a link to the page">
 
 ---
 
