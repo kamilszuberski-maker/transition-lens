@@ -188,6 +188,21 @@ Each run shows the estimated cost and asks you to type `yes` before anything
 is sent to Claude. Settings such as the model, prices and search keywords are
 in [`src/config.py`](src/config.py).
 
+## Values checked by hand
+
+Some values need a judgement the AI can't make reliably, for example when a
+company has one net-zero year for Scopes 1 and 2 and a later one for Scope 3.
+These decisions are recorded in [`data/hand_checks.csv`](data/hand_checks.csv),
+one row per value, with the page, the exact quote and the reason. The code
+checks each quote against the PDF and applies the decisions when it builds the
+CSV files and the website, where they are marked "Checked by hand" next to the
+AI's original answer. After editing the file, rebuild (free):
+
+```bash
+python -m src.scoring.extract --rebuild-csv
+python -m src.website.build_data
+```
+
 ## The results website
 
 The website in [`docs/`](docs/) shows the extracted data: headline facts, a
@@ -216,7 +231,8 @@ transition-lens/
 │   │   ├── fields.py       what to extract, definitions, instructions for Claude
 │   │   ├── pdf_pages.py    finds and cuts out the relevant pages
 │   │   ├── verify.py       checks each quote against the cited page
-│   │   └── combine.py      merges each company's PDFs, flags conflicts
+│   │   ├── combine.py      merges each company's PDFs, flags conflicts
+│   │   └── hand_checks.py  applies the values decided by hand
 │   ├── website/
 │   │   └── build_data.py   turns the results into the website's data file
 │   ├── greenwashing/       Module 2
@@ -229,6 +245,7 @@ transition-lens/
 │   └── vendor/             React (MIT licence)
 ├── app/                    reserved for a later scoring dashboard
 ├── data/
+│   ├── hand_checks.csv     values decided by hand, with reasons
 │   ├── raw/                Claude's raw answers, later other source data
 │   └── processed/          extracted.csv and the review file
 └── reports/<company>/      report PDFs (ignored by git, never uploaded)

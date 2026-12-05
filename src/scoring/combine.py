@@ -12,6 +12,8 @@ and every field, this file:
          file it came from (other files that confirm it go in the note)
        - they disagree -> leave the value EMPTY, set conflict = True and list
          every figure with its file and page, so you can decide by hand.
+  4. applies any decisions made by hand (data/hand_checks.csv), which
+     replace the AI's value and keep the reason.
 
 The rounding rules are in config.py. This is plain Python, not AI, so it
 costs nothing and always gives the same answer.
@@ -23,6 +25,7 @@ import re
 import pandas as pd
 
 from src import config
+from src.scoring.hand_checks import apply_hand_checks
 
 INTERIM_TARGET_PARTS = ["target_year", "reduction_pct", "base_year", "scopes_covered", "target_type"]
 
@@ -219,6 +222,9 @@ def combine_company(company: str, results: list[dict]) -> dict:
         else:
             fields[field_name] = combine_field(field_name, results, company_year)
 
+    # Values decided by a person (data/hand_checks.csv) replace the AI's
+    apply_hand_checks(company, fields)
+
     return {
         "company": company,
         "files": [r["source_file"] for r in results],
@@ -272,6 +278,8 @@ def review_rows(combined: dict) -> list[dict]:
     for field_name, field in combined["fields"].items():
         if field["conflict"]:
             entries = [("CONFLICT", candidate) for candidate in field["candidates"]]
+        elif field.get("hand_checked"):
+            entries = [("checked by hand", field)]
         else:
             entries = [("found" if has_value(field_name, field) else "not found", field)]
         for status, entry in entries:

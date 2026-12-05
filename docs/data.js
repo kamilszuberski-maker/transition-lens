@@ -46,7 +46,7 @@ window.TL_DATA = {
    "key": "net_zero_target_year",
    "short": "Net zero",
    "label": "Net-zero target year",
-   "explain": "Year by which the company aims to reach net-zero greenhouse gas emissions."
+   "explain": "Year by which the company aims to reach net-zero greenhouse gas emissions across Scopes 1, 2 and 3. If the scopes have different years, the latest one counts."
   },
   {
    "key": "interim_target",
@@ -66,14 +66,16 @@ window.TL_DATA = {
   "close": "At least 80% of the quote's words appear on the cited page. This is common for tables, whose text comes out of the PDF jumbled.",
   "on page": "The quote appears word for word, but on a different page from the one Claude cited. The link goes to the page where it was found.",
   "not found": "The quote could not be matched to the report's text automatically, so this value needs checking by hand.",
-  "no quote": "There is no quote to check."
+  "no quote": "There is no quote to check.",
+  "not checked": "The report wasn't available when the site was built, so the quote wasn't checked."
  },
  "coverage": {
   "total": 72,
-  "found": 60,
-  "conflict": 2,
+  "found": 61,
+  "conflict": 1,
   "missing": 10,
-  "quotes_verified": 60
+  "quotes_verified": 61,
+  "hand_checked": 2
  },
  "findings": [
   {
@@ -89,7 +91,7 @@ window.TL_DATA = {
   {
    "topic": "Net zero",
    "number": "2040–2050",
-   "text": "Net-zero target years range from 2040 (RWE, Iberdrola, Enel, Ørsted and EDP) to 2050 (PGE)."
+   "text": "Net-zero target years range from 2040 (RWE, Iberdrola, Enel, Ørsted and EDP) to 2050 (E.ON and PGE)."
   },
   {
    "topic": "Scope 1 emissions",
@@ -140,6 +142,9 @@ window.TL_DATA = {
      "opens_page": true,
      "quote": "amounted to 51,891,063 metric tons of CO2e under Scope 1",
      "check": "exact",
+     "hand_checked": false,
+     "reason": null,
+     "ai_answer": null,
      "note": "The E1-6 table on p.114 shows 'Gross Scope 1 GHG emissions ... 51.89' million t CO2e, which is consistent with this exact figure. Covers the group consolidated for accounting purposes; a further 3,221 t from investees under operational control is reported separately."
     },
     "scope2_market_tco2e": {
@@ -155,6 +160,9 @@ window.TL_DATA = {
      "opens_page": true,
      "quote": "Gross market-based Scope 2 GHG emissions 0.20 0.22 0.39",
      "check": "exact",
+     "hand_checked": false,
+     "reason": null,
+     "ai_answer": null,
      "note": "0.22 million t CO2e (2025 column) converted to 220,000 t. p.116 gives an exact Scope 2 figure of 220,221 t without stating the method; location-based Scope 2 is also 0.22 million t. Footnote 2: the decline versus 2024 reflects improved data quality, not a real reduction in emissions."
     },
     "scope3_tco2e": {
@@ -170,6 +178,9 @@ window.TL_DATA = {
      "opens_page": true,
      "quote": "Total gross indirect (Scope 3) GHG emissions 22.15 19.47 21.77",
      "check": "exact",
+     "hand_checked": false,
+     "reason": null,
+     "ai_answer": null,
      "note": "19.47 million t CO2e (2025) converted to 19,470,000 t. Covers categories 1-7, 9, 10, 11, 13 and 15. Categories 8, 12 and 14 are stated as not relevant and not reported."
     },
     "renewable_generation_share_pct": {
@@ -189,6 +200,9 @@ window.TL_DATA = {
      "opens_page": true,
      "quote": "we will stop producing electricity from lignite by the end of March 2030",
      "check": "exact",
+     "hand_checked": false,
+     "reason": null,
+     "ai_answer": null,
      "note": "Eemshaven, the only remaining hard coal plant, must be retrofitted to run only on biomass or shut down by the end of 2029. A 2026 review could keep four lignite units (3.7 GW) as backup capacity until the end of 2033."
     },
     "taxonomy_aligned_capex_pct": {
@@ -204,6 +218,9 @@ window.TL_DATA = {
      "opens_page": true,
      "quote": "CapEx 11,887 96% 11,115 94%",
      "check": "exact",
+     "hand_checked": false,
+     "reason": null,
+     "ai_answer": null,
      "note": "EU Taxonomy CapEx KPI: aligned CapEx €11,115m out of total €11,887m = 94% (96% eligible). Confirmed on p.103."
     },
     "net_zero_target_year": {
@@ -219,6 +236,9 @@ window.TL_DATA = {
      "opens_page": true,
      "quote": "in order to reach net zero across the entire value chain by 2040",
      "check": "exact",
+     "hand_checked": false,
+     "reason": null,
+     "ai_answer": null,
      "note": "Covers Scopes 1, 2 and 3 (entire value chain). Carbon credits will be used for residual emissions."
     },
     "interim_target": {
@@ -234,6 +254,9 @@ window.TL_DATA = {
      "opens_page": true,
      "quote": "by 2030, RWE aims to reduce its Scope 1 and Scope 2 GHG emissions from power generation by 71.1% per megawatt hour, relative to the 2022 baseline",
      "check": "exact",
+     "hand_checked": false,
+     "reason": null,
+     "ai_answer": null,
      "note": "Intensity target covering emissions from power generation. Other targets: Scope 1+3 emissions from all electricity sales -71.1% per MWh by 2030; remaining absolute Scope 3 -42% by 2030; and for 2040, Scope 1+2 -98.3%/MWh, Scope 1+3 electricity sales -98.3%/MWh and absolute Scope 3 -90%."
     },
     "sbti_validated": {
@@ -249,6 +272,9 @@ window.TL_DATA = {
      "opens_page": true,
      "quote": "were validated by the SBTi in December 2024. These targets are in line with the SBTi's 1.5ºC pathway.",
      "check": "exact",
+     "hand_checked": false,
+     "reason": null,
+     "ai_answer": null,
      "note": "Near-term (2030) and long-term (2040) Scope 1-3 GHG reduction targets were validated by the SBTi."
     }
    }
@@ -290,6 +316,9 @@ window.TL_DATA = {
      "opens_page": true,
      "quote": "Scope 1 total 1.86 1.98",
      "check": "exact",
+     "hand_checked": false,
+     "reason": null,
+     "ai_answer": null,
      "note": "Converted 1.86 million metric tons CO2e to 1,860,000 t. The figure comes from the GHG emissions table (2025 column). Biogenic CO2 (2,254 kt) is excluded. | Also stated in EON_Sustainability_Factbook_2025.pdf p.48: 1,860,000"
     },
     "scope2_market_tco2e": {
@@ -305,6 +334,9 @@ window.TL_DATA = {
      "opens_page": true,
      "quote": "Scope 2 total (market-based) 6.54 6.41",
      "check": "exact",
+     "hand_checked": false,
+     "reason": null,
+     "ai_answer": null,
      "note": "Converted 6.54 million t CO2e to 6,540,000 t. The location-based figure is 3.35 Mt; E.ON uses location-based for management. | Also stated in EON_Sustainability_Factbook_2025.pdf p.18: 6,540,000"
     },
     "scope3_tco2e": {
@@ -320,6 +352,9 @@ window.TL_DATA = {
      "opens_page": true,
      "quote": "Scope 3 total (market-based) 58.38 ... Scope 3 total (location-based) 58.93",
      "check": "exact",
+     "hand_checked": false,
+     "reason": null,
+     "ai_answer": null,
      "note": "Market-based total chosen (used by E.ON for management control): 58.38 Mt = 58,380,000 t. The location-based total is 58.93 Mt (58,930,000 t). Categories covered: purchased power sold to end-customers (fuel- and energy-related activities); combustion of natural gas sold (use of sold products); purchased goods and services incl. capital goods; downstream leased assets (power/heat generation); employee commuting; upstream leased assets (vehicles); business travel. The other seven categories are not reported as immaterial. | Also stated in EON_Sustainability_Factbook_2025.pdf p.18: 58,380,000"
     },
     "renewable_generation_share_pct": {
@@ -339,6 +374,9 @@ window.TL_DATA = {
      "opens_page": true,
      "quote": "E.ON will shut down its remaining coal-fired heat generation plants by 2030 ... E.ON closed all its coal-fired power plants in Germany in 2025 or converted them to alternative fuels.",
      "check": "exact",
+     "hand_checked": false,
+     "reason": null,
+     "ai_answer": null,
      "note": "Ambiguous. Coal-fired power plants in Germany were closed or converted in 2025 (Germany only stated). The full coal exit commitment (remaining coal-fired heat generation plants) is 2030. 2030 is used as the group-wide coal exit year. Coal fuel consumption of 0.39 million MWh was still reported for 2025 (p.101). | Also stated in EON_Sustainability_Factbook_2025.pdf p.53: 2030"
     },
     "taxonomy_aligned_capex_pct": {
@@ -354,41 +392,28 @@ window.TL_DATA = {
      "opens_page": true,
      "quote": "CapEx 9,308 79 7,292 78 78",
      "check": "exact",
+     "hand_checked": false,
+     "reason": null,
+     "ai_answer": null,
      "note": "78% of total CapEx (€7,292m of €9,308m) is taxonomy-aligned. 79% is eligible, and 100% of eligible CapEx is aligned. The KPI is calculated under delegated act (EU) 2026/73 and is not comparable with 2024 (80%)."
     },
     "net_zero_target_year": {
-     "status": "conflict",
-     "note": "CONFLICT between reports: 2040 in EON_Integrated_Annual_Report_2025.pdf p.97; 2050 in EON_Sustainability_Factbook_2025.pdf p.10",
-     "candidates": [
-      {
-       "short": "2040",
-       "full": "2040",
-       "number": 2040,
-       "file": "EON_Integrated_Annual_Report_2025.pdf",
-       "report": "Integrated Annual Report 2025 (incl. Sustainability Statement)",
-       "page": 97,
-       "link_page": 97,
-       "url": "https://annualreport.eon.com/content/dam/eon-annualreport/documents/en/GB25-gesamt-EN_final.pdf#page=97",
-       "opens_page": true,
-       "quote": "E.ON pursues the long-term target of achieving climate neutrality for its Scope 1 and Scope 2 emissions by 2040 and for its Scope 3 emissions by 2050.",
-       "check": "exact",
-       "note": "2040 covers Scope 1 and 2 only (at least 90% reduction vs 2019, residual emissions offset). Scope 3 climate neutrality is targeted for 2050 (at least 90% reduction)."
-      },
-      {
-       "short": "2050",
-       "full": "2050",
-       "number": 2050,
-       "file": "EON_Sustainability_Factbook_2025.pdf",
-       "report": "Sustainability Factbook 2025",
-       "page": 10,
-       "link_page": 10,
-       "url": "https://annualreport.eon.com/content/dam/eon-annualreport/documents/en/EON%20Sustainability%20Factbook%202025.pdf#page=10",
-       "opens_page": true,
-       "quote": "We aim for the E.ON Group's Scope 1 and 2 emissions to be climate-neutral by 2040 and its Scope 3 emissions by 2050",
-       "check": "exact",
-       "note": "Climate neutrality for all scopes (1, 2 and 3) is targeted by 2050; Scope 1 and 2 are targeted earlier, by 2040. p.7 says: 'climate neutrality for all direct and indirect emissions by 2050'."
-      }
-     ]
+     "status": "found",
+     "short": "2050",
+     "full": "2050",
+     "number": 2050,
+     "file": "EON_Integrated_Annual_Report_2025.pdf",
+     "report": "Integrated Annual Report 2025 (incl. Sustainability Statement)",
+     "page": 97,
+     "link_page": 97,
+     "url": "https://annualreport.eon.com/content/dam/eon-annualreport/documents/en/GB25-gesamt-EN_final.pdf#page=97",
+     "opens_page": true,
+     "quote": "E.ON pursues the long-term target of achieving climate neutrality for its Scope 1 and Scope 2 emissions by 2040 and for its Scope 3 emissions by 2050.",
+     "check": "exact",
+     "hand_checked": true,
+     "reason": "E.ON aims for net zero in Scopes 1 and 2 by 2040 and in Scope 3 by 2050, and both of its reports say so. The AI recorded a different year from each report. Here the net-zero year is the year all three scopes are covered, as for the other companies, so it is 2050.",
+     "ai_answer": "different values in different reports (2040 on p.97 of EON_Integrated_Annual_Report_2025.pdf; 2050 on p.10 of EON_Sustainability_Factbook_2025.pdf)",
+     "note": null
     },
     "interim_target": {
      "status": "found",
@@ -403,6 +428,9 @@ window.TL_DATA = {
      "opens_page": true,
      "quote": "We plan to reduce our Scope 1 and 2 as well as our Scope 3 emissions by at least 50 percent (using the location-based approach) by 2030.",
      "check": "exact",
+     "hand_checked": false,
+     "reason": null,
+     "ai_answer": null,
      "note": "The target is location-based and relative to 2019 (Scope 1+2 base 8.80 Mt, target 3.45 Mt per p.142). Scope 3 also has a separate 50% reduction target by 2030. Other targets: Scope 3 from power resold cut 75% per kWh by 2030 (intensity); Scope 1+2 cut at least 90% by 2040; Scope 3 cut at least 90% by 2050. | Also stated in EON_Sustainability_Factbook_2025.pdf p.10: -50.0% by 2030 vs 2019 (scopes 1+2, absolute)"
     },
     "sbti_validated": {
@@ -418,6 +446,9 @@ window.TL_DATA = {
      "opens_page": true,
      "quote": "In 2022 the Science Based Target initiative (“SBTi”) validated that E.ON’s current near-term 2030 climate targets are consistent with the Paris Agreement’s 1.5°C target.",
      "check": "exact",
+     "hand_checked": false,
+     "reason": null,
+     "ai_answer": null,
      "note": "Validated: the near-term 2030 targets (Scope 1 and 2 reduction aligned with 1.5°C). The long-term 2040/2050 targets are described as geared to the EU climate-neutrality target, not SBTi-validated. | Also stated in EON_Sustainability_Factbook_2025.pdf p.21: True"
     }
    }
@@ -459,6 +490,9 @@ window.TL_DATA = {
      "opens_page": false,
      "quote": "Direct CO2 eq emissions — Scope 1 (kt) ... 5,247(2)",
      "check": "exact",
+     "hand_checked": false,
+     "reason": null,
+     "ai_answer": null,
      "note": "Converted 5,247 kt to 5,247,000 t. The figure excludes discontinued operations; according to footnote (2), including them Scope 1 would be 8,480 kt CO2 eq. | Also stated in Iberdrola_Sustainability_Report_2025.pdf p.48: 5,246,890"
     },
     "scope2_market_tco2e": {
@@ -474,6 +508,9 @@ window.TL_DATA = {
      "opens_page": false,
      "quote": "Gross market-based Scope 2 GHG emissions (tCO2eq) - Continuing activities 2,424,223 2,778,809",
      "check": "exact",
+     "hand_checked": false,
+     "reason": null,
+     "ai_answer": null,
      "note": "This is the continuing-activities figure. Discontinued activities market-based Scope 2 is reported separately: 8,088 tCO2e for 2025."
     },
     "scope3_tco2e": {
@@ -489,6 +526,9 @@ window.TL_DATA = {
      "opens_page": false,
      "quote": "Other indirect emissions — Scope 3 (kt) ... 25,210(2)",
      "check": "exact",
+     "hand_checked": false,
+     "reason": null,
+     "ai_answer": null,
      "note": "Converted 25,210 kt to 25,210,000 t. The figure excludes discontinued operations; including them it would be 30,013 kt. The categories covered are not itemised on these pages. | Also stated in Iberdrola_Sustainability_Report_2025.pdf p.49: 25,209,659"
     },
     "renewable_generation_share_pct": {
@@ -504,6 +544,9 @@ window.TL_DATA = {
      "opens_page": false,
      "quote": "Net production 129,043 GWh ... 68% Renewables",
      "check": "exact",
+     "hand_checked": false,
+     "reason": null,
+     "ai_answer": null,
      "note": "68% is the renewable share of net production (GWh) in the p.7 chart. The remainder is 17% nuclear, 10% combined cycle and 5% cogeneration. Emission-free production (including nuclear) is 85% (p.11). p.31 labels the full 129,043 GWh as 'renewable production', which appears inconsistent with this chart."
     },
     "coal_phase_out_year": {
@@ -523,6 +566,9 @@ window.TL_DATA = {
      "opens_page": false,
      "quote": "CAPEX aligned % CapEx aligned with European Taxonomy(4) ... 92.9%",
      "check": "exact",
+     "hand_checked": false,
+     "reason": null,
+     "ai_answer": null,
      "note": "Footnote (4) reads 'Organic CapEx; according to the European Taxonomy Regulation.' p.33 shows the same figure as 'Alignment of consolidated CapEx' 92.9%. 99.1% is the alignment of eligible CapEx only, and 93.8% is the eligible share. | Also stated in Iberdrola_Sustainability_Report_2025.pdf p.79: 92.9%"
     },
     "net_zero_target_year": {
@@ -538,6 +584,9 @@ window.TL_DATA = {
      "opens_page": false,
      "quote": "Net Zero Scopes 1, 2 and 3 by 2040",
      "check": "exact",
+     "hand_checked": false,
+     "reason": null,
+     "ai_answer": null,
      "note": "Covers Scopes 1, 2 and 3. p.44 phrases it as 'net zero CO2 equivalent emissions before 2040 in all scopes'. | Also stated in Iberdrola_Sustainability_Report_2025.pdf p.35: 2040"
     },
     "interim_target": {
@@ -553,6 +602,9 @@ window.TL_DATA = {
      "opens_page": false,
      "quote": "“Iberdrola, S.A.” undertakes to use its best endeavours to meet its goal of achieving carbon neutrality for its Scope 1 and Scope 2 emissions by 2030.",
      "check": "exact",
+     "hand_checked": false,
+     "reason": null,
+     "ai_answer": null,
      "note": "This is a carbon-neutrality goal, not a stated percentage reduction, so reduction_pct, base_year and target_type are left null. Attachment pages 11 and 13 describe the 2030 goal as 'CO2eq neutrality for Scope 1' only. p.42 gives a 2030 intensity target of 'Carbon Neutral' defined as <10 g CO2/kWh for generation, versus 39.2 g in 2025. The commitments are described as aspirational."
     },
     "sbti_validated": {
@@ -568,6 +620,9 @@ window.TL_DATA = {
      "opens_page": false,
      "quote": "SBTi has certified Iberdrola’s aspirational emissions reduction targets",
      "check": "exact",
+     "hand_checked": false,
+     "reason": null,
+     "ai_answer": null,
      "note": "p.44 states that the trajectory (Scope 1 neutrality by 2030, net zero across all scopes before 2040) was certified by SBTi as consistent with the Paris Agreement. p.42 lists 'Comply with SBTi milestone by 2030 and 2040' and notes that subsidiary Neoenergia obtained SBTi endorsement. | Also stated in Iberdrola_Sustainability_Report_2025.pdf p.34: True"
     }
    }
@@ -602,6 +657,9 @@ window.TL_DATA = {
      "opens_page": true,
      "quote": "Total gross Scope 1 GHG emissions(1) MtCO2eq 18.95",
      "check": "exact",
+     "hand_checked": false,
+     "reason": null,
+     "ai_answer": null,
      "note": "Converted 18.95 MtCO2eq to 18,950,000 t. The figure includes 0.76 Mt from non-consolidated activities under operational control."
     },
     "scope2_market_tco2e": {
@@ -617,6 +675,9 @@ window.TL_DATA = {
      "opens_page": true,
      "quote": "Total gross Scope 2 GHG emissions - market based MtCO2eq 4.75",
      "check": "exact",
+     "hand_checked": false,
+     "reason": null,
+     "ai_answer": null,
      "note": "Converted 4.75 MtCO2eq to 4,750,000 t. The location-based figure is 2.84 Mt."
     },
     "scope3_tco2e": {
@@ -632,6 +693,9 @@ window.TL_DATA = {
      "opens_page": true,
      "quote": "Total gross Scope 3 GHG emissions(1) MtCO2eq 40.74",
      "check": "exact",
+     "hand_checked": false,
+     "reason": null,
+     "ai_answer": null,
      "note": "Converted 40.74 MtCO2eq to 40,740,000 t. Categories reported: 1, 2, 3, 4, 6, 7 and 11."
     },
     "renewable_generation_share_pct": {
@@ -647,6 +711,9 @@ window.TL_DATA = {
      "opens_page": true,
      "quote": "68.8% of total Group net electricity generation",
      "check": "exact",
+     "hand_checked": false,
+     "reason": null,
+     "ai_answer": null,
      "note": "Covers consolidated net generation: 128.06 TWh renewable out of 186.10 TWh. p.131 rounds this to 69%. The renewable share of installed capacity (71.1%) was not used."
     },
     "coal_phase_out_year": {
@@ -666,6 +733,9 @@ window.TL_DATA = {
      "opens_page": true,
      "quote": "Capex of environmentally sustainable activities (Taxonomy-aligned) (A.1) 10,942 86.6",
      "check": "exact",
+     "hand_checked": false,
+     "reason": null,
+     "ai_answer": null,
      "note": "Aligned capex is €10,942m out of total capex of €12,634m (p.319)."
     },
     "net_zero_target_year": {
@@ -681,22 +751,28 @@ window.TL_DATA = {
      "opens_page": true,
      "quote": "Long term (2040) ... <2.5 MtCO2eq Net zero emissions",
      "check": "exact",
+     "hand_checked": false,
+     "reason": null,
+     "ai_answer": null,
      "note": "The 2040 targets cover Scopes 1, 2 and 3. They include Scope 1 power generation intensity of 0 g/kWh by 2040 (p.130) and a 100% reduction of Scope 3 from gas sales. The 'Additional Scope 1, 2 and 3' target is -90% vs 2017 with residual emissions below 2.5 Mt, labelled net zero."
     },
     "interim_target": {
      "status": "found",
-     "short": "−50% by 2028",
-     "full": "−50% by 2028 · vs 2017 · Scopes 1+2+3 · absolute target",
-     "number": 50.0,
+     "short": "−80% by 2030",
+     "full": "−80% by 2030 · vs 2017 · Scope 1 · intensity target",
+     "number": 80,
      "file": "Enel_Integrated_Annual_Report_2025.pdf",
      "report": "Integrated Annual Report 2025 (incl. Sustainability Statement)",
-     "page": 136,
-     "link_page": 136,
-     "url": "https://www.enel.com/content/dam/enel-com/documenti/investitori/informazioni-finanziarie/2025/annuali/en/integrated-annual-report_2025.pdf#page=136",
+     "page": 130,
+     "link_page": 130,
+     "url": "https://www.enel.com/content/dam/enel-com/documenti/investitori/informazioni-finanziarie/2025/annuali/en/integrated-annual-report_2025.pdf#page=130",
      "opens_page": true,
-     "quote": "GHG targets 11.5 MtCO2eq 10.4 MtCO2eq <2.5 MtCO2eq ... % reduction compared to 2017 (SBTi baseline) -50% -55% -90%",
+     "quote": "Scope 1 GHG emissions Intensity relating to Power Generation ... Medium term (2030) ... 72 gCO2eq/kWh",
      "check": "exact",
-     "note": "Chosen as the nearest-year target explicitly covering Scope 1 and 2. It is the 2028 short-term 'Additional Scope 1, 2 and 3 emissions' target of 11.5 Mt. Its coverage is narrow: only 1% of Scope 1, 100% of Scope 2 and 19% of Scope 3. Other targets: 2030 at 10.4 Mt (-55% vs 2017, SBTi validated); 2040 below 2.5 Mt (-90%). Scope 1 power generation intensity: 98 g/kWh in 2028 (-73% vs 2017), 72 g/kWh in 2030 (-80%), 0 in 2040. Scope 1+3 integrated power intensity: 107 g/kWh in 2028, 73 in 2030, 0 in 2040. Absolute Scope 3 from gas sales: 12.5 Mt in 2028, 10.3 Mt in 2030 (-55%), 0 in 2040."
+     "hand_checked": true,
+     "reason": "Enel has no single target for Scopes 1 and 2. The AI picked its 2028 target for 'additional Scope 1, 2 and 3 emissions', which covers only 1% of Enel's Scope 1 emissions. This uses Enel's main 2030 target instead, validated by the SBTi: emissions per kWh of power generated down 80% from 2017 (365 to 72 g CO2e/kWh), covering 94% of Scope 1. It can be compared with other companies' 2030 targets, but it doesn't cover Scope 2.",
+     "ai_answer": "-50% by 2028 vs 2017 Scopes 1+2+3 absolute, p.136 of Enel_Integrated_Annual_Report_2025.pdf",
+     "note": null
     },
     "sbti_validated": {
      "status": "found",
@@ -711,6 +787,9 @@ window.TL_DATA = {
      "opens_page": true,
      "quote": "Enel’s decarbonization roadmap is based on four targets validated by the SBTi in 2022",
      "check": "exact",
+     "hand_checked": false,
+     "reason": null,
+     "ai_answer": null,
      "note": "The four 2030 and 2040 targets are SBTi validated: Scope 1 generation intensity, Scope 1+3 integrated power intensity, absolute Scope 3 gas sales, and additional Scope 1, 2 and 3. The new 2028 short-term targets come from the strategic plan and are not SBTi validated."
     }
    }
@@ -745,6 +824,9 @@ window.TL_DATA = {
      "opens_page": true,
      "quote": "Scope 1 GHG emissions☐☐ 80.5 22.2 21.9",
      "check": "exact",
+     "hand_checked": false,
+     "reason": null,
+     "ai_answer": null,
      "note": "From the E1-6 table, 2025 column: 22.2 Mt CO2e converted to 22,200,000 t. Excludes steel gas emissions at DK6, Knippegroen and Rodenhuize, per the p.123 methodology."
     },
     "scope2_market_tco2e": {
@@ -760,6 +842,9 @@ window.TL_DATA = {
      "opens_page": true,
      "quote": "Scope 2 – Market-based N/A 0.5 0.8",
      "check": "exact",
+     "hand_checked": false,
+     "reason": null,
+     "ai_answer": null,
      "note": "2025 value of 0.5 Mt CO2e converted to 500,000 t."
     },
     "scope3_tco2e": {
@@ -775,6 +860,9 @@ window.TL_DATA = {
      "opens_page": true,
      "quote": "Signiˑcant Scope 3 GHG emissions 183.6 122.6 134.7",
      "check": "exact",
+     "hand_checked": false,
+     "reason": null,
+     "ai_answer": null,
      "note": "122.6 Mt CO2e converted to 122,600,000 t. Covers categories 3.1, 3.2, 3.3 (incl. 3.3.D), 3.6, 3.7, 3.11 and 3.15. Categories 3.4, 3.5, 3.8, 3.9, 3.10, 3.12, 3.13 and 3.14 are excluded as not significant or not relevant (p.124)."
     },
     "renewable_generation_share_pct": {
@@ -794,6 +882,9 @@ window.TL_DATA = {
      "opens_page": true,
      "quote": "Exit from coal-fired power generation by 2027 globally, in the following order of priority: closure, conversion and sale of coal-fired power plants.",
      "check": "close",
+     "hand_checked": false,
+     "reason": null,
+     "ai_answer": null,
      "note": "ENGIE exited coal-based energy production in continental Europe in 2025. The global exit is committed for 2027; 0.7 GW of residual coal capacity remained at end-2025 (p.111)."
     },
     "taxonomy_aligned_capex_pct": {
@@ -809,6 +900,9 @@ window.TL_DATA = {
      "opens_page": true,
      "quote": "TOTAL 6,620 5,813 9,583 69% 61%",
      "check": "exact",
+     "hand_checked": false,
+     "reason": null,
+     "ai_answer": null,
      "note": "Aligned Taxonomy CapEx is €5,813m out of €9,583m. This is confirmed in the Taxonomy template on p.215. The 84% figure refers to the aligned share of the 2026-2028 growth capex plan, not the reporting year."
     },
     "net_zero_target_year": {
@@ -824,6 +918,9 @@ window.TL_DATA = {
      "opens_page": true,
      "quote": "with Net Zero 2045 as a target across its entire value chain (Scopes 1, 2 and 3(1))",
      "check": "exact",
+     "hand_checked": false,
+     "reason": null,
+     "ai_answer": null,
      "note": "Covers Scopes 1, 2 and 3. It involves reducing emissions by at least 90% versus 2017 and removing the residual emissions."
     },
     "interim_target": {
@@ -839,6 +936,9 @@ window.TL_DATA = {
      "opens_page": true,
      "quote": "The targets for the 2017-2030 period are: 1) 66% reduction in carbon intensity related to energy production (Scopes 1 and 2);",
      "check": "exact",
+     "hand_checked": false,
+     "reason": null,
+     "ai_answer": null,
      "note": "This is an SBTi-certified intensity target (base of 304 g CO2e/kWh in 2017); the 2025 result is -59%. Scope 2 targets are location-based. Other 2030 targets: total GHG Scopes 1, 2 (location-based) and 3 of 120-140 Mt (absolute); energy generation Scopes 1+3.15 of 26-36 Mt; commodity sales of 63-83 Mt; methane from gas infrastructure -50% vs 2017; carbon intensity of energy sales -56% vs 2017 (Scopes 1, 3.3.D, 3.15); other Scope 3 emissions -32.5% vs 2017."
     },
     "sbti_validated": {
@@ -854,6 +954,9 @@ window.TL_DATA = {
      "opens_page": true,
      "quote": "ENGIE’s transition plan targets have been certified as “well below 2°C” by the SBTi since early 2023, following an initial 2°C certification in 2020.",
      "check": "close",
+     "hand_checked": false,
+     "reason": null,
+     "ai_answer": null,
      "note": "Three 2017-2030 targets are validated: -66% carbon intensity of energy production (Scopes 1 and 2); -56% intensity of energy sales (Scopes 1, 3.3.D, 3.15); -32.5% other Scope 3 emissions. The validation is at well-below 2°C, not 1.5°C."
     }
    }
@@ -888,6 +991,9 @@ window.TL_DATA = {
      "opens_page": true,
      "quote": "Direct GHG emissions (scope 1) 184,732 733,299 (75%)",
      "check": "exact",
+     "hand_checked": false,
+     "reason": null,
+     "ai_answer": null,
      "note": "Taken from the ESRS E1-6 table, which reports in tonnes CO2e, so no conversion was needed. Non-consolidated scope 1 of 35,768 t (p.79) is excluded."
     },
     "scope2_market_tco2e": {
@@ -903,6 +1009,9 @@ window.TL_DATA = {
      "opens_page": true,
      "quote": "Indirect GHG emissions (scope 2), market-based 1 736 875 (16%)",
      "check": "exact",
+     "hand_checked": false,
+     "reason": null,
+     "ai_answer": null,
      "note": "Market-based figure from the ESRS E1-6 table. The '1' in the quote is a footnote marker. The location-based figure is 53,100 t."
     },
     "scope3_tco2e": {
@@ -918,6 +1027,9 @@ window.TL_DATA = {
      "opens_page": true,
      "quote": "Indirect GHG emissions (scope 3) 8,812,092 7,405,6354 19%",
      "check": "exact",
+     "hand_checked": false,
+     "reason": null,
+     "ai_answer": null,
      "note": "Covers categories C1-C7, C9 and C11. The company states C8, C10 and C12-C15 are not relevant (p.80). The 2024 figure is restated; its trailing '4' is a footnote marker. The C2 figure reflects a methodology change."
     },
     "renewable_generation_share_pct": {
@@ -933,6 +1045,9 @@ window.TL_DATA = {
      "opens_page": true,
      "quote": "Share of energy generation from renewable sources % 99 97 2%p",
      "check": "exact",
+     "hand_checked": false,
+     "reason": null,
+     "ai_answer": null,
      "note": "This is the share of total heat AND power generation (output in GWh/MWh), not electricity-only. Non-renewable generation was 373,781 MWh against 38,804 GWh of power generation, so an electricity-only share would also be at least about 99%. However, no electricity-only share is stated."
     },
     "coal_phase_out_year": {
@@ -948,6 +1063,9 @@ window.TL_DATA = {
      "opens_page": true,
      "quote": "The increase was mainly driven by the shut-down of coal-based generation in H2 2024.",
      "check": "exact",
+     "hand_checked": false,
+     "reason": null,
+     "ai_answer": null,
      "note": "Coal-based generation already ceased in H2 2024. Coal used as fuel was 0 kt in 2025 (p.76)."
     },
     "taxonomy_aligned_capex_pct": {
@@ -963,6 +1081,9 @@ window.TL_DATA = {
      "opens_page": true,
      "quote": "Taxonomy-aligned CAPEX 992 99 0%p",
      "check": "exact",
+     "hand_checked": false,
+     "reason": null,
+     "ai_answer": null,
      "note": "The 2025 value is 99%; the trailing '2' in '992' is a footnote marker. This equals DKK 58,207m of DKK 58,506m total CAPEX."
     },
     "net_zero_target_year": {
@@ -978,6 +1099,9 @@ window.TL_DATA = {
      "opens_page": true,
      "quote": "In 2021, we became the first energy company to set a science-based net-zero target for 2040 covering scope 1-3 GHG emissions.",
      "check": "exact",
+     "hand_checked": false,
+     "reason": null,
+     "ai_answer": null,
      "note": "Covers scopes 1-3."
     },
     "interim_target": {
@@ -993,6 +1117,9 @@ window.TL_DATA = {
      "opens_page": true,
      "quote": "Scope 1-2 GHG emissions intensity1 g CO2e/kWh Own operations 6 96% 2030 2018",
      "check": "close",
+     "hand_checked": false,
+     "reason": null,
+     "ai_answer": null,
      "note": "Chosen because it is the nearest scope 1-2 target still ahead: 2030, 96% intensity reduction vs 2018, to 6 g CO2e/kWh. The 2025 target of 10 g CO2e/kWh (-93% vs 2018) was met in the reporting year. Other targets: scope 1-2 intensity of 1 g (-99%) by 2040; scope 1-3 intensity excl. C11 of 75 g (-77%) by 2030 and <2.9 g (-99%) by 2040; scope 1-3 intensity for sold electricity of 24 g (-90%) by 2030; scope 3 C11 of 8 Mt (-67%) by 2030 and <2.4 Mt (-90%) by 2040; total scope 3 of 14 Mt (-50%) by 2030."
     },
     "sbti_validated": {
@@ -1008,6 +1135,9 @@ window.TL_DATA = {
      "opens_page": true,
      "quote": "To provide a detailed decarbonisation trajectory, in 2024 we established SBTi-validated near-term targets for 2030, using the same KPIs as our 2040 targets.",
      "check": "exact",
+     "hand_checked": false,
+     "reason": null,
+     "ai_answer": null,
      "note": "The 2030 near-term targets and the 2040 net-zero/long-term targets (scope 1-2 intensity, scope 1-3 intensity, scope 3 and C11 absolute) are listed as SBTi-validated (attachment pages 5, 6 and 10)."
     }
    }
@@ -1049,6 +1179,9 @@ window.TL_DATA = {
      "opens_page": true,
      "quote": "Gross Scope 1 GHG emissions ktCO2e 9,304 1,458 2,985",
      "check": "exact",
+     "hand_checked": false,
+     "reason": null,
+     "ai_answer": null,
      "note": "Taken from the E1-6 GHG table, 2025 column. Converted 2,985 ktCO2e to 2,985,000 tCO2e. | Also stated in EDP_Additional_Sustainability_Indicators_2025.pdf p.25: 2,985,235"
     },
     "scope2_market_tco2e": {
@@ -1064,6 +1197,9 @@ window.TL_DATA = {
      "opens_page": true,
      "quote": "Gross market-based Scope 2 GHG emissions ktCO2e 574 234 323",
      "check": "exact",
+     "hand_checked": false,
+     "reason": null,
+     "ai_answer": null,
      "note": "2025 column. Converted 323 ktCO2e to 323,000 tCO2e. Location-based Scope 2 is 318 kt. | Also stated in EDP_Additional_Sustainability_Indicators_2025.pdf p.25: 322,700"
     },
     "scope3_tco2e": {
@@ -1079,6 +1215,9 @@ window.TL_DATA = {
      "opens_page": true,
      "quote": "Total Gross indirect (Scope 3) GHG emissions2 ktCO2e 9,595 9,541 6,826",
      "check": "exact",
+     "hand_checked": false,
+     "reason": null,
+     "ai_answer": null,
      "note": "2025 column. Converted 6,826 ktCO2e to 6,826,000 tCO2e. Categories reported: 1-7, 11 and 15. Categories 8, 9, 10, 12, 13 and 14 are not reported ('-'). | Also stated in EDP_Additional_Sustainability_Indicators_2025.pdf p.25: 6,825,707"
     },
     "renewable_generation_share_pct": {
@@ -1097,6 +1236,9 @@ window.TL_DATA = {
        "opens_page": true,
        "quote": "Total generation mix: 87% renewable 2025.",
        "check": "exact",
+       "hand_checked": false,
+       "reason": null,
+       "ai_answer": null,
        "note": "The same page also says 'Group energy mix: 87% renewable in 2025'. The figure is given within the non-renewable energy consumption note, but it is explicitly labelled as the generation mix."
       },
       {
@@ -1111,6 +1253,9 @@ window.TL_DATA = {
        "opens_page": true,
        "quote": "Share generation ... Renewable % 89.1 94.8",
        "check": "exact",
+       "hand_checked": false,
+       "reason": null,
+       "ai_answer": null,
        "note": "Gross generation share for 2025. The same page shows a share of net generation from renewable sources of 89% (57.4 of 64.2 TWh). p.596 says 'approximately 90%'. The installed capacity share (87%) was not used."
       }
      ]
@@ -1132,6 +1277,9 @@ window.TL_DATA = {
      "opens_page": true,
      "quote": "CapEx 3,660,759,317 93.1% 3,401,674,955 92.9%",
      "check": "exact",
+     "hand_checked": false,
+     "reason": null,
+     "ai_answer": null,
      "note": "EU Taxonomy-aligned CapEx KPI for 2025 (93.1% is the eligible share). This is confirmed on p.118: 'CapEx alignment remained broadly stable at 92.9%'."
     },
     "net_zero_target_year": {
@@ -1147,6 +1295,9 @@ window.TL_DATA = {
      "opens_page": true,
      "quote": "Paris alignment and Net Zero by 2040",
      "check": "exact",
+     "hand_checked": false,
+     "reason": null,
+     "ai_answer": null,
      "note": "Covers Scope 1+2+3 and gas sold to clients, per the same sentence on p.32. Residual emissions are to be addressed through carbon removals. | Also stated in EDP_Integrated_Annual_Report_2025.pdf p.434: 2040"
     },
     "interim_target": {
@@ -1162,6 +1313,9 @@ window.TL_DATA = {
      "opens_page": true,
      "quote": "> Scope 1+2 [intensity - gCO2e/ kWh]: reduce in 95% by 2030, compared to 2020 levels;",
      "check": "exact",
+     "hand_checked": false,
+     "reason": null,
+     "ai_answer": null,
      "note": "Described as SBTi-validated on p.25. Other targets: Scope 3 absolute -45% by 2030 vs 2020; Scope 1+2 intensity -96% by 2040 vs 2020; Scope 3 absolute -90% by 2040 vs 2020. | Also stated in EDP_Integrated_Annual_Report_2025.pdf p.82: -95.0% by 2030 vs 2020 (scopes 1+2, intensity)"
     },
     "sbti_validated": {
@@ -1177,6 +1331,9 @@ window.TL_DATA = {
      "opens_page": true,
      "quote": "were externally validated in 2023 by the Science Based Targets initiative (SBTi) under the Corporate Net-Zero Standard",
      "check": "exact",
+     "hand_checked": false,
+     "reason": null,
+     "ai_answer": null,
      "note": "Near-term 2030 and long-term/net-zero 2040 targets covering Scope 1, 2 and 3 were validated in 2023. The report notes that the 2024 baseline recalculation will require the targets to be revisited, a process not yet started. | Also stated in EDP_Additional_Sustainability_Indicators_2025.pdf p.25: True"
     }
    }
@@ -1211,6 +1368,9 @@ window.TL_DATA = {
      "opens_page": true,
      "quote": "Gross Scope 1 GHG emissions 52,200,270 55,472,854 -6% 70,986,410",
      "check": "exact",
+     "hand_checked": false,
+     "reason": null,
+     "ai_answer": null,
      "note": "Figure from the E1-6 table for the PGE CG for 2025, in t CO2e. The table on p.255 gives 52,199,862 t CO2e for the 'consolidated group for accounting purposes'."
     },
     "scope2_market_tco2e": {
@@ -1226,6 +1386,9 @@ window.TL_DATA = {
      "opens_page": true,
      "quote": "Gross Scope 2 GHG emissions (marketbased method) 41,297,281",
      "check": "close",
+     "hand_checked": false,
+     "reason": null,
+     "ai_answer": null,
      "note": "The leading '4' is a footnote marker; the value is 1,297,281 t CO2e. Footnote 2 (p.255) says the market-based figure equals the location-based figure. It used national average factors, and no contractual instruments were taken into account."
     },
     "scope3_tco2e": {
@@ -1241,6 +1404,9 @@ window.TL_DATA = {
      "opens_page": true,
      "quote": "Total indirect Scope 3 GHG emissions3 23,907,689",
      "check": "exact",
+     "hand_checked": false,
+     "reason": null,
+     "ai_answer": null,
      "note": "Covers categories 1-7 and 9-11. Categories 8 and 12-15 are reported as n/a (p.255). Category 3 dominates at 21,299,272 t."
     },
     "renewable_generation_share_pct": {
@@ -1264,6 +1430,9 @@ window.TL_DATA = {
      "opens_page": true,
      "quote": "CapEx 11,117 89.7% 4,769 42.9%",
      "check": "exact",
+     "hand_checked": false,
+     "reason": null,
+     "ai_answer": null,
      "note": "EU Taxonomy-aligned CapEx is PLN 4,769m out of total CapEx of PLN 11,117m."
     },
     "net_zero_target_year": {
@@ -1279,6 +1448,9 @@ window.TL_DATA = {
      "opens_page": true,
      "quote": "The Strategy assumes the achievement of climate neutrality by 2050",
      "check": "exact",
+     "hand_checked": false,
+     "reason": null,
+     "ai_answer": null,
      "note": "The scopes covered are not specified in these pages. The target is also restated on p.242."
     },
     "interim_target": {

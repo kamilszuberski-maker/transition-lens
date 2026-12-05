@@ -29,6 +29,9 @@ EXTRACTIONS_DIR = RAW_DIR / "claude_extractions"
 EXTRACTED_CSV = PROCESSED_DIR / "extracted.csv"  # one row per company
 REVIEW_CSV = PROCESSED_DIR / "extracted_for_review.csv"  # one row per value
 
+# Values decided by a person, with the reason (see src/scoring/hand_checks.py)
+HAND_CHECKS_CSV = PROJECT_ROOT / "data" / "hand_checks.csv"
+
 # The list of official source URLs (in the private reports repository)
 SOURCES_CSV = REPORTS_DIR / "sources.csv"
 

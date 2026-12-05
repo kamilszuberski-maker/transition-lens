@@ -67,6 +67,7 @@
     "on page": { tone: "warning", text: "Page differs" },
     "not found": { tone: "danger", text: "Check by hand" },
     "no quote": { tone: "neutral", text: "No quote" },
+    "not checked": { tone: "neutral", text: "Not checked" },
   };
 
   function CheckBadge(props) {
@@ -79,6 +80,7 @@
     const field = props.field;
     if (field.status === "conflict") { return h(Badge, { tone: "warning" }, "Conflict"); }
     if (field.status === "missing") { return h(Badge, { tone: "neutral" }, "Not found"); }
+    if (field.hand_checked) { return h(Badge, { tone: "accent" }, "Checked by hand"); }
     return h(CheckBadge, { check: field.check });
   }
 
@@ -211,8 +213,10 @@
       content = [
         h("span", { key: "v" }, field.short),
         unchecked ? h(Icon, { key: "i", name: "alert", size: 14, strokeWidth: 2 }) : null,
+        field.hand_checked ? h(Icon, { key: "u", name: "user", size: 14, strokeWidth: 2, className: "tl-hand-icon" }) : null,
       ];
-      spoken = field.full + (unchecked ? ", quote needs checking by hand" : "");
+      spoken = field.full + (unchecked ? ", quote needs checking by hand" : "") +
+        (field.hand_checked ? ", decided by hand" : "");
     } else if (field.status === "conflict") {
       content = h(Badge, { tone: "warning" }, "Conflict");
       spoken = "two different values found";
@@ -248,7 +252,9 @@
       h("p", { className: "tl-table-key" },
         "Select any cell to see its source. — means not found in the pages read. ",
         h(Icon, { name: "alert", size: 14, strokeWidth: 2 }),
-        " means the quote couldn't be matched automatically, so the value needs checking by hand. Scroll sideways on small screens."));
+        " means the quote couldn't be matched automatically, so the value needs checking by hand. ",
+        h(Icon, { name: "user", size: 14, strokeWidth: 2, className: "tl-hand-icon" }),
+        " means the value was decided by hand, with the reason given. Scroll sideways on small screens."));
   }
 
   function Compare(props) {
@@ -344,6 +350,13 @@
         h(CheckBadge, { check: ev.check }),
         h("span", null, DATA.quote_checks[kind] || "")),
       ev.note ? h("p", { className: "tl-ev-note" }, "Note from the extraction: " + ev.note) : null,
+      // Values decided by a person: why, and what the AI said before
+      ev.hand_checked
+        ? h("div", { className: "tl-ev-hand" },
+          h("p", { className: "tl-ev-hand-title" }, "Checked by hand"),
+          h("p", null, ev.reason),
+          ev.ai_answer ? h("p", { className: "tl-muted" }, "The AI's answer was: " + ev.ai_answer + ".") : null)
+        : null,
       ev.url
         ? h("p", { className: "tl-ev-link" },
           h(Link, { href: ev.url, external: true },
@@ -400,7 +413,7 @@
       { title: "Collect the reports", text: DATA.reports + " official reports for the latest year, downloaded only from each company's investor relations or sustainability pages." },
       { title: "Pick the relevant pages", text: pages },
       { title: "Read them with AI", text: "Claude, Anthropic's AI model, reads those pages and returns each value in a fixed format, with its page number and the exact sentence it came from." },
-      { title: "Check every quote", text: "Code looks for each quote on the cited page of the PDF. If Claude finds different values in two reports from the same company, the value is flagged as a conflict instead of being picked." },
+      { title: "Check every quote", text: "Code looks for each quote on the cited page of the PDF. Different values from two reports are flagged as a conflict, not picked, and values that need judgement are decided by hand, with the reason shown." },
     ];
 
     return h(Section, {
@@ -420,6 +433,7 @@
           [DATA.pages_read.toLocaleString("en-GB"), "pages sent to the AI"],
           [cov.found + " of " + cov.total, "values found"],
           [cov.quotes_verified + " of " + cov.found, "quotes matched on the cited page"],
+          [String(cov.hand_checked), "values decided by hand, with reasons"],
           ["$" + DATA.cost_usd.toFixed(2), "total AI cost"],
         ].map(function (stat) {
           return h("div", { key: stat[1], className: "tl-stat" }, h("dt", null, stat[1]), h("dd", null, stat[0]));

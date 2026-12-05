@@ -66,7 +66,8 @@ FIELDS = [
      "explain": "Share of capital expenditure that meets the EU Taxonomy's official definition of an "
                 "environmentally sustainable activity. A company's own definition of 'green' does not count."},
     {"key": "net_zero_target_year", "short": "Net zero", "label": "Net-zero target year",
-     "explain": "Year by which the company aims to reach net-zero greenhouse gas emissions."},
+     "explain": "Year by which the company aims to reach net-zero greenhouse gas emissions across "
+                "Scopes 1, 2 and 3. If the scopes have different years, the latest one counts."},
     {"key": "interim_target", "short": "Interim target", "label": "Interim emissions target",
      "explain": "The company's nearest emissions-reduction target before net zero that covers "
                 "Scope 1 and 2. 'Intensity' targets cut emissions per unit of power produced; "
@@ -87,6 +88,7 @@ QUOTE_CHECKS = {
     "not found": "The quote could not be matched to the report's text automatically, so this "
                  "value needs checking by hand.",
     "no quote": "There is no quote to check.",
+    "not checked": "The report wasn't available when the site was built, so the quote wasn't checked.",
 }
 
 
@@ -116,7 +118,8 @@ def formatted(key: str, field: dict) -> tuple[str, str, float | None]:
         if field["base_year"]:
             details.append(f"vs {field['base_year']}")
         if field["scopes_covered"]:
-            details.append(f"Scopes {field['scopes_covered']}")
+            word = "Scopes" if "+" in field["scopes_covered"] else "Scope"
+            details.append(f"{word} {field['scopes_covered']}")
         if field["target_type"]:
             details.append(f"{field['target_type']} target")
         return f"{cut}{by}", " · ".join([f"{cut}{by}", *details]), field["reduction_pct"]
@@ -202,7 +205,12 @@ def evidence(key: str, field: dict, sources: dict) -> dict:
         "opens_page": is_pdf_link(source.get("url")),
         "quote": field["quote"],
         "check": check,
-        "note": field["note"],
+        # A value decided by hand (data/hand_checks.csv) shows its reason and
+        # what the AI said instead of the AI's note
+        "hand_checked": bool(field.get("hand_checked")),
+        "reason": field.get("reason"),
+        "ai_answer": field.get("ai_answer"),
+        "note": None if field.get("hand_checked") else field["note"],
     }
 
 
@@ -349,6 +357,7 @@ def coverage(companies: list[dict]) -> dict:
         "conflict": statuses.count("conflict"),
         "missing": statuses.count("missing"),
         "quotes_verified": sum(check in ("exact", "close") for check in checks),
+        "hand_checked": sum(bool(field.get("hand_checked")) for c in companies for field in c["fields"].values()),
     }
 
 

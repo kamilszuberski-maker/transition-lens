@@ -127,7 +127,9 @@ class ReportExtraction(BaseModel):
     net_zero_target_year: YearValue = Field(
         description=(
             "Year by which the company targets net-zero (or 'climate neutral') "
-            "greenhouse gas emissions. State in note which scopes it covers."
+            "greenhouse gas emissions across Scopes 1, 2 and 3. If the scopes have "
+            "different years, give the year by which ALL of them are covered and put "
+            "the earlier years in note. State in note which scopes it covers."
         )
     )
     interim_target: InterimTarget = Field(
