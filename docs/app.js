@@ -881,6 +881,16 @@
       "One reporting year only. This is a student project, not investment advice.",
     ];
     if (CLAIMS) {
+      // Lowest and highest credibility score, to show how close together they are
+      const scores = Object.keys(CLAIMS.companies)
+        .map(function (id) { return CLAIMS.companies[id].credibility.score; })
+        .filter(function (s) { return s !== null; });
+      if (scores.length > 1) {
+        points.splice(points.length - 1, 0,
+          "The credibility scores sit close together (" + whole(Math.min.apply(null, scores)) + " to " +
+          whole(Math.max.apply(null, scores)) + "), because most claims either check out or can't be tested yet. " +
+          "A gap of a few points between two companies means little.");
+      }
       points.splice(points.length - 1, 0,
         "The claim check only uses the companies' own reports, so a claim can't be caught out if the reports leave out the figure that would contradict it. Independent data is the next stage.",
         "Claude chose up to " + CLAIMS.max_claims + " claims per company, the most prominent first. A different choice of claims could give a different credibility score.",

@@ -31,7 +31,9 @@ then your decisions.
 
 import csv
 import json
+import re
 import sys
+from pathlib import Path
 
 from src import config
 from src.greenwashing.claims import RESULTS
@@ -102,6 +104,10 @@ def final_claim(claim: dict, review: dict | None) -> dict:
     else:
         result, status = "removed", "removed by hand"
 
+    # You found the words on the page yourself, so the "left out" note no longer applies
+    if claim["quote_check"] == "not found" and status in ("approved by hand", "changed by hand"):
+        check_note = "The automatic check couldn't find the claim's words on the page; they were found there by hand."
+
     return {
         **claim,
         "ai_result": ai_result,
@@ -114,10 +120,47 @@ def final_claim(claim: dict, review: dict | None) -> dict:
     }
 
 
+# "page 18", "pages 8, 12 and 39" or "report 1, page 6" in Claude's explanations
+PAGE_MENTION = re.compile(r"\b(?:report (\d+), )?(pages?) ((?:\d+(?:, | and ))*\d+)", re.IGNORECASE)
+
+
+def real_page_numbers(text: str, result: dict) -> str:
+    """
+    Claude only saw some pages of each report, so when its explanation says
+    "page 18" it means the 18th page it was sent, not page 18 of the report.
+    This swaps in the real page numbers, e.g. Ørsted's "page 18" becomes
+    "page 69". With several reports, "report 1, page 6" becomes
+    "Iberdrola Integrated Report 2025, page 7".
+    """
+    files = result["files"]
+
+    def swap(match: re.Match) -> str:
+        report_number, word, numbers = match.groups()
+        if report_number is None and len(files) > 1:
+            print(f"  NOTE: can't tell which report '{match.group(0)}' is in, so it is left as it is.")
+            return match.group(0)
+        index = int(report_number or 1) - 1
+        if not 0 <= index < len(files):
+            return match.group(0)
+        sent = result["pages_sent"][files[index]]
+        positions = [int(n) for n in re.findall(r"\d+", numbers)]
+        if not all(1 <= n <= len(sent) for n in positions):
+            return match.group(0)
+        real = [str(sent[n - 1]) for n in positions]
+        listed = real[0] if len(real) == 1 else ", ".join(real[:-1]) + " and " + real[-1]
+        mention = f"{word} {listed}"
+        if report_number is not None:
+            mention = f"{Path(files[index]).stem.replace('_', ' ')}, {mention.lower()}"
+        return mention
+
+    return PAGE_MENTION.sub(swap, text)
+
+
 def final_claims(result: dict, reviews: dict[str, dict]) -> list[dict]:
     """All of one company's claims with their final results."""
     claims = []
     for claim in result["claims"]:
+        claim = {**claim, "explanation": real_page_numbers(claim["explanation"], result)}
         review = reviews.get(claim["id"])
         if review is not None and not review_matches(claim, review):
             print(f"  WARNING: the review of {claim['id']} is about different words than the saved "

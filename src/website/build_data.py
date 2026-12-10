@@ -106,10 +106,12 @@ QUOTE_CHECKS = {
 # The strict definitions Claude follows are in src/greenwashing/claims.py.
 CLAIM_RESULTS = {
     "supported": {"short": "Backed", "label": "Backed by own figures", "tone": "success",
-                  "explain": "A specific claim that a figure in the company's own reports backs up."},
+                  "explain": "A specific claim that a figure in the company's own reports backs up. A claim "
+                             "that understates the company's progress also counts as backed, because the "
+                             "check looks for overclaiming."},
     "contradicted": {"short": "Contradicted", "label": "Contradicted by own figures", "tone": "danger",
-                     "explain": "A specific claim that the company's own reported figures show is not true "
-                                "as stated. Each one was checked by hand before going on this page."},
+                     "explain": "A specific claim that makes the company look better than its own reported "
+                                "figures show. Each one was checked by hand before going on this page."},
     "cannot_check": {"short": "Can't check", "label": "Can't be checked yet", "tone": "neutral",
                      "explain": "A specific claim the reports give no figures to test, often a promise "
                                 "about the future."},
@@ -445,6 +447,25 @@ def findings(companies: list[dict]) -> list[dict]:
     return out
 
 
+def claim_finding(claims: dict | None, companies: list[dict]) -> dict | None:
+    """One finding from the claim check (Module 2), or None if it hasn't been run."""
+    if not claims:
+        return None
+    name = {c["id"]: c["name"] for c in companies}
+    published = [(company, claim) for company, data in claims["companies"].items() for claim in data["claims"]]
+    count = {key: sum(claim["result"] == key for _, claim in published) for key in RESULTS}
+    contradicted = [name.get(company, company) for company, claim in published if claim["result"] == "contradicted"]
+    who = sorted(set(contradicted), key=contradicted.index)
+    return {
+        "topic": "Climate claims",
+        "number": f"{count['contradicted']} of {len(published)}",
+        "text": "headline climate claims are contradicted by the company's own figures"
+                + (f" ({names([{'name': n} for n in who])})" if who else "")
+                + f". {count['supported']} are backed, {count['cannot_check']} can't be checked yet "
+                  f"and {count['vague']} are vague.",
+    }
+
+
 def coverage(companies: list[dict]) -> dict:
     """How many of the data points were found, conflicting or missing."""
     statuses = [field["status"] for c in companies for field in c["fields"].values()]
@@ -470,6 +491,7 @@ def build() -> dict:
     companies = [build_company(company, results[company], sources) for company in company_ids]
     all_results = [r for company in company_ids for r in results[company]]
     now = datetime.now(timezone.utc)
+    claims = build_claims(sources)
 
     return {
         "generated": f"{now.day} {now:%B %Y}",  # e.g. "4 December 2026"
@@ -488,9 +510,9 @@ def build() -> dict:
         },
         "quote_checks": QUOTE_CHECKS,
         "coverage": coverage(companies),
-        "findings": findings(companies),
+        "findings": findings(companies) + [f for f in [claim_finding(claims, companies)] if f],
         "companies": companies,
-        "claims": build_claims(sources),
+        "claims": claims,
     }
 
 

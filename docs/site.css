@@ -235,8 +235,8 @@ section[id] { scroll-margin-top: var(--nav-height); }
 .tl-claims-table td.tl-total { font-weight: 600; }
 .tl-claims-table .tl-half-col { background: var(--bg-alt); }
 
-.tl-claims { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-5); }
-.tl-claim { padding: var(--space-6); border-radius: var(--radius-lg); background: var(--bg-elevated); box-shadow: var(--shadow-card); }
+.tl-claims { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+.tl-claim { padding: var(--space-6); border-radius: var(--radius-lg); background: var(--bg-elevated); box-shadow: var(--shadow-card); overflow-wrap: anywhere; }
 .tl-claim-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); font-size: 14px; line-height: 1.4286; }
 .tl-claim .tl-ev-quote { margin-top: var(--space-4); }
 .tl-claim-source { margin: var(--space-2) 0 0; font-size: 14px; line-height: 1.4286; color: var(--label-secondary); }

@@ -35,7 +35,7 @@ number and a verbatim quote**, and combined with weights you can see and change.
 | Module | What it does | Status |
 |---|---|---|
 | 1. ESG scoring tool | Uses the Claude API to extract defined data points from report PDFs, then scores each company out of 100 against published benchmarks | ✅ Done |
-| 2. Greenwashing detector | Finds each company's most prominent climate claims and checks them against its own reported figures (stage 1), then against independent data such as EU ETS verified emissions (stage 2) | 🟡 Stage 1 built, first run next |
+| 2. Greenwashing detector | Finds each company's most prominent climate claims and checks them against its own reported figures (stage 1), then against independent data such as EU ETS verified emissions (stage 2) | 🟡 Stage 1 done, stage 2 planned |
 | 3. Net-zero tracker | Compares reported emissions over time with each company's stated target pathway | ⚪ Planned |
 | 4. Portfolio screener & backtest | Compares a "green" portfolio of top-scoring utilities with an equal-weight portfolio and a benchmark (return, volatility, Sharpe ratio, max drawdown) | ⚪ Planned |
 
@@ -57,6 +57,12 @@ to its page and quote on the
   Ørsted's 0.18 Mt, the highest and lowest of the eight.
 - **42.9%–99%** of capital spending is aligned with the EU Taxonomy, from PGE
   (lowest) to Ørsted (highest).
+- **2 of 158** headline climate claims are contradicted by the company's own
+  figures, both confirmed by hand: Iberdrola calls its total production of
+  129,043 GWh "renewable production" (its renewable output was 88,190 GWh),
+  and Ørsted's DKK 58,698m of green capex is more than its total capex of
+  DKK 58,506m. 65 claims are backed, 62 can't be checked yet (mostly promises
+  about the future) and 29 are vague.
 
 76 of the 80 values were found, and the quote behind every one of them was
 matched on the cited page: 72 word for word and 4 as close matches (tables
@@ -302,8 +308,8 @@ and checks it against what their own reports **show**.
 
    | Result | Meaning |
    |---|---|
-   | Backed by own figures | A specific claim that a figure in the company's own reports backs up |
-   | Contradicted by own figures | A specific claim the company's own figures show is not true as stated, e.g. "on track" while the cut so far is behind a straight line to the target |
+   | Backed by own figures | A specific claim that a figure in the company's own reports backs up. A claim that *understates* the company's progress also counts as backed, because the check looks for overclaiming |
+   | Contradicted by own figures | A specific claim that makes the company look better than its own figures show, e.g. "on track" while the cut so far is behind a straight line to the target |
    | Can't be checked yet | A specific claim the reports give no figures to test, often a promise about the future |
    | Vague | Green language with no figure, date or detail to check, following the idea of a "generic environmental claim" in [Directive (EU) 2024/825](https://eur-lex.europa.eu/eli/dir/2024/825/oj) |
 
@@ -314,6 +320,16 @@ and checks it against what their own reports **show**.
 4. **Review by hand.** Every "contradicted" verdict waits for a person's
    decision in [`data/claim_reviews.csv`](data/claim_reviews.csv) (approve,
    change or remove, with a reason) before it is published.
+
+**First run (December 2026):** 159 claims for $6.75. Claude marked six as
+contradicted, and every one was checked on its page by hand. Its figures were
+right each time, but only two were real overclaims (Iberdrola and Ørsted).
+Two understated the company's own progress (Enel, EDP) and now count as
+backed, one was a typo for 2040 that duplicated another claim (Enel, removed),
+and one could be read two ways (E.ON, now "can't be checked"). One ENGIE claim
+that the word-for-word check missed, because Claude's copy dropped two
+spaces, was put back by hand. The credibility scores range from 85
+(Iberdrola) to 93 (EDP): close together, so small gaps mean little.
 
 **Claim credibility score (out of 100)**, shown separately from the ESG score:
 
@@ -340,9 +356,10 @@ python -m src.website.build_data                    # adds the Claims section to
 ## The results website
 
 The website in [`docs/`](docs/) shows the scores and the extracted data:
-headline facts, the scores with a weight slider, a chart and table comparing
-the companies, and a pop-up for every value with its page, the exact quote,
-the result of the automatic quote check and the points it earns. It uses
+headline facts, the scores with a weight slider, the claim check (credibility
+scores and every claim with its source and evidence), a chart and table
+comparing the companies, and a pop-up for every value with its page, the exact
+quote, the result of the automatic quote check and the points it earns. It uses
 the Orchard design system and is published free with GitHub Pages
 (Settings → Pages → Deploy from a branch → `main`, folder `/docs`).
 
@@ -401,7 +418,7 @@ transition-lens/
 - [x] Results website, v1 (extracted data with sources)
 - [x] Add scores to the website
 - [x] Module 2, stage 1 code: claims checked against the companies' own figures
-- [ ] Module 2, stage 1: first run, review and website section
+- [x] Module 2, stage 1: first run, review and website section
 - [ ] Module 2, stage 2: independent evidence (EU ETS verified emissions, Ember)
 - [ ] Module 3: net-zero tracker
 - [ ] Module 4: portfolio screener and backtest
