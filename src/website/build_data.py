@@ -8,8 +8,9 @@ Run it after an extraction:
 It reads every saved result in data/raw/claude_extractions/, combines each
 company's reports with exactly the same rules as the CSV files (combine.py),
 adds a link to the right page of every official source PDF, scores each
-company (score.py), works out a few headline findings, and writes everything
-to docs/data.js. The website
+company (score.py), works out a few headline findings, adds the checked
+climate claims and credibility scores if Module 2 has been run
+(src/greenwashing/), and writes everything to docs/data.js. The website
 (docs/index.html) reads that file, so the site always shows the latest results.
 
 Nothing here calls the Claude API: it costs nothing and gives the same output
@@ -24,6 +25,8 @@ from datetime import datetime, timezone
 from pypdf import PdfReader
 
 from src import config
+from src.greenwashing.claims import RESULTS
+from src.greenwashing.credibility import score_all as score_claims
 from src.scoring.combine import has_value, load_results, combine_company
 from src.scoring.score import score_company
 
@@ -98,6 +101,27 @@ QUOTE_CHECKS = {
     "not checked": "The report wasn't available when the site was built, so the quote wasn't checked.",
 }
 
+
+# The four results of the claim check (Module 2), as the website words them.
+# The strict definitions Claude follows are in src/greenwashing/claims.py.
+CLAIM_RESULTS = {
+    "supported": {"short": "Backed", "label": "Backed by own figures", "tone": "success",
+                  "explain": "A specific claim that a figure in the company's own reports backs up."},
+    "contradicted": {"short": "Contradicted", "label": "Contradicted by own figures", "tone": "danger",
+                     "explain": "A specific claim that the company's own reported figures show is not true "
+                                "as stated. Each one was checked by hand before going on this page."},
+    "cannot_check": {"short": "Can't check", "label": "Can't be checked yet", "tone": "neutral",
+                     "explain": "A specific claim the reports give no figures to test, often a promise "
+                                "about the future."},
+    "vague": {"short": "Vague", "label": "Vague: no detail given", "tone": "warning",
+              "explain": "Green language with no figure, date or detail to check, such as 'sustainable' "
+                         "or 'a leader in the energy transition'."},
+}
+
+CLAIM_TOPICS = {
+    "emissions": "Emissions", "renewables": "Renewables", "coal": "Coal and fossil fuels",
+    "targets": "Targets", "investment": "Green investment", "general": "General",
+}
 
 # ---------------------------------------------------------------------------
 # Formatting values for display
@@ -263,6 +287,69 @@ def build_company(company: str, results: list[dict], sources: dict) -> dict:
 
 
 # ---------------------------------------------------------------------------
+# Module 2: checked climate claims and the credibility score
+# ---------------------------------------------------------------------------
+
+def claim_source(file_name: str | None, page: int | None, sources: dict) -> dict:
+    """The report name, page and a link straight to the page, for a claim or its evidence."""
+    source = sources.get(file_name, {})
+    return {
+        "file": file_name,
+        "report": source.get("report_name") or file_name,
+        "page": page,
+        "url": page_link(source.get("url"), page),
+        "opens_page": is_pdf_link(source.get("url")),
+    }
+
+
+def build_claim(claim: dict, sources: dict) -> dict:
+    evidence = None
+    if claim["evidence_quote"] and claim["evidence_check"] not in ("not found", "no quote"):
+        evidence = {"quote": claim["evidence_quote"], "check": claim["evidence_check"],
+                    **claim_source(claim["evidence_file"], claim["evidence_page"], sources)}
+    return {
+        "id": claim["id"],
+        "result": claim["result"],
+        "topic": CLAIM_TOPICS.get(claim["topic"], claim["topic"]),
+        "quote": claim["quote"],
+        "check": claim["quote_check"],
+        **claim_source(claim["source_file"], claim["page"], sources),
+        "explanation": claim["explanation"],
+        "evidence": evidence,
+        # Your decision, if you made one (data/claim_reviews.csv)
+        "reviewed": claim["status"] in ("approved by hand", "changed by hand"),
+        "changed": claim["status"] == "changed by hand",
+        "ai_result": claim["ai_result"],
+        "review_reason": claim["review_reason"],
+        "check_note": claim["check_note"],
+    }
+
+
+def build_claims(sources: dict) -> dict | None:
+    """Everything the Claims section needs, or None if Module 2 hasn't been run."""
+    companies = score_claims()
+    if not companies:
+        return None
+    results = [data["result"] for data in companies.values()]
+    return {
+        "results": [{"key": key, **CLAIM_RESULTS[key]} for key in RESULTS],
+        "weight_evidence": config.CREDIBILITY_WEIGHT_EVIDENCE_PCT,
+        "max_claims": config.MAX_CLAIMS_PER_COMPANY,
+        "pages_read": sum(len(pages) for r in results for pages in r["pages_sent"].values()),
+        "cost_usd": round(sum(r["cost_usd"] for r in results), 2),
+        "awaiting_review": sum(data["credibility"]["awaiting_review"] for data in companies.values()),
+        "companies": {
+            company: {
+                "credibility": data["credibility"],
+                # Only published claims: not excluded, removed or awaiting your review
+                "claims": [build_claim(claim, sources) for claim in data["claims"] if claim["published"]],
+            }
+            for company, data in companies.items()
+        },
+    }
+
+
+# ---------------------------------------------------------------------------
 # Headline findings (simple facts worked out from the data, no opinions)
 # ---------------------------------------------------------------------------
 
@@ -403,6 +490,7 @@ def build() -> dict:
         "coverage": coverage(companies),
         "findings": findings(companies),
         "companies": companies,
+        "claims": build_claims(sources),
     }
 
 
@@ -421,6 +509,12 @@ def main() -> None:
         f"{cov['found']} of {cov['total']} values found, {cov['conflict']} conflict(s), "
         f"{len(data['findings'])} headline finding(s)."
     )
+    claims = data["claims"]
+    if claims:
+        shown = sum(len(c["claims"]) for c in claims["companies"].values())
+        print(f"Claims: {shown} published for {len(claims['companies'])} companies"
+              + (f"; {claims['awaiting_review']} contradicted claim(s) left off until you review them."
+                 if claims["awaiting_review"] else "."))
 
 
 if __name__ == "__main__":

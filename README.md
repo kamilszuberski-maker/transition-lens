@@ -35,7 +35,7 @@ number and a verbatim quote**, and combined with weights you can see and change.
 | Module | What it does | Status |
 |---|---|---|
 | 1. ESG scoring tool | Uses the Claude API to extract defined data points from report PDFs, then scores each company out of 100 against published benchmarks | ✅ Done |
-| 2. Greenwashing detector | Extracts climate claims and checks them against evidence (EU ETS emissions, capex, generation mix) | ⚪ Planned |
+| 2. Greenwashing detector | Finds each company's most prominent climate claims and checks them against its own reported figures (stage 1), then against independent data such as EU ETS verified emissions (stage 2) | 🟡 Stage 1 built, first run next |
 | 3. Net-zero tracker | Compares reported emissions over time with each company's stated target pathway | ⚪ Planned |
 | 4. Portfolio screener & backtest | Compares a "green" portfolio of top-scoring utilities with an equal-weight portfolio and a benchmark (return, volatility, Sharpe ratio, max drawdown) | ⚪ Planned |
 
@@ -216,8 +216,9 @@ framework can tell them apart.
 - **Companies draw their boundaries differently**, for example whether
   emissions per kWh include heat (ENGIE, PGE) or which Scope 3 categories
   they count.
-- **Reports are self-reported.** Module 2 checks claims against independent
-  data for this reason.
+- **Reports are self-reported.** Module 2's first stage checks claims against
+  the companies' own figures; its second stage will add independent data
+  (EU ETS verified emissions) for this reason.
 - **Page selection uses keywords**, so a figure described in unusual wording
   could be missed. Empty values are worth checking by hand.
 - **One reporting year so far.** Module 3 will add the time series.
@@ -284,6 +285,58 @@ python -m src.scoring.score
 python -m src.website.build_data
 ```
 
+## The claim check (Module 2)
+
+Stage 1 looks at what the companies **say** about their climate performance
+and checks it against what their own reports **show**.
+
+1. **Pick the pages.** For each report: up to 20 pages where headline claims
+   live (the opening pages with the CEO's letter, highlights and strategy,
+   plus the pages that use claim words such as "on track", "net zero" or
+   "green energy" most), together with the data pages Module 1 read. All of a
+   company's reports go to Claude in one request, so a claim in one report
+   can be checked against figures in another.
+2. **Find and sort the claims.** Claude picks up to 20 of the most prominent
+   climate claims per company, in order of prominence (not favouring either
+   type), and sorts each one:
+
+   | Result | Meaning |
+   |---|---|
+   | Backed by own figures | A specific claim that a figure in the company's own reports backs up |
+   | Contradicted by own figures | A specific claim the company's own figures show is not true as stated, e.g. "on track" while the cut so far is behind a straight line to the target |
+   | Can't be checked yet | A specific claim the reports give no figures to test, often a promise about the future |
+   | Vague | Green language with no figure, date or detail to check, following the idea of a "generic environmental claim" in [Directive (EU) 2024/825](https://eur-lex.europa.eu/eli/dir/2024/825/oj) |
+
+3. **Check every quote.** Code looks for each claim, and each piece of
+   evidence, word for word on the cited page. A claim that can't be found is
+   left out; a verdict whose evidence can't be found becomes "can't be
+   checked".
+4. **Review by hand.** Every "contradicted" verdict waits for a person's
+   decision in [`data/claim_reviews.csv`](data/claim_reviews.csv) (approve,
+   change or remove, with a reason) before it is published.
+
+**Claim credibility score (out of 100)**, shown separately from the ESG score:
+
+- **Evidence (50%)**: backed ÷ (backed + contradicted). Claims that can't be
+  checked don't count either way.
+- **Clarity (50%)**: specific claims ÷ all claims, i.e. the share that aren't
+  vague.
+
+A company gets no score while one of its "contradicted" claims is awaiting
+review, or if none of its claims can be tested against a figure.
+
+The EU directive covers advertising to consumers, not reports to investors,
+so "vague" is used as a yardstick for how a claim is worded, not as a legal
+test. Run it (it shows the exact cost and asks for `yes` first; about $8–10
+for all eight companies):
+
+```bash
+python -m src.greenwashing.find_claims --estimate   # exact cost, sends nothing (free)
+python -m src.greenwashing.find_claims --all        # find and check the claims
+python -m src.greenwashing.credibility              # after reviewing: scores and CSVs (free)
+python -m src.website.build_data                    # adds the Claims section to the website
+```
+
 ## The results website
 
 The website in [`docs/`](docs/) shows the scores and the extracted data:
@@ -318,7 +371,12 @@ transition-lens/
 │   │   └── score.py        scores each company out of 100
 │   ├── website/
 │   │   └── build_data.py   turns the results into the website's data file
-│   ├── greenwashing/       Module 2
+│   ├── greenwashing/       Module 2: the claim check
+│   │   ├── find_claims.py  main script
+│   │   ├── claims.py       what counts as a claim, the four results, instructions for Claude
+│   │   ├── pages.py        picks the headline and data pages
+│   │   ├── review.py       quote checks and your decisions on claims
+│   │   └── credibility.py  the claim credibility score
 │   ├── netzero/            Module 3
 │   └── portfolio/          Module 4
 ├── docs/                   the results website (GitHub Pages)
@@ -329,8 +387,9 @@ transition-lens/
 ├── app/                    reserved (the scores are on the website)
 ├── data/
 │   ├── hand_checks.csv     values decided by hand, with reasons
+│   ├── claim_reviews.csv   decisions on claims, with reasons
 │   ├── raw/                Claude's raw answers, later other source data
-│   └── processed/          extracted.csv, the review file and scores.csv
+│   └── processed/          extracted.csv, the review file, scores.csv, claims.csv, credibility.csv
 └── reports/<company>/      report PDFs (ignored by git, never uploaded)
 ```
 
@@ -341,7 +400,9 @@ transition-lens/
 - [x] Module 1b: transparent, configurable scoring framework
 - [x] Results website, v1 (extracted data with sources)
 - [x] Add scores to the website
-- [ ] Module 2: greenwashing detector
+- [x] Module 2, stage 1 code: claims checked against the companies' own figures
+- [ ] Module 2, stage 1: first run, review and website section
+- [ ] Module 2, stage 2: independent evidence (EU ETS verified emissions, Ember)
 - [ ] Module 3: net-zero tracker
 - [ ] Module 4: portfolio screener and backtest
 

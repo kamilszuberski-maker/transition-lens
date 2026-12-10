@@ -226,3 +226,23 @@ section[id] { scroll-margin-top: var(--nav-height); }
 
 /* Shown if the page can't load its data */
 .tl-fallback { max-width: 560px; margin: var(--space-20) auto; padding: 0 var(--space-5); font-size: 17px; line-height: 1.47; text-align: center; }
+
+/* ---------- Claims (Module 2) ---------- */
+/* Indigo bars, so the credibility score never looks like the ESG score */
+.tl-bar-claims { background: var(--system-indigo); }
+.tl-claims-table { min-width: 760px; }
+.tl-claims-table td { padding: var(--space-3); font-variant-numeric: tabular-nums; }
+.tl-claims-table td.tl-total { font-weight: 600; }
+.tl-claims-table .tl-half-col { background: var(--bg-alt); }
+
+.tl-claims { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-5); }
+.tl-claim { padding: var(--space-6); border-radius: var(--radius-lg); background: var(--bg-elevated); box-shadow: var(--shadow-card); }
+.tl-claim-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); font-size: 14px; line-height: 1.4286; }
+.tl-claim .tl-ev-quote { margin-top: var(--space-4); }
+.tl-claim-source { margin: var(--space-2) 0 0; font-size: 14px; line-height: 1.4286; color: var(--label-secondary); }
+.tl-claim-why { margin: var(--space-4) 0 0; font-size: 17px; line-height: 1.4706; letter-spacing: -0.022em; }
+.tl-claim-evidence { margin-top: var(--space-4); padding: var(--space-4) var(--space-5); border-left: 3px solid var(--separator); font-size: 14px; line-height: 1.4286; }
+.tl-claim-evidence p { margin: var(--space-1) 0 0; }
+.tl-claim-evidence .tl-claim-label { margin: 0; font-size: 12px; font-weight: 600; color: var(--label-secondary); text-transform: uppercase; letter-spacing: .04em; }
+.tl-claims-empty { text-align: center; margin: var(--space-8) 0; }
+@media (max-width: 734px) { .tl-claim { padding: var(--space-5); } }

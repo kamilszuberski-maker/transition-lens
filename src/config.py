@@ -204,3 +204,69 @@ SCORE_MEASURES = [
         "sources": [],
     },
 ]
+
+# ---------------------------------------------------------------------------
+# Module 2: checking climate claims (see src/greenwashing/)
+# ---------------------------------------------------------------------------
+# Claude's full answer for each company, saved as
+# data/raw/claim_extractions/<company>.json, so we never pay twice.
+CLAIM_EXTRACTIONS_DIR = RAW_DIR / "claim_extractions"
+
+CLAIMS_CSV = PROCESSED_DIR / "claims.csv"  # one row per claim, for checking
+CREDIBILITY_CSV = PROCESSED_DIR / "credibility.csv"  # one row per company
+
+# Your decisions on claims (every "contradicted" verdict needs one before it
+# is published), see src/greenwashing/review.py
+CLAIM_REVIEWS_CSV = PROJECT_ROOT / "data" / "claim_reviews.csv"
+
+# How many claims Claude picks per company (the most prominent ones)
+MAX_CLAIMS_PER_COMPANY = 20
+
+# Pages sent for finding claims. Each report sends:
+#   - up to CLAIM_PAGES_PER_REPORT pages where headline claims live: the
+#     opening pages (letters, highlights, strategy) and the pages that use
+#     claim words most often;
+#   - the data pages Module 1 used (so claims can be checked against them);
+#   - the pages of any values checked by hand (data/hand_checks.csv).
+CLAIM_PAGES_PER_REPORT = 20
+
+# Pages 2 to OPENING_PAGES count extra: that's where the CEO's letter,
+# highlights and strategy summary usually are.
+OPENING_PAGES = 15
+
+# Checking claims against figures takes more care than reading off values,
+# so Claude thinks harder here than in Module 1.
+CLAIMS_EFFORT = "high"
+CLAIMS_MAX_OUTPUT_TOKENS = 64000  # the answer is streamed, so this is safe
+ESTIMATED_OUTPUT_TOKENS_PER_COMPANY = 25000  # cautious guess for the estimate
+
+# Words that mark the opening "headline" pages (matched in lower case)
+HEADLINE_KEYWORDS = [
+    "dear shareholder", "dear stakeholder", "dear reader", "dear investor",
+    "ladies and gentlemen", "letter from", "letter to", "message from",
+    "at a glance", "highlights", "key figures", "in figures", "in brief",
+    "year in review", "milestones",
+]
+
+# Words that often appear in climate claims. Plain "green" and "leading" are
+# left out because they match company names and board biographies
+# (e.g. "Enel Green Power").
+CLAIM_KEYWORDS = [
+    "sustainable", "green energy", "green electricity", "green transition",
+    "green growth", "greener", "clean energy", "clean power", "clean electricity",
+    "climate-friendly", "climate friendly", "climate neutral", "climate-neutral",
+    "climate neutrality", "carbon neutral", "carbon-neutral", "carbon-free",
+    "carbon free", "co2-free", "emission-free", "emissions-free", "zero-emission",
+    "zero emission", "net zero", "net-zero", "decarbonis", "decarboniz",
+    "on track", "ahead of", "leader in", "global leader", "pioneer",
+    "environmentally friendly", "eco-friendly", "1.5°c", "1.5 °c", "1.5-degree",
+    "paris agreement", "coal exit", "coal-free", "exit from coal", "phase out",
+    "phase-out", "achieved", "100% renewable", "100 % renewable",
+    "fully renewable", "committed to", "ambitio", "energy transition",
+]
+
+# The claim credibility score (out of 100) has two halves:
+#   Evidence = supported / (supported + contradicted)
+#   Clarity  = specific claims / all claims (i.e. the share that aren't vague)
+# Claims that can't be checked count in Clarity but not in Evidence.
+CREDIBILITY_WEIGHT_EVIDENCE_PCT = 50  # Clarity gets the rest

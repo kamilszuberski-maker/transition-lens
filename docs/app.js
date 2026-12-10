@@ -322,6 +322,226 @@
   }
 
   // ---------------------------------------------------------------------------
+  // Claims: each company's most prominent climate claims, checked against its
+  // own figures, and a credibility score kept separate from the ESG score.
+  // Made by src/greenwashing/; this section stays hidden until that has run.
+  // ---------------------------------------------------------------------------
+
+  const CLAIMS = DATA.claims || null;
+  const RESULT = {};
+  if (CLAIMS) { CLAIMS.results.forEach(function (r) { RESULT[r.key] = r; }); }
+
+  function claimsOf(companyId) { return CLAIMS.companies[companyId] || null; }
+
+  // The companies that have claims, best credibility score first. Companies
+  // without a score (e.g. still awaiting review) come last.
+  function rankedByCredibility() {
+    return DATA.companies
+      .filter(function (c) { return claimsOf(c.id); })
+      .sort(function (a, b) {
+        const sa = claimsOf(a.id).credibility.score;
+        const sb = claimsOf(b.id).credibility.score;
+        if (sa === null || sb === null) { return (sa === null) - (sb === null) || a.name.localeCompare(b.name); }
+        return sb - sa || a.name.localeCompare(b.name);
+      });
+  }
+
+  function ResultBadge(props) {
+    const r = RESULT[props.result];
+    return h(Badge, { tone: r.tone }, r.label);
+  }
+
+  // "9 of 10 checked claims backed", the plain-English version of each half
+  function evidenceText(cred) {
+    return cred.tested
+      ? cred.supported + " of " + cred.tested + " testable claims backed by figures"
+      : "no claims could be tested";
+  }
+  function clarityText(cred) {
+    return cred.specific + " of " + cred.claims + " claims specific";
+  }
+  function whole(value) { return value === null ? "–" : String(Math.round(value)); }
+
+  function CredibilityChart() {
+    const companies = rankedByCredibility();
+    const unscored = companies.filter(function (c) { return claimsOf(c.id).credibility.score === null; });
+    return h("figure", { className: "tl-chart" },
+      h("figcaption", { className: "tl-chart-head" },
+        h("h3", { className: "title-4" }, "Claim credibility"),
+        h("p", { className: "callout tl-muted" },
+          "Out of 100, highest first. Hover over a bar to see both halves.")),
+      h("ul", { className: "tl-bars" },
+        companies.filter(function (c) { return claimsOf(c.id).credibility.score !== null; }).map(function (c) {
+          const cred = claimsOf(c.id).credibility;
+          const split = "Evidence " + whole(cred.evidence) + " · Clarity " + whole(cred.clarity);
+          return h("li", { key: c.id, className: "tl-bar-row" },
+            h("div", {
+              className: "tl-bar-button tl-bar-static",
+              tabIndex: 0,
+              "aria-label": c.name + ": " + whole(cred.score) + " out of 100. " + split + ".",
+            },
+              h("span", { className: "tl-bar-name" }, c.name),
+              h("span", { className: "tl-bar-track", "aria-hidden": "true" },
+                h("span", { className: "tl-bar tl-bar-claims", style: { width: "calc((100% - 88px) * " + (cred.score / 100).toFixed(4) + ")" } }),
+                h("span", { className: "tl-bar-value" }, whole(cred.score)))),
+            h("div", { className: "tl-tip", "aria-hidden": "true" },
+              h("strong", null, whole(cred.score) + " out of 100"),
+              h("span", null, "Evidence " + whole(cred.evidence) + ": " + evidenceText(cred)),
+              h("span", null, "Clarity " + whole(cred.clarity) + ": " + clarityText(cred))));
+        })),
+      unscored.length
+        ? h("ul", { className: "tl-chart-notes" },
+          unscored.map(function (c) {
+            return h("li", { key: c.id }, c.name + ": no score yet (" + claimsOf(c.id).credibility.why_no_score + ").");
+          }))
+        : null);
+  }
+
+  function ClaimCounts() {
+    const columns = ["supported", "contradicted", "cannot_check", "vague"];
+    return h("div", null,
+      h("div", { className: "tl-table-wrap", role: "region", "aria-label": "Claims by result", tabIndex: 0 },
+        h("table", { className: "tl-table tl-claims-table" },
+          h("caption", { className: "oc-sr-only" }, "Number of claims of each kind, and the credibility score, by company."),
+          h("thead", null,
+            h("tr", null,
+              h("th", { scope: "col" }, "Company"),
+              h("th", { scope: "col" }, "Claims"),
+              columns.map(function (key) { return h("th", { key: key, scope: "col", title: RESULT[key].label }, RESULT[key].short); }),
+              h("th", { scope: "col", className: "tl-half-col" }, "Evidence"),
+              h("th", { scope: "col", className: "tl-half-col" }, "Clarity"),
+              h("th", { scope: "col" }, "Credibility"))),
+          h("tbody", null,
+            rankedByCredibility().map(function (c) {
+              const cred = claimsOf(c.id).credibility;
+              return h("tr", { key: c.id },
+                h("th", { scope: "row" }, c.name),
+                h("td", null, String(cred.claims)),
+                columns.map(function (key) { return h("td", { key: key }, String(cred[key])); }),
+                h("td", { className: "tl-half-col" }, whole(cred.evidence)),
+                h("td", { className: "tl-half-col" }, whole(cred.clarity)),
+                h("td", { className: "tl-total" }, cred.score !== null ? whole(cred.score)
+                  : h("span", { className: "tl-missing" }, cred.awaiting_review ? "Pending" : "–")));
+            })))),
+      h("p", { className: "tl-table-key" },
+        "Evidence: backed ÷ (backed + contradicted). Clarity: specific claims ÷ all claims. Claims that can't be " +
+        "checked count as specific but not in Evidence. Scroll sideways on small screens."));
+  }
+
+  // "Page 6, Annual Report 2025", linked straight to the page where possible
+  function ClaimSource(props) {
+    const s = props.source;
+    const text = (s.page ? "Page " + s.page + ", " : "") + s.report;
+    if (!s.url) { return h("span", null, text); }
+    return h(Link, { href: s.url, external: true }, s.opens_page ? text : text + " (download page)");
+  }
+
+  function ClaimCard(props) {
+    const claim = props.claim;
+    const ev = claim.evidence;
+    return h("li", { className: "tl-claim" },
+      h("div", { className: "tl-claim-head" },
+        h(ResultBadge, { result: claim.result }),
+        h("span", { className: "tl-muted" }, claim.topic)),
+      h("blockquote", { className: "tl-ev-quote" }, "“" + claim.quote + "”"),
+      h("p", { className: "tl-claim-source" }, h(ClaimSource, { source: claim })),
+      h("p", { className: "tl-claim-why" }, claim.explanation),
+      ev
+        ? h("div", { className: "tl-claim-evidence" },
+          h("p", { className: "tl-claim-label" }, "Evidence"),
+          h("p", null, "“" + ev.quote + "”"),
+          h("p", { className: "tl-claim-source" }, h(ClaimSource, { source: ev })))
+        : null,
+      claim.check_note && !claim.reviewed ? h("p", { className: "tl-ev-note" }, claim.check_note) : null,
+      claim.reviewed
+        ? h("div", { className: "tl-ev-hand" },
+          h("p", { className: "tl-ev-hand-title" }, claim.changed ? "Changed by hand" : "Checked by hand"),
+          claim.review_reason ? h("p", null, claim.review_reason) : null,
+          claim.changed ? h("p", { className: "tl-muted" }, "The AI's answer was: " + RESULT[claim.ai_result].label + ".") : null)
+        : null);
+  }
+
+  function ClaimBrowser() {
+    const companies = rankedByCredibility();
+    const [companyId, setCompanyId] = useState(companies[0].id);
+    const [filter, setFilter] = useState("all");
+    const data = claimsOf(companyId);
+    const shown = data.claims.filter(function (claim) { return filter === "all" || claim.result === filter; });
+    const options = [{ value: "all", label: "All " + data.claims.length }].concat(CLAIMS.results.map(function (r) {
+      return { value: r.key, label: r.short + " " + data.credibility[r.key] };
+    }));
+    const company = COMPANY[companyId];
+
+    return h("div", null,
+      h("div", { className: "tl-picker" },
+        h(Select, {
+          label: "Company",
+          value: companyId,
+          onChange: function (e) { setCompanyId(e.target.value); setFilter("all"); },
+          options: companies.map(function (c) { return { value: c.id, label: c.name }; }),
+        })),
+      h("div", { className: "tl-chart-controls" },
+        h(SegmentedControl, { options: options, value: filter, onChange: setFilter, label: "Show claims" })),
+      shown.length
+        ? h("ul", { className: "tl-claims", "aria-label": company.name + "'s claims" },
+          shown.map(function (claim) { return h(ClaimCard, { key: claim.id, claim: claim }); }))
+        : h("p", { className: "tl-claims-empty tl-muted" }, "None of " + company.name + "'s claims are in this group."),
+      data.credibility.awaiting_review
+        ? h("p", { className: "tl-table-key" },
+          data.credibility.awaiting_review + " more claim(s) marked as contradicted are being checked by hand and will appear here once checked.")
+        : null);
+  }
+
+  function ClaimRules() {
+    return h("div", { className: "tl-rules" },
+      h("div", null,
+        h("h4", { className: "body-strong" }, "The four results"),
+        h("dl", null,
+          CLAIMS.results.map(function (r) {
+            return h("div", { key: r.key, className: "tl-rule" }, h("dt", null, r.label), h("dd", null, r.explain));
+          }))),
+      h("div", null,
+        h("h4", { className: "body-strong" }, "The credibility score"),
+        h("dl", null,
+          h("div", { className: "tl-rule" },
+            h("dt", null, "Evidence · " + CLAIMS.weight_evidence + "%"),
+            h("dd", null, "Of the claims that could be tested against the company's own figures, the share the figures back up.")),
+          h("div", { className: "tl-rule" },
+            h("dt", null, "Clarity · " + (100 - CLAIMS.weight_evidence) + "%"),
+            h("dd", null, "The share of claims that are specific rather than vague.")),
+          h("div", { className: "tl-rule" },
+            h("dt", null, "Where 'vague' comes from"),
+            h("dd", null, "The idea of a 'generic environmental claim' in EU consumer law: a green claim made without " +
+              "the details that back it up. That law covers advertising to consumers, not reports to investors, " +
+              "so it's used here as a yardstick, not a legal test."),
+            h("dd", { className: "tl-rule-sources" },
+              h(Link, { href: "https://eur-lex.europa.eu/eli/dir/2024/825/oj", external: true },
+                "Directive (EU) 2024/825, Empowering Consumers for the Green Transition"))))));
+  }
+
+  function Claims(props) {
+    return h(Section, {
+      id: "claims",
+      alt: props.alt,
+      title: "Climate claims, checked.",
+      intro: "Claude picked up to " + CLAIMS.max_claims + " of each company's most prominent climate claims and " +
+        "checked every specific one against the figures in its own reports. Every 'contradicted' result was " +
+        "checked by hand. This score is separate from the one above.",
+    },
+      h("div", { className: panelClass(props.alt) }, h(CredibilityChart)),
+      h("h3", { className: "title-3 tl-subhead" }, "Claims by result"),
+      h(ClaimCounts),
+      h("h3", { className: "title-3 tl-subhead" }, "Every claim, with its source"),
+      h(ClaimBrowser),
+      h("h3", { className: "title-3 tl-subhead" }, "How the check works"),
+      h("p", { className: "body tl-rules-intro" },
+        "Claude read the opening pages of each report (letters, highlights, strategy), the pages that use climate " +
+        "claim words most, and the data pages used for the numbers above. Code then checked that every claim and " +
+        "every piece of evidence appears, word for word, on the page cited."),
+      h(ClaimRules));
+  }
+
+  // ---------------------------------------------------------------------------
   // Compare: bar chart and full table
   // ---------------------------------------------------------------------------
 
@@ -602,6 +822,10 @@
   // Method, limits and about
   // ---------------------------------------------------------------------------
 
+  function claimCount() {
+    return Object.keys(CLAIMS.companies).reduce(function (sum, id) { return sum + CLAIMS.companies[id].claims.length; }, 0);
+  }
+
   function Method(props) {
     const cov = DATA.coverage;
     const pages = DATA.pages_total
@@ -633,8 +857,9 @@
           [cov.found + " of " + cov.total, "values found"],
           [cov.quotes_verified + " of " + cov.found, "quotes matched on the cited page"],
           [String(cov.hand_checked), "values decided by hand, with reasons"],
-          ["$" + DATA.cost_usd.toFixed(2), "total AI cost"],
-        ].map(function (stat) {
+          CLAIMS ? [String(claimCount()), "climate claims checked"] : null,
+          ["$" + (DATA.cost_usd + (CLAIMS ? CLAIMS.cost_usd : 0)).toFixed(2), "total AI cost"],
+        ].filter(Boolean).map(function (stat) {
           return h("div", { key: stat[1], className: "tl-stat" }, h("dt", null, stat[1]), h("dd", null, stat[0]));
         })),
       h("h3", { className: "title-3 tl-subhead" }, "What each measure means"),
@@ -655,6 +880,12 @@
       "Interim targets are compared by their yearly pace, whether they cut total tonnes or emissions per kWh. The pace used comes from SBTi guidance published in 2020.",
       "One reporting year only. This is a student project, not investment advice.",
     ];
+    if (CLAIMS) {
+      points.splice(points.length - 1, 0,
+        "The claim check only uses the companies' own reports, so a claim can't be caught out if the reports leave out the figure that would contradict it. Independent data is the next stage.",
+        "Claude chose up to " + CLAIMS.max_claims + " claims per company, the most prominent first. A different choice of claims could give a different credibility score.",
+        "'Vague' borrows an idea from EU consumer law, which covers advertising rather than investor reports. It describes how a claim is worded, not whether the company broke any rule.");
+    }
     return h(Section, { id: "limits", alt: props.alt, title: "What to keep in mind." },
       h("ul", { className: "tl-limits body" }, points.map(function (p, i) { return h("li", { key: i }, p); })));
   }
@@ -669,7 +900,7 @@
           h(Link, { href: GITHUB_URL, external: true }, "Code on GitHub")),
         h("p", { className: "body-strong", style: { marginTop: "var(--space-10)" } }, "Coming next"),
         h("ol", { className: "tl-roadmap body" },
-          h("li", null, "A greenwashing detector"),
+          h("li", null, CLAIMS ? "Independent evidence for the claim check (EU emissions trading data)" : "A greenwashing detector"),
           h("li", null, "A net-zero progress tracker"),
           h("li", null, "A portfolio backtest"))));
   }
@@ -681,11 +912,12 @@
   const NAV = [
     { label: "Findings", href: "#findings" },
     { label: "Scores", href: "#scores" },
+    CLAIMS ? { label: "Claims", href: "#claims" } : null,
     { label: "Compare", href: "#compare" },
     { label: "Companies", href: "#companies" },
     { label: "Method", href: "#method" },
     { label: "About", href: "#about" },
-  ];
+  ].filter(Boolean);
 
   function App() {
     const hash = useHash();
@@ -724,19 +956,16 @@
           ground: "alt",
           eyebrow: "Transition Lens",
           title: "Every number, back to its page.",
-          intro: countWord(n, true) + " European utilities’ climate data, read from their own reports by AI, checked against the source and scored against published benchmarks.",
+          intro: countWord(n, true) + " European utilities’ climate data, read from their own reports by AI, checked against the source and scored against published benchmarks" +
+            (CLAIMS ? ", with their climate claims checked against their own figures." : "."),
           actions: h(React.Fragment, null,
             h(Button, { href: "#scores" }, "See the scores"),
             h(Link, { href: "#method", chevron: true }, "How it works")),
         }),
         // Sections alternate white and grey, starting white after the grey hero
-        h(Findings),
-        h(Scores, { onOpen: openEvidence, alt: true }),
-        h(Compare, { onOpen: openEvidence, alt: false }),
-        h(Companies, { onOpen: openEvidence, alt: true }),
-        h(Method, { alt: false }),
-        h(Limits, { alt: true }),
-        h(About, { alt: false })),
+        [Findings, Scores, CLAIMS ? Claims : null, Compare, Companies, Method, Limits, About]
+          .filter(Boolean)
+          .map(function (Part, i) { return h(Part, { key: i, onOpen: openEvidence, alt: i % 2 === 1 }); })),
       h(Footer, {
         note: h("p", null,
           "Figures are taken from each company's latest annual or sustainability report, extracted with AI and checked automatically. Last updated " +
