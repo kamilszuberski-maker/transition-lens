@@ -1,0 +1,9 @@
+company,claims,supported,contradicted,cannot_check,vague,specific,tested,awaiting_review,excluded,removed,evidence,clarity,score,why_no_score,files,model,cost_usd,extracted_at
+edp,19,12,0,4,3,16,12,1,0,0,,,,1 contradicted claim(s) awaiting review,EDP_Additional_Sustainability_Indicators_2025.pdf; EDP_Integrated_Annual_Report_2025.pdf,claude-opus-5-5,1.0169,2026-12-10T20:23:45+00:00
+enel,18,9,0,6,3,15,9,2,0,0,,,,2 contradicted claim(s) awaiting review,Enel_Integrated_Annual_Report_2025.pdf,claude-opus-5-5,0.7753,2026-12-10T20:26:10+00:00
+engie,18,8,0,7,3,15,8,0,1,0,100.0,83.3,91.7,,ENGIE_Universal_Registration_Document_2025.pdf,claude-opus-5-5,0.7896,2026-12-10T20:28:02+00:00
+eon,19,8,0,7,4,15,8,1,0,0,,,,1 contradicted claim(s) awaiting review,EON_Integrated_Annual_Report_2025.pdf; EON_Sustainability_Factbook_2025.pdf,claude-opus-5-5,1.0711,2026-12-10T20:30:21+00:00
+iberdrola,19,8,0,7,4,15,8,1,0,0,,,,1 contradicted claim(s) awaiting review,Iberdrola_Integrated_Report_2025.pdf; Iberdrola_Sustainability_Report_2025.pdf,claude-opus-5-5,0.9453,2026-12-10T20:32:35+00:00
+orsted,19,11,0,5,3,16,11,1,0,0,,,,1 contradicted claim(s) awaiting review,Orsted_Annual_Report_2025.pdf,claude-opus-5-5,0.7124,2026-12-10T20:34:30+00:00
+pge,20,2,0,14,4,16,2,0,0,0,100.0,80.0,90.0,,PGE_Management_Board_Report_2025.pdf,claude-opus-5-5,0.6883,2026-12-10T20:36:06+00:00
+rwe,20,5,0,11,4,16,5,0,0,0,100.0,80.0,90.0,,RWE_Annual_Report_2025.pdf; RWE_Supplementary_Sustainability_Report_2025.pdf,claude-opus-5-5,0.7551,2026-12-10T20:37:49+00:00
